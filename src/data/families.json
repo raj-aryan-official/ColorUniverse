@@ -1,0 +1,1624 @@
+{
+  "rawCount": 219,
+  "uniqueCount": 134,
+  "families": [
+    {
+      "slug": "red",
+      "name": "Red",
+      "hex": "#E63946",
+      "group": "Reds",
+      "aliases": [],
+      "oklch": {
+        "l": 0.6122,
+        "c": 0.2082,
+        "h": 22.24
+      }
+    },
+    {
+      "slug": "orange",
+      "name": "Orange",
+      "hex": "#F97316",
+      "group": "Oranges",
+      "aliases": [],
+      "oklch": {
+        "l": 0.7049,
+        "c": 0.1867,
+        "h": 47.6
+      }
+    },
+    {
+      "slug": "yellow",
+      "name": "Yellow",
+      "hex": "#FACC15",
+      "group": "Yellows",
+      "aliases": [],
+      "oklch": {
+        "l": 0.8606,
+        "c": 0.1731,
+        "h": 91.94
+      }
+    },
+    {
+      "slug": "green",
+      "name": "Green",
+      "hex": "#22C55E",
+      "group": "Greens",
+      "aliases": [],
+      "oklch": {
+        "l": 0.7227,
+        "c": 0.192,
+        "h": 149.58
+      }
+    },
+    {
+      "slug": "blue",
+      "name": "Blue",
+      "hex": "#3B82F6",
+      "group": "Blues",
+      "aliases": [],
+      "oklch": {
+        "l": 0.6231,
+        "c": 0.188,
+        "h": 259.81
+      }
+    },
+    {
+      "slug": "purple",
+      "name": "Purple",
+      "hex": "#A855F7",
+      "group": "Violets",
+      "aliases": [],
+      "oklch": {
+        "l": 0.6268,
+        "c": 0.2325,
+        "h": 303.9
+      }
+    },
+    {
+      "slug": "pink",
+      "name": "Pink",
+      "hex": "#EC4899",
+      "group": "Reds",
+      "aliases": [],
+      "oklch": {
+        "l": 0.6559,
+        "c": 0.2118,
+        "h": 354.31
+      }
+    },
+    {
+      "slug": "brown",
+      "name": "Brown",
+      "hex": "#8B5E3C",
+      "group": "Oranges",
+      "aliases": [],
+      "oklch": {
+        "l": 0.5224,
+        "c": 0.0763,
+        "h": 57.2
+      }
+    },
+    {
+      "slug": "gray",
+      "name": "Gray",
+      "hex": "#64748B",
+      "group": "Blues",
+      "aliases": [],
+      "oklch": {
+        "l": 0.5544,
+        "c": 0.0407,
+        "h": 257.42
+      }
+    },
+    {
+      "slug": "black",
+      "name": "Black",
+      "hex": "#0F172A",
+      "group": "Blues",
+      "aliases": [],
+      "oklch": {
+        "l": 0.2077,
+        "c": 0.0398,
+        "h": 265.75
+      }
+    },
+    {
+      "slug": "white",
+      "name": "White",
+      "hex": "#F9FAFB",
+      "group": "Neutrals",
+      "aliases": [],
+      "oklch": {
+        "l": 0.9846,
+        "c": 0.0017,
+        "h": 247.84
+      }
+    },
+    {
+      "slug": "cyan",
+      "name": "Cyan",
+      "hex": "#06B6D4",
+      "group": "Blues",
+      "aliases": [],
+      "oklch": {
+        "l": 0.7148,
+        "c": 0.1257,
+        "h": 215.22
+      }
+    },
+    {
+      "slug": "teal",
+      "name": "Teal",
+      "hex": "#0F766E",
+      "group": "Teals",
+      "aliases": [],
+      "oklch": {
+        "l": 0.5109,
+        "c": 0.0861,
+        "h": 186.39
+      }
+    },
+    {
+      "slug": "indigo",
+      "name": "Indigo",
+      "hex": "#4338CA",
+      "group": "Violets",
+      "aliases": [],
+      "oklch": {
+        "l": 0.4568,
+        "c": 0.2146,
+        "h": 277.02
+      }
+    },
+    {
+      "slug": "gold",
+      "name": "Gold",
+      "hex": "#F59E0B",
+      "group": "Yellows",
+      "aliases": [],
+      "oklch": {
+        "l": 0.7686,
+        "c": 0.1647,
+        "h": 70.08
+      }
+    },
+    {
+      "slug": "bronze",
+      "name": "Bronze",
+      "hex": "#B45309",
+      "group": "Oranges",
+      "aliases": [],
+      "oklch": {
+        "l": 0.5553,
+        "c": 0.1455,
+        "h": 49
+      }
+    },
+    {
+      "slug": "mint",
+      "name": "Mint",
+      "hex": "#2DD4BF",
+      "group": "Teals",
+      "aliases": [],
+      "oklch": {
+        "l": 0.7845,
+        "c": 0.1325,
+        "h": 181.91
+      }
+    },
+    {
+      "slug": "lime",
+      "name": "Lime",
+      "hex": "#84CC16",
+      "group": "Greens",
+      "aliases": [],
+      "oklch": {
+        "l": 0.7681,
+        "c": 0.2044,
+        "h": 130.85
+      }
+    },
+    {
+      "slug": "peach",
+      "name": "Peach",
+      "hex": "#FB7185",
+      "group": "Reds",
+      "aliases": [],
+      "oklch": {
+        "l": 0.7192,
+        "c": 0.169,
+        "h": 13.43
+      }
+    },
+    {
+      "slug": "silver",
+      "name": "Silver",
+      "hex": "#9CA3AF",
+      "group": "Neutrals",
+      "aliases": [],
+      "oklch": {
+        "l": 0.7137,
+        "c": 0.0192,
+        "h": 261.32
+      }
+    },
+    {
+      "slug": "magenta",
+      "name": "Magenta",
+      "hex": "#DB2777",
+      "group": "Reds",
+      "aliases": [],
+      "oklch": {
+        "l": 0.5916,
+        "c": 0.218,
+        "h": 0.58
+      }
+    },
+    {
+      "slug": "coral",
+      "name": "Coral",
+      "hex": "#FF6F61",
+      "group": "Oranges",
+      "aliases": [],
+      "oklch": {
+        "l": 0.7151,
+        "c": 0.1785,
+        "h": 27.97
+      }
+    },
+    {
+      "slug": "olive",
+      "name": "Olive",
+      "hex": "#6B8E23",
+      "group": "Greens",
+      "aliases": [
+        "Olive Drab"
+      ],
+      "oklch": {
+        "l": 0.5995,
+        "c": 0.1374,
+        "h": 126.32
+      }
+    },
+    {
+      "slug": "azure",
+      "name": "Azure",
+      "hex": "#2563EB",
+      "group": "Blues",
+      "aliases": [],
+      "oklch": {
+        "l": 0.5461,
+        "c": 0.2152,
+        "h": 262.88
+      }
+    },
+    {
+      "slug": "lavender",
+      "name": "Lavender",
+      "hex": "#C084FC",
+      "group": "Violets",
+      "aliases": [],
+      "oklch": {
+        "l": 0.7217,
+        "c": 0.1767,
+        "h": 305.5
+      }
+    },
+    {
+      "slug": "saffron",
+      "name": "Saffron",
+      "hex": "#FACC6B",
+      "group": "Yellows",
+      "aliases": [],
+      "oklch": {
+        "l": 0.8664,
+        "c": 0.1264,
+        "h": 84.21
+      }
+    },
+    {
+      "slug": "emerald",
+      "name": "Emerald",
+      "hex": "#10B981",
+      "group": "Teals",
+      "aliases": [],
+      "oklch": {
+        "l": 0.6959,
+        "c": 0.1491,
+        "h": 162.48
+      }
+    },
+    {
+      "slug": "ruby",
+      "name": "Ruby",
+      "hex": "#D01257",
+      "group": "Reds",
+      "aliases": [],
+      "oklch": {
+        "l": 0.5535,
+        "c": 0.2144,
+        "h": 9.33
+      }
+    },
+    {
+      "slug": "cerise",
+      "name": "Cerise",
+      "hex": "#E11D48",
+      "group": "Reds",
+      "aliases": [],
+      "oklch": {
+        "l": 0.5858,
+        "c": 0.222,
+        "h": 17.58
+      }
+    },
+    {
+      "slug": "chartreuse",
+      "name": "Chartreuse",
+      "hex": "#A3E635",
+      "group": "Greens",
+      "aliases": [],
+      "oklch": {
+        "l": 0.8493,
+        "c": 0.2073,
+        "h": 128.85
+      }
+    },
+    {
+      "slug": "copper",
+      "name": "Copper",
+      "hex": "#B87333",
+      "group": "Oranges",
+      "aliases": [],
+      "oklch": {
+        "l": 0.618,
+        "c": 0.1171,
+        "h": 60.4
+      }
+    },
+    {
+      "slug": "steel",
+      "name": "Steel",
+      "hex": "#486581",
+      "group": "Blues",
+      "aliases": [],
+      "oklch": {
+        "l": 0.4956,
+        "c": 0.0566,
+        "h": 248.16
+      }
+    },
+    {
+      "slug": "peridot",
+      "name": "Peridot",
+      "hex": "#B4E74B",
+      "group": "Greens",
+      "aliases": [],
+      "oklch": {
+        "l": 0.8636,
+        "c": 0.1879,
+        "h": 125.82
+      }
+    },
+    {
+      "slug": "aquamarine",
+      "name": "Aquamarine",
+      "hex": "#3DDAD7",
+      "group": "Teals",
+      "aliases": [],
+      "oklch": {
+        "l": 0.8096,
+        "c": 0.1257,
+        "h": 193.03
+      }
+    },
+    {
+      "slug": "mulberry",
+      "name": "Mulberry",
+      "hex": "#A24DBE",
+      "group": "Pinks",
+      "aliases": [],
+      "oklch": {
+        "l": 0.5732,
+        "c": 0.1829,
+        "h": 316.96
+      }
+    },
+    {
+      "slug": "topaz",
+      "name": "Topaz",
+      "hex": "#FFB347",
+      "group": "Yellows",
+      "aliases": [],
+      "oklch": {
+        "l": 0.8208,
+        "c": 0.1486,
+        "h": 72.1
+      }
+    },
+    {
+      "slug": "nightshade",
+      "name": "Nightshade",
+      "hex": "#2C3E50",
+      "group": "Blues",
+      "aliases": [],
+      "oklch": {
+        "l": 0.3564,
+        "c": 0.0391,
+        "h": 248.97
+      }
+    },
+    {
+      "slug": "frost",
+      "name": "Frost",
+      "hex": "#FFFFFF",
+      "group": "Neutrals",
+      "aliases": [],
+      "oklch": {
+        "l": 1,
+        "c": 0,
+        "h": 0
+      }
+    },
+    {
+      "slug": "amber",
+      "name": "Amber",
+      "hex": "#FFBF24",
+      "group": "Yellows",
+      "aliases": [],
+      "oklch": {
+        "l": 0.8411,
+        "c": 0.1658,
+        "h": 82.85
+      }
+    },
+    {
+      "slug": "cobalt",
+      "name": "Cobalt",
+      "hex": "#1E3A8A",
+      "group": "Blues",
+      "aliases": [],
+      "oklch": {
+        "l": 0.3791,
+        "c": 0.1378,
+        "h": 265.52
+      }
+    },
+    {
+      "slug": "moss",
+      "name": "Moss",
+      "hex": "#4A7856",
+      "group": "Greens",
+      "aliases": [],
+      "oklch": {
+        "l": 0.5295,
+        "c": 0.0737,
+        "h": 151.52
+      }
+    },
+    {
+      "slug": "blush-pink",
+      "name": "Blush Pink",
+      "hex": "#F7A8B8",
+      "group": "Reds",
+      "aliases": [],
+      "oklch": {
+        "l": 0.8122,
+        "c": 0.0949,
+        "h": 6.11
+      }
+    },
+    {
+      "slug": "celadon",
+      "name": "Celadon",
+      "hex": "#F0FFF4",
+      "group": "Neutrals",
+      "aliases": [],
+      "oklch": {
+        "l": 0.9859,
+        "c": 0.0213,
+        "h": 154.14
+      }
+    },
+    {
+      "slug": "sandstone",
+      "name": "Sandstone",
+      "hex": "#D6AD87",
+      "group": "Yellows",
+      "aliases": [],
+      "oklch": {
+        "l": 0.7752,
+        "c": 0.0702,
+        "h": 64.32
+      }
+    },
+    {
+      "slug": "lilac",
+      "name": "Lilac",
+      "hex": "#D8B4FE",
+      "group": "Violets",
+      "aliases": [],
+      "oklch": {
+        "l": 0.8268,
+        "c": 0.1082,
+        "h": 306.38
+      }
+    },
+    {
+      "slug": "sapphire",
+      "name": "Sapphire",
+      "hex": "#0F52BA",
+      "group": "Blues",
+      "aliases": [],
+      "oklch": {
+        "l": 0.4665,
+        "c": 0.1763,
+        "h": 260.01
+      }
+    },
+    {
+      "slug": "pearl",
+      "name": "Pearl",
+      "hex": "#F8F4EA",
+      "group": "Neutrals",
+      "aliases": [],
+      "oklch": {
+        "l": 0.9675,
+        "c": 0.0139,
+        "h": 88.68
+      }
+    },
+    {
+      "slug": "slate-blue",
+      "name": "Slate Blue",
+      "hex": "#6A5ACD",
+      "group": "Violets",
+      "aliases": [],
+      "oklch": {
+        "l": 0.5436,
+        "c": 0.1712,
+        "h": 285.54
+      }
+    },
+    {
+      "slug": "sunset",
+      "name": "Sunset",
+      "hex": "#FF8C42",
+      "group": "Oranges",
+      "aliases": [],
+      "oklch": {
+        "l": 0.7536,
+        "c": 0.1637,
+        "h": 50.4
+      }
+    },
+    {
+      "slug": "arctic",
+      "name": "Arctic",
+      "hex": "#E6F7FF",
+      "group": "Neutrals",
+      "aliases": [],
+      "oklch": {
+        "l": 0.9659,
+        "c": 0.0209,
+        "h": 227.52
+      }
+    },
+    {
+      "slug": "opal",
+      "name": "Opal",
+      "hex": "#B6E3E9",
+      "group": "Blues",
+      "aliases": [],
+      "oklch": {
+        "l": 0.8861,
+        "c": 0.0473,
+        "h": 206.35
+      }
+    },
+    {
+      "slug": "rosewood",
+      "name": "Rosewood",
+      "hex": "#65000B",
+      "group": "Oranges",
+      "aliases": [],
+      "oklch": {
+        "l": 0.3193,
+        "c": 0.1294,
+        "h": 24.8
+      }
+    },
+    {
+      "slug": "turquoise",
+      "name": "Turquoise",
+      "hex": "#40E0D0",
+      "group": "Teals",
+      "aliases": [],
+      "oklch": {
+        "l": 0.8223,
+        "c": 0.1307,
+        "h": 185.09
+      }
+    },
+    {
+      "slug": "vermillion",
+      "name": "Vermillion",
+      "hex": "#E34234",
+      "group": "Oranges",
+      "aliases": [],
+      "oklch": {
+        "l": 0.6129,
+        "c": 0.2,
+        "h": 29.14
+      }
+    },
+    {
+      "slug": "jade",
+      "name": "Jade",
+      "hex": "#00A86B",
+      "group": "Greens",
+      "aliases": [],
+      "oklch": {
+        "l": 0.6448,
+        "c": 0.1488,
+        "h": 158.78
+      }
+    },
+    {
+      "slug": "violet",
+      "name": "Violet",
+      "hex": "#8B00FF",
+      "group": "Violets",
+      "aliases": [],
+      "oklch": {
+        "l": 0.5429,
+        "c": 0.2939,
+        "h": 297.5
+      }
+    },
+    {
+      "slug": "crimson",
+      "name": "Crimson",
+      "hex": "#DC143C",
+      "group": "Reds",
+      "aliases": [],
+      "oklch": {
+        "l": 0.5712,
+        "c": 0.2219,
+        "h": 20.09
+      }
+    },
+    {
+      "slug": "tangerine",
+      "name": "Tangerine",
+      "hex": "#FF9500",
+      "group": "Yellows",
+      "aliases": [],
+      "oklch": {
+        "l": 0.7652,
+        "c": 0.1752,
+        "h": 62.57
+      }
+    },
+    {
+      "slug": "sage",
+      "name": "Sage",
+      "hex": "#87AE73",
+      "group": "Greens",
+      "aliases": [],
+      "oklch": {
+        "l": 0.7072,
+        "c": 0.0929,
+        "h": 135.41
+      }
+    },
+    {
+      "slug": "navy",
+      "name": "Navy",
+      "hex": "#000080",
+      "group": "Blues",
+      "aliases": [
+        "Navy Blue"
+      ],
+      "oklch": {
+        "l": 0.2711,
+        "c": 0.1879,
+        "h": 264.05
+      }
+    },
+    {
+      "slug": "salmon",
+      "name": "Salmon",
+      "hex": "#FA8072",
+      "group": "Oranges",
+      "aliases": [],
+      "oklch": {
+        "l": 0.735,
+        "c": 0.1515,
+        "h": 28.06
+      }
+    },
+    {
+      "slug": "maroon",
+      "name": "Maroon",
+      "hex": "#800000",
+      "group": "Oranges",
+      "aliases": [],
+      "oklch": {
+        "l": 0.3767,
+        "c": 0.1546,
+        "h": 29.23
+      }
+    },
+    {
+      "slug": "khaki",
+      "name": "Khaki",
+      "hex": "#C3B091",
+      "group": "Yellows",
+      "aliases": [],
+      "oklch": {
+        "l": 0.7654,
+        "c": 0.0477,
+        "h": 79.96
+      }
+    },
+    {
+      "slug": "fuchsia",
+      "name": "Fuchsia",
+      "hex": "#FF00FF",
+      "group": "Pinks",
+      "aliases": [],
+      "oklch": {
+        "l": 0.7017,
+        "c": 0.3225,
+        "h": 328.36
+      }
+    },
+    {
+      "slug": "ivory",
+      "name": "Ivory",
+      "hex": "#FFFFF0",
+      "group": "Neutrals",
+      "aliases": [],
+      "oklch": {
+        "l": 0.996,
+        "c": 0.0196,
+        "h": 106.75
+      }
+    },
+    {
+      "slug": "beige",
+      "name": "Beige",
+      "hex": "#F5F5DC",
+      "group": "Yellows",
+      "aliases": [],
+      "oklch": {
+        "l": 0.9636,
+        "c": 0.0328,
+        "h": 107
+      }
+    },
+    {
+      "slug": "cream",
+      "name": "Cream",
+      "hex": "#FFFDD0",
+      "group": "Yellows",
+      "aliases": [],
+      "oklch": {
+        "l": 0.9844,
+        "c": 0.058,
+        "h": 105.31
+      }
+    },
+    {
+      "slug": "burgundy",
+      "name": "Burgundy",
+      "hex": "#800020",
+      "group": "Reds",
+      "aliases": [],
+      "oklch": {
+        "l": 0.38,
+        "c": 0.1523,
+        "h": 18.62
+      }
+    },
+    {
+      "slug": "charcoal",
+      "name": "Charcoal",
+      "hex": "#36454F",
+      "group": "Neutrals",
+      "aliases": [],
+      "oklch": {
+        "l": 0.3814,
+        "c": 0.0258,
+        "h": 237.54
+      }
+    },
+    {
+      "slug": "cyan-00ffff",
+      "name": "Cyan",
+      "hex": "#00FFFF",
+      "group": "Teals",
+      "aliases": [
+        "Aqua"
+      ],
+      "oklch": {
+        "l": 0.9054,
+        "c": 0.1546,
+        "h": 194.77
+      }
+    },
+    {
+      "slug": "garnet",
+      "name": "Garnet",
+      "hex": "#733C2C",
+      "group": "Browns",
+      "aliases": [],
+      "oklch": {
+        "l": 0.4217,
+        "c": 0.0817,
+        "h": 37.06
+      }
+    },
+    {
+      "slug": "honey",
+      "name": "Honey",
+      "hex": "#FFC30B",
+      "group": "Yellows",
+      "aliases": [],
+      "oklch": {
+        "l": 0.848,
+        "c": 0.1723,
+        "h": 85.85
+      }
+    },
+    {
+      "slug": "mahogany",
+      "name": "Mahogany",
+      "hex": "#C04000",
+      "group": "Oranges",
+      "aliases": [],
+      "oklch": {
+        "l": 0.5485,
+        "c": 0.1739,
+        "h": 39.51
+      }
+    },
+    {
+      "slug": "mauve",
+      "name": "Mauve",
+      "hex": "#E0B0FF",
+      "group": "Violets",
+      "aliases": [],
+      "oklch": {
+        "l": 0.8273,
+        "c": 0.1191,
+        "h": 311.6
+      }
+    },
+    {
+      "slug": "olive-green",
+      "name": "Olive Green",
+      "hex": "#808000",
+      "group": "Yellows",
+      "aliases": [],
+      "oklch": {
+        "l": 0.5807,
+        "c": 0.1266,
+        "h": 109.77
+      }
+    },
+    {
+      "slug": "orchid",
+      "name": "Orchid",
+      "hex": "#DA70D6",
+      "group": "Pinks",
+      "aliases": [],
+      "oklch": {
+        "l": 0.7021,
+        "c": 0.1813,
+        "h": 328.71
+      }
+    },
+    {
+      "slug": "periwinkle",
+      "name": "Periwinkle",
+      "hex": "#CCCCFF",
+      "group": "Violets",
+      "aliases": [],
+      "oklch": {
+        "l": 0.8622,
+        "c": 0.0705,
+        "h": 284.83
+      }
+    },
+    {
+      "slug": "plum",
+      "name": "Plum",
+      "hex": "#8E4585",
+      "group": "Pinks",
+      "aliases": [],
+      "oklch": {
+        "l": 0.5055,
+        "c": 0.1291,
+        "h": 332.12
+      }
+    },
+    {
+      "slug": "raspberry",
+      "name": "Raspberry",
+      "hex": "#E30B5C",
+      "group": "Reds",
+      "aliases": [],
+      "oklch": {
+        "l": 0.5877,
+        "c": 0.2315,
+        "h": 10.16
+      }
+    },
+    {
+      "slug": "rose",
+      "name": "Rose",
+      "hex": "#FF007F",
+      "group": "Reds",
+      "aliases": [],
+      "oklch": {
+        "l": 0.6451,
+        "c": 0.2601,
+        "h": 2.78
+      }
+    },
+    {
+      "slug": "sienna",
+      "name": "Sienna",
+      "hex": "#A0522D",
+      "group": "Oranges",
+      "aliases": [],
+      "oklch": {
+        "l": 0.5265,
+        "c": 0.1151,
+        "h": 44.6
+      }
+    },
+    {
+      "slug": "sky-blue",
+      "name": "Sky Blue",
+      "hex": "#87CEEB",
+      "group": "Blues",
+      "aliases": [],
+      "oklch": {
+        "l": 0.8148,
+        "c": 0.0819,
+        "h": 225.75
+      }
+    },
+    {
+      "slug": "slate",
+      "name": "Slate",
+      "hex": "#708090",
+      "group": "Neutrals",
+      "aliases": [
+        "Slate Gray"
+      ],
+      "oklch": {
+        "l": 0.5925,
+        "c": 0.0309,
+        "h": 248.35
+      }
+    },
+    {
+      "slug": "tan",
+      "name": "Tan",
+      "hex": "#D2B48C",
+      "group": "Yellows",
+      "aliases": [],
+      "oklch": {
+        "l": 0.7862,
+        "c": 0.0638,
+        "h": 74.62
+      }
+    },
+    {
+      "slug": "taupe",
+      "name": "Taupe",
+      "hex": "#8B8589",
+      "group": "Neutrals",
+      "aliases": [],
+      "oklch": {
+        "l": 0.6232,
+        "c": 0.0092,
+        "h": 337.56
+      }
+    },
+    {
+      "slug": "teal-008080",
+      "name": "Teal",
+      "hex": "#008080",
+      "group": "Teals",
+      "aliases": [],
+      "oklch": {
+        "l": 0.5431,
+        "c": 0.0927,
+        "h": 194.77
+      }
+    },
+    {
+      "slug": "terracotta",
+      "name": "Terracotta",
+      "hex": "#E2725B",
+      "group": "Oranges",
+      "aliases": [],
+      "oklch": {
+        "l": 0.6774,
+        "c": 0.1444,
+        "h": 32.94
+      }
+    },
+    {
+      "slug": "thistle",
+      "name": "Thistle",
+      "hex": "#D8BFD8",
+      "group": "Pinks",
+      "aliases": [],
+      "oklch": {
+        "l": 0.8333,
+        "c": 0.0439,
+        "h": 325.96
+      }
+    },
+    {
+      "slug": "tomato",
+      "name": "Tomato",
+      "hex": "#FF6347",
+      "group": "Oranges",
+      "aliases": [],
+      "oklch": {
+        "l": 0.6962,
+        "c": 0.1955,
+        "h": 32.32
+      }
+    },
+    {
+      "slug": "wheat",
+      "name": "Wheat",
+      "hex": "#F5DEB3",
+      "group": "Yellows",
+      "aliases": [],
+      "oklch": {
+        "l": 0.9088,
+        "c": 0.0615,
+        "h": 83.03
+      }
+    },
+    {
+      "slug": "wisteria",
+      "name": "Wisteria",
+      "hex": "#C9A0DC",
+      "group": "Pinks",
+      "aliases": [],
+      "oklch": {
+        "l": 0.7633,
+        "c": 0.0949,
+        "h": 314.89
+      }
+    },
+    {
+      "slug": "zaffre",
+      "name": "Zaffre",
+      "hex": "#0014A8",
+      "group": "Blues",
+      "aliases": [],
+      "oklch": {
+        "l": 0.3441,
+        "c": 0.2201,
+        "h": 264.21
+      }
+    },
+    {
+      "slug": "amaranth",
+      "name": "Amaranth",
+      "hex": "#E52B50",
+      "group": "Reds",
+      "aliases": [],
+      "oklch": {
+        "l": 0.602,
+        "c": 0.2173,
+        "h": 16.84
+      }
+    },
+    {
+      "slug": "apricot",
+      "name": "Apricot",
+      "hex": "#FBCEB1",
+      "group": "Oranges",
+      "aliases": [],
+      "oklch": {
+        "l": 0.8831,
+        "c": 0.0641,
+        "h": 54.49
+      }
+    },
+    {
+      "slug": "bisque",
+      "name": "Bisque",
+      "hex": "#FFE4C4",
+      "group": "Yellows",
+      "aliases": [],
+      "oklch": {
+        "l": 0.9329,
+        "c": 0.0514,
+        "h": 71.85
+      }
+    },
+    {
+      "slug": "brick",
+      "name": "Brick",
+      "hex": "#B22222",
+      "group": "Oranges",
+      "aliases": [
+        "Firebrick"
+      ],
+      "oklch": {
+        "l": 0.4968,
+        "c": 0.1797,
+        "h": 26.81
+      }
+    },
+    {
+      "slug": "burnt-orange",
+      "name": "Burnt Orange",
+      "hex": "#CC5500",
+      "group": "Oranges",
+      "aliases": [],
+      "oklch": {
+        "l": 0.5948,
+        "c": 0.1687,
+        "h": 45.48
+      }
+    },
+    {
+      "slug": "cadet-blue",
+      "name": "Cadet Blue",
+      "hex": "#5F9EA0",
+      "group": "Teals",
+      "aliases": [],
+      "oklch": {
+        "l": 0.6577,
+        "c": 0.065,
+        "h": 198.3
+      }
+    },
+    {
+      "slug": "champagne",
+      "name": "Champagne",
+      "hex": "#F7E7CE",
+      "group": "Yellows",
+      "aliases": [],
+      "oklch": {
+        "l": 0.9342,
+        "c": 0.0373,
+        "h": 79.1
+      }
+    },
+    {
+      "slug": "dark-green",
+      "name": "Dark Green",
+      "hex": "#006400",
+      "group": "Greens",
+      "aliases": [],
+      "oklch": {
+        "l": 0.436,
+        "c": 0.1484,
+        "h": 142.5
+      }
+    },
+    {
+      "slug": "dark-red",
+      "name": "Dark Red",
+      "hex": "#8B0000",
+      "group": "Oranges",
+      "aliases": [],
+      "oklch": {
+        "l": 0.3999,
+        "c": 0.1641,
+        "h": 29.23
+      }
+    },
+    {
+      "slug": "deep-pink",
+      "name": "Deep Pink",
+      "hex": "#FF1493",
+      "group": "Reds",
+      "aliases": [],
+      "oklch": {
+        "l": 0.6549,
+        "c": 0.2613,
+        "h": 356.94
+      }
+    },
+    {
+      "slug": "dodger-blue",
+      "name": "Dodger Blue",
+      "hex": "#1E90FF",
+      "group": "Blues",
+      "aliases": [],
+      "oklch": {
+        "l": 0.652,
+        "c": 0.1901,
+        "h": 253.21
+      }
+    },
+    {
+      "slug": "forest-green",
+      "name": "Forest Green",
+      "hex": "#228B22",
+      "group": "Greens",
+      "aliases": [],
+      "oklch": {
+        "l": 0.5578,
+        "c": 0.1688,
+        "h": 142.89
+      }
+    },
+    {
+      "slug": "goldenrod",
+      "name": "Goldenrod",
+      "hex": "#DAA520",
+      "group": "Yellows",
+      "aliases": [],
+      "oklch": {
+        "l": 0.7516,
+        "c": 0.1469,
+        "h": 83.99
+      }
+    },
+    {
+      "slug": "hot-pink",
+      "name": "Hot Pink",
+      "hex": "#FF69B4",
+      "group": "Reds",
+      "aliases": [],
+      "oklch": {
+        "l": 0.7283,
+        "c": 0.1971,
+        "h": 351.99
+      }
+    },
+    {
+      "slug": "indian-red",
+      "name": "Indian Red",
+      "hex": "#CD5C5C",
+      "group": "Reds",
+      "aliases": [],
+      "oklch": {
+        "l": 0.6154,
+        "c": 0.1442,
+        "h": 22.23
+      }
+    },
+    {
+      "slug": "lime-green",
+      "name": "Lime Green",
+      "hex": "#32CD32",
+      "group": "Greens",
+      "aliases": [],
+      "oklch": {
+        "l": 0.7419,
+        "c": 0.2286,
+        "h": 142.83
+      }
+    },
+    {
+      "slug": "medium-blue",
+      "name": "Medium Blue",
+      "hex": "#0000CD",
+      "group": "Blues",
+      "aliases": [],
+      "oklch": {
+        "l": 0.3835,
+        "c": 0.2657,
+        "h": 264.05
+      }
+    },
+    {
+      "slug": "medium-purple",
+      "name": "Medium Purple",
+      "hex": "#9370DB",
+      "group": "Violets",
+      "aliases": [],
+      "oklch": {
+        "l": 0.6269,
+        "c": 0.158,
+        "h": 296.67
+      }
+    },
+    {
+      "slug": "midnight-blue",
+      "name": "Midnight Blue",
+      "hex": "#191970",
+      "group": "Violets",
+      "aliases": [],
+      "oklch": {
+        "l": 0.2881,
+        "c": 0.1436,
+        "h": 272.76
+      }
+    },
+    {
+      "slug": "misty-rose",
+      "name": "Misty Rose",
+      "hex": "#FFE4E1",
+      "group": "Neutrals",
+      "aliases": [],
+      "oklch": {
+        "l": 0.94,
+        "c": 0.0301,
+        "h": 25.28
+      }
+    },
+    {
+      "slug": "navajo-white",
+      "name": "Navajo White",
+      "hex": "#FFDEAD",
+      "group": "Yellows",
+      "aliases": [],
+      "oklch": {
+        "l": 0.9164,
+        "c": 0.073,
+        "h": 77.44
+      }
+    },
+    {
+      "slug": "orange-red",
+      "name": "Orange Red",
+      "hex": "#FF4500",
+      "group": "Oranges",
+      "aliases": [],
+      "oklch": {
+        "l": 0.6602,
+        "c": 0.2294,
+        "h": 35.4
+      }
+    },
+    {
+      "slug": "pale-green",
+      "name": "Pale Green",
+      "hex": "#98FB98",
+      "group": "Greens",
+      "aliases": [],
+      "oklch": {
+        "l": 0.9035,
+        "c": 0.1624,
+        "h": 144.09
+      }
+    },
+    {
+      "slug": "pale-turquoise",
+      "name": "Pale Turquoise",
+      "hex": "#AFEEEE",
+      "group": "Teals",
+      "aliases": [],
+      "oklch": {
+        "l": 0.9069,
+        "c": 0.0632,
+        "h": 196.09
+      }
+    },
+    {
+      "slug": "pale-violet-red",
+      "name": "Pale Violet Red",
+      "hex": "#DB7093",
+      "group": "Reds",
+      "aliases": [],
+      "oklch": {
+        "l": 0.6779,
+        "c": 0.1382,
+        "h": 0.68
+      }
+    },
+    {
+      "slug": "papaya-whip",
+      "name": "Papaya Whip",
+      "hex": "#FFEFD5",
+      "group": "Yellows",
+      "aliases": [],
+      "oklch": {
+        "l": 0.9581,
+        "c": 0.0383,
+        "h": 80.03
+      }
+    },
+    {
+      "slug": "peach-puff",
+      "name": "Peach Puff",
+      "hex": "#FFDAB9",
+      "group": "Yellows",
+      "aliases": [],
+      "oklch": {
+        "l": 0.9113,
+        "c": 0.06,
+        "h": 63.7
+      }
+    },
+    {
+      "slug": "peru",
+      "name": "Peru",
+      "hex": "#CD853F",
+      "group": "Yellows",
+      "aliases": [],
+      "oklch": {
+        "l": 0.6782,
+        "c": 0.1227,
+        "h": 62.18
+      }
+    },
+    {
+      "slug": "powder-blue",
+      "name": "Powder Blue",
+      "hex": "#B0E0E6",
+      "group": "Blues",
+      "aliases": [],
+      "oklch": {
+        "l": 0.8751,
+        "c": 0.0502,
+        "h": 205.73
+      }
+    },
+    {
+      "slug": "rosy-brown",
+      "name": "Rosy Brown",
+      "hex": "#BC8F8F",
+      "group": "Reds",
+      "aliases": [],
+      "oklch": {
+        "l": 0.6927,
+        "c": 0.0548,
+        "h": 18.57
+      }
+    },
+    {
+      "slug": "royal-blue",
+      "name": "Royal Blue",
+      "hex": "#4169E1",
+      "group": "Blues",
+      "aliases": [],
+      "oklch": {
+        "l": 0.5598,
+        "c": 0.1882,
+        "h": 266.4
+      }
+    },
+    {
+      "slug": "saddle-brown",
+      "name": "Saddle Brown",
+      "hex": "#8B4513",
+      "group": "Browns",
+      "aliases": [],
+      "oklch": {
+        "l": 0.4708,
+        "c": 0.1121,
+        "h": 50.85
+      }
+    },
+    {
+      "slug": "sandy-brown",
+      "name": "Sandy Brown",
+      "hex": "#F4A460",
+      "group": "Oranges",
+      "aliases": [],
+      "oklch": {
+        "l": 0.784,
+        "c": 0.1269,
+        "h": 59.71
+      }
+    },
+    {
+      "slug": "sea-green",
+      "name": "Sea Green",
+      "hex": "#2E8B57",
+      "group": "Greens",
+      "aliases": [],
+      "oklch": {
+        "l": 0.5685,
+        "c": 0.1187,
+        "h": 154.95
+      }
+    },
+    {
+      "slug": "seashell",
+      "name": "Seashell",
+      "hex": "#FFF5EE",
+      "group": "Neutrals",
+      "aliases": [],
+      "oklch": {
+        "l": 0.976,
+        "c": 0.0143,
+        "h": 57.59
+      }
+    },
+    {
+      "slug": "spring-green",
+      "name": "Spring Green",
+      "hex": "#00FF7F",
+      "group": "Greens",
+      "aliases": [],
+      "oklch": {
+        "l": 0.8749,
+        "c": 0.2353,
+        "h": 151.02
+      }
+    },
+    {
+      "slug": "steel-blue",
+      "name": "Steel Blue",
+      "hex": "#4682B4",
+      "group": "Blues",
+      "aliases": [],
+      "oklch": {
+        "l": 0.588,
+        "c": 0.0993,
+        "h": 245.74
+      }
+    },
+    {
+      "slug": "white-smoke",
+      "name": "White Smoke",
+      "hex": "#F5F5F5",
+      "group": "Neutrals",
+      "aliases": [],
+      "oklch": {
+        "l": 0.9702,
+        "c": 0,
+        "h": 0
+      }
+    },
+    {
+      "slug": "yellow-green",
+      "name": "Yellow Green",
+      "hex": "#9ACD32",
+      "group": "Greens",
+      "aliases": [],
+      "oklch": {
+        "l": 0.7849,
+        "c": 0.1837,
+        "h": 126.64
+      }
+    },
+    {
+      "slug": "chartreuse-dfff00",
+      "name": "Chartreuse",
+      "hex": "#DFFF00",
+      "group": "Greens",
+      "aliases": [],
+      "oklch": {
+        "l": 0.9437,
+        "c": 0.2208,
+        "h": 118.54
+      }
+    },
+    {
+      "slug": "cobalt-blue",
+      "name": "Cobalt Blue",
+      "hex": "#0047AB",
+      "group": "Blues",
+      "aliases": [],
+      "oklch": {
+        "l": 0.4284,
+        "c": 0.172,
+        "h": 259.7
+      }
+    },
+    {
+      "slug": "cornflower",
+      "name": "Cornflower",
+      "hex": "#6495ED",
+      "group": "Blues",
+      "aliases": [],
+      "oklch": {
+        "l": 0.6746,
+        "c": 0.1414,
+        "h": 261.34
+      }
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import {
+  anchoredScale,
+  contrastRatio,
+  deriveRoles,
+  formatColor,
+  generateShadesOnDemand,
+  hexToOklch,
+  oklabDistance,
+} from '../src/lib/color.js';
+
+describe('OKLCH Color Engine & Data Guarantees', () => {
+  it('keeps anchor exact, lightness monotonically decreasing, and all steps in gamut', () => {
+    for (const hex of ['#E63946', '#2F45D9', '#FACC15', '#10B981', '#F8FAFC', '#1E293B']) {
+      const scale = anchoredScale(hex);
+      expect(scale).toHaveLength(11);
+      const anchor = scale.find((s) => s.isAnchor);
+      expect(anchor).toBeTruthy();
+      expect(anchor.hex).toBe(hex);
+
+      for (let i = 1; i < scale.length; i += 1) {
+        expect(scale[i].l).toBeLessThan(scale[i - 1].l);
+        expect(scale[i].hex).toMatch(/^#[0-9A-F]{6}$/);
+      }
+    }
+  });
+
+  it('derives Secondary and Accent >= 0.10 OKLab from Primary and respects locks', () => {
+    const roles = deriveRoles('#2F45D9');
+    expect(roles.primary).toBe('#2F45D9');
+    expect(oklabDistance(roles.primary, roles.secondary)).toBeGreaterThanOrEqual(0.1);
+    expect(oklabDistance(roles.primary, roles.accent)).toBeGreaterThanOrEqual(0.1);
+    expect(hexToOklch(roles.neutral).c).toBeLessThanOrEqual(0.025);
+
+    // Locked role stays unchanged when primary shifts
+    const locked = deriveRoles('#DC2626', { secondary: true }, roles);
+    expect(locked.primary).toBe('#DC2626');
+    expect(locked.secondary).toBe(roles.secondary);
+  });
+
+  it('formats colors consistently and computes WebAIM contrast ratios', () => {
+    expect(contrastRatio('#000000', '#FFFFFF')).toBeCloseTo(21, 1);
+    expect(formatColor('#2F45D9', 'hex')).toBe('#2F45D9');
+    expect(formatColor('#2F45D9', 'rgb')).toMatch(/^rgb\(/);
+    expect(formatColor('#2F45D9', 'hsl')).toMatch(/^hsl\(/);
+    expect(formatColor('#2F45D9', 'oklch')).toMatch(/^oklch\(/);
+
+    const grid = generateShadesOnDemand('#2F45D9');
+    expect(grid).toHaveLength(11);
+    expect(grid[0]).toHaveLength(6);
+  });
+
+  it('exports deduplicated families (~134 unique from 219) and 177 normalized UI packs', () => {
+    const fData = JSON.parse(fs.readFileSync('src/data/families.json', 'utf8'));
+    expect(fData.rawCount).toBe(219);
+    expect(fData.uniqueCount).toBe(134);
+    expect(fData.families).toHaveLength(134);
+    expect(new Set(fData.families.map((f) => f.hex)).size).toBe(134);
+
+    const packs = JSON.parse(fs.readFileSync('src/data/uiPacks.json', 'utf8'));
+    expect(packs).toHaveLength(177);
+    expect(new Set(packs.map((p) => p.name.toLowerCase())).size).toBe(177);
+    for (const pack of packs) {
+      const nc = hexToOklch(pack.neutral).c;
+      expect(nc).toBeGreaterThanOrEqual(0.008);
+      expect(nc).toBeLessThanOrEqual(0.025);
+      expect(pack.description).toMatch(/primary, .* secondary, .* accent\.$/);
+    }
+  });
+});
