@@ -2,13 +2,54 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/color-universe.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Color Universe — a professional playground to explore thousands of curated color shades with instant HEX copy."
+      content="Color Universe — interactive 3D OKLCH color space, 134 unique color families, 177 UI palette packs, and live semantic role studio."
     />
-    <title>Color Universe</title>
+    <meta name="theme-color" content="#F6F4EE" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta property="og:title" content="Color Universe — Every color has a place" />
+    <meta property="og:description" content="Explore 134 unique OKLCH color families in 3D, test 177 UI packs, and build role-based palettes." />
+    <meta property="og:image" content="https://coloruniverse.netlify.app/og-image-1200x630.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://coloruniverse.netlify.app/og-image-1200x630.png" />
+    <title>Color Universe — Every color has a place</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('cu3d-theme');
+          var mode =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          var isDark = mode === 'dark';
+          var root = document.documentElement;
+          root.classList.toggle('dark', isDark);
+          root.dataset.theme = mode;
+          root.style.colorScheme = mode;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', isDark ? '#0B0B0F' : '#F6F4EE');
+
+          if (localStorage.getItem('cu3d-apply-site') === '1') {
+            var sp = localStorage.getItem('cu3d-site-primary') || '';
+            if (/^#[0-9A-Fa-f]{6}$/.test(sp)) {
+              var n = parseInt(sp.slice(1), 16);
+              var r = (n >> 16) & 255;
+              var g = (n >> 8) & 255;
+              var b = n & 255;
+              root.style.setProperty('--cu-accent-rgb', r + ' ' + g + ' ' + b);
+              root.style.setProperty('--cu-accent', sp);
+              var lum = r * 0.2126 + g * 0.7152 + b * 0.0722;
+              root.style.setProperty('--cu-accent-ink-rgb', lum > 140 ? '20 19 15' : '255 255 255');
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

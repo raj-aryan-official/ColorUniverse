@@ -1,21 +1,33 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: 'class',
-  content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
+  content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Poppins"', 'sans-serif'],
+        display: ['"Fraunces Variable"', 'Georgia', 'serif'],
+        sans: ['"Instrument Sans Variable"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono Variable"', 'ui-monospace', 'monospace'],
       },
-      boxShadow: {
-        soft: '0 10px 30px rgba(16, 24, 40, 0.12)',
-        glow: '0 15px 40px rgba(16, 24, 40, 0.18)',
+      colors: {
+        bg: 'rgb(var(--bg-rgb) / <alpha-value>)',
+        surface: 'rgb(var(--surface-rgb) / <alpha-value>)',
+        'surface-2': 'rgb(var(--surface-2-rgb) / <alpha-value>)',
+        ink: 'rgb(var(--ink-rgb) / <alpha-value>)',
+        'ink-muted': 'rgb(var(--ink-muted-rgb) / <alpha-value>)',
+        line: 'var(--line)',
+        accent: 'rgb(var(--cu-accent-rgb) / <alpha-value>)',
+        'accent-ink': 'rgb(var(--cu-accent-ink-rgb) / <alpha-value>)',
+      },
+      borderRadius: {
+        chip: '6px',
+        control: '8px',
+        card: '10px',
       },
       transitionTimingFunction: {
-        'gentle': 'cubic-bezier(0.4, 0, 0.2, 1)',
+        editorial: 'cubic-bezier(.2,.8,.2,1)',
       },
     },
   },
   plugins: [],
 };
-
