@@ -4,25 +4,52 @@
 
 @layer base {
   :root {
-    --bg-rgb: 246 244 238;
-    --surface-rgb: 252 251 247;
-    --surface-2-rgb: 238 235 227;
-    --ink-rgb: 20 19 15;
-    --ink-muted-rgb: 87 83 74;
+    --bg: #F6F4EE;
+    --surface-1: #FFFFFF;
+    --surface-2: #EFECE4;
+    --surface-3: #E6E2D8;
+    --ink: #14130F;
+    --muted: #5E5B52;
+    --faint: #7A766A;
     --line: rgba(20, 19, 15, 0.12);
+    --line-strong: rgba(20, 19, 15, 0.32);
+    --accent: #2F45D9;
+    --accent-ink: #FFFFFF;
+    --shadow: rgba(20, 19, 15, 0.18);
+
+    --bg-rgb: 246 244 238;
+    --surface-rgb: 255 255 255;
+    --surface-2-rgb: 239 236 228;
+    --surface-3-rgb: 230 226 216;
+    --ink-rgb: 20 19 15;
+    --ink-muted-rgb: 94 91 82;
     --cu-accent-rgb: 47 69 217;
     --cu-accent: #2F45D9;
     --cu-accent-ink-rgb: 255 255 255;
     --ease-editorial: cubic-bezier(.2, .8, .2, 1);
   }
 
+  :root[data-theme='dark'],
   .dark {
+    --bg: #0B0B0F;
+    --surface-1: #121217;
+    --surface-2: #1A1A21;
+    --surface-3: #23232B;
+    --ink: #EDEAE2;
+    --muted: #A8A59C;
+    --faint: #75726A;
+    --line: rgba(237, 234, 226, 0.13);
+    --line-strong: rgba(237, 234, 226, 0.34);
+    --accent: #8C9BFF;
+    --accent-ink: #0B0B0F;
+    --shadow: rgba(0, 0, 0, 0.6);
+
     --bg-rgb: 11 11 15;
-    --surface-rgb: 18 19 26;
-    --surface-2-rgb: 26 28 38;
+    --surface-rgb: 18 18 23;
+    --surface-2-rgb: 26 26 33;
+    --surface-3-rgb: 35 35 43;
     --ink-rgb: 237 234 226;
-    --ink-muted-rgb: 162 158 148;
-    --line: rgba(237, 234, 226, 0.12);
+    --ink-muted-rgb: 168 165 156;
     --cu-accent-rgb: 140 155 255;
     --cu-accent: #8C9BFF;
     --cu-accent-ink-rgb: 11 11 15;
@@ -45,12 +72,24 @@
   }
 
   html {
-    background-color: rgb(var(--bg-rgb));
-    color: rgb(var(--ink-rgb));
+    background-color: var(--bg);
+    color: var(--ink);
     font-family: 'Instrument Sans Variable', 'Instrument Sans Fallback', system-ui, sans-serif;
     line-height: 1.5;
+    scrollbar-color: var(--line-strong) transparent;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: rgb(var(--cu-accent-rgb) / 0.22);
+    color: var(--ink);
+  }
+
+  input,
+  select,
+  textarea {
+    caret-color: var(--cu-accent);
   }
 
   h1, h2, h3, .font-display {

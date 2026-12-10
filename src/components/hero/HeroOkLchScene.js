@@ -41,11 +41,19 @@ export function createOkLchScene({
   const cluster = new THREE.Group();
   scene.add(cluster);
 
-  const keyLight = new THREE.DirectionalLight(0xffffff, 1.55);
+  const initialDark = initialTheme === 'dark';
+  const hemiLight = new THREE.HemisphereLight(0xffffff, 0x262630, initialDark ? 0.72 : 1.25);
+  const keyLight = new THREE.DirectionalLight(0xffffff, initialDark ? 1.25 : 1.55);
   keyLight.position.set(14, 18, 16);
-  const rimLight = new THREE.DirectionalLight(0xdbe4ff, 0.75);
+  const rimLight = new THREE.DirectionalLight(0xdbe4ff, initialDark ? 1.35 : 0.65);
   rimLight.position.set(-16, -6, -14);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x262630, 1.1), keyLight, rimLight);
+  scene.add(hemiLight, keyLight, rimLight);
+
+  const lightTargets = {
+    hemi: hemiLight.intensity,
+    key: keyLight.intensity,
+    rim: rimLight.intensity,
+  };
 
   const guides = createSceneGuidesAndDust(cluster, families, initialTheme);
 
@@ -193,6 +201,11 @@ export function createOkLchScene({
       dt,
     });
 
+    const lightAlpha = reduceMotion ? 1 : 1 - Math.exp(-dt * 8);
+    hemiLight.intensity += (lightTargets.hemi - hemiLight.intensity) * lightAlpha;
+    keyLight.intensity += (lightTargets.key - keyLight.intensity) * lightAlpha;
+    rimLight.intensity += (lightTargets.rim - rimLight.intensity) * lightAlpha;
+
     input.runRaycast();
     renderer.render(scene, camera);
 
@@ -210,6 +223,9 @@ export function createOkLchScene({
     updateTheme(nextTheme) {
       const dark = nextTheme === 'dark';
       bgColor.set(dark ? '#0B0B0F' : '#F6F4EE');
+      lightTargets.hemi = dark ? 0.72 : 1.25;
+      lightTargets.key = dark ? 1.25 : 1.55;
+      lightTargets.rim = dark ? 1.35 : 0.65;
       guides.setThemeColors(dark);
     },
     updateGroup(nextGroup) {
