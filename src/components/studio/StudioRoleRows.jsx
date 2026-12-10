@@ -72,7 +72,7 @@ export function StudioRoleRows({ roles, locks, onToggleLock, onSelectPrimary }) 
                 )}
               </div>
 
-              <div className="grid grid-cols-11 gap-1">
+              <div className="grid grid-cols-4 gap-1 sm:grid-cols-6 md:grid-cols-11">
                 {scale.map((item) => {
                   const isPrimaryCell =
                     item.hex.toUpperCase() === roles.primary.toUpperCase();

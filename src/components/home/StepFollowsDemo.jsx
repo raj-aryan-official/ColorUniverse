@@ -38,7 +38,7 @@ export function StepFollowsDemo() {
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* 11-step selector ladder */}
-          <div className="grid grid-cols-11 gap-1.5 rounded-card border border-line bg-surface p-4 lg:col-span-5 lg:grid-cols-1 lg:gap-1.5">
+          <div className="grid grid-cols-3 gap-1.5 rounded-card border border-line bg-surface p-4 sm:grid-cols-6 lg:col-span-5 lg:grid-cols-1">
             {baseScale.map((stepObj) => {
               const active = seedHex === stepObj.hex;
               return (

@@ -8,8 +8,8 @@ const ROW_TWO = familiesData.families.slice(32, 64);
 function MarqueeStrip({ items, slow }) {
   const doubled = [...items, ...items];
   return (
-    <div className="flex overflow-hidden py-1.5">
-      <div className={`flex shrink-0 gap-2.5 ${slow ? 'animate-marquee-slower' : 'animate-marquee-slow'}`}>
+    <div className="w-full max-w-full overflow-hidden py-1.5">
+      <div className={`flex w-max shrink-0 gap-2.5 ${slow ? 'animate-marquee-slower' : 'animate-marquee-slow'}`}>
         {doubled.map((fam, idx) => (
           <Link
             key={`${fam.slug}-${idx}`}
@@ -28,7 +28,7 @@ function MarqueeStrip({ items, slow }) {
 
 export function ColorMarquee() {
   return (
-    <section aria-label="Color families ticker" className="border-y border-line bg-surface py-6">
+    <section aria-label="Color families ticker" className="w-full overflow-hidden border-y border-line bg-surface py-6">
       <MarqueeStrip items={ROW_ONE} slow={false} />
       <MarqueeStrip items={ROW_TWO} slow />
     </section>

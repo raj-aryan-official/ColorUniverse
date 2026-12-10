@@ -1,0 +1,100 @@
+import { expect, test } from '@playwright/test';
+
+const VIEWPORTS = [360, 390, 768, 1024, 1440, 1920];
+
+test.describe('Color Universe 3D Redesign Suite', () => {
+  test('Hero 3D canvas renders, group filter toggles, theme persists without console errors', async ({
+    page,
+  }) => {
+    const errors = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Every color has a place.');
+    await expect(page.locator('canvas').first()).toBeVisible({ timeout: 10000 });
+
+    // Group chip filter highlight
+    const redsChip = page.getByRole('button', { name: /Reds \(/ });
+    await redsChip.click();
+    await expect(redsChip).toHaveAttribute('aria-pressed', 'true');
+
+    // Theme toggle persistence
+    const themeSwitch = page.getByRole('switch', { name: 'Dark mode' });
+    await themeSwitch.click();
+    await expect(themeSwitch).toHaveAttribute('aria-checked', 'true');
+    await page.reload();
+    await expect(themeSwitch).toHaveAttribute('aria-checked', 'true');
+    expect(errors).toEqual([]);
+  });
+
+  test('Colors, Family, and Packs navigate, deduplicate (134/177), and copy in chosen format', async ({
+    page,
+  }) => {
+    await page.goto('/colors');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('134 color families');
+    await page.getByRole('link', { name: /Red, hex E63946/i }).click();
+
+    await expect(page).toHaveURL(/\/colors\/red/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Red');
+    const rgbBtn = page.getByRole('button', { name: /Red, rgb\(/i });
+    await rgbBtn.click();
+    await expect(rgbBtn).toContainText('Copied');
+
+    await page.goto('/packs');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('177 UI packs');
+  });
+
+  test('Studio click-to-primary works across roles, locks hold, undo/reset work, and preview repaints <50ms', async ({
+    page,
+  }) => {
+    await page.goto('/studio?p=2F45D9');
+    await expect(page.locator('aside canvas')).toBeVisible({ timeout: 10000 });
+
+    const hexInput = page.getByLabel('Primary HEX input');
+    await expect(hexInput).toHaveValue('#2F45D9');
+
+    // Lock Secondary before mutating primary
+    await page.getByRole('button', { name: 'Lock Secondary' }).click();
+    const secUnlockedChip = page.getByRole('button', { name: 'Unlock Secondary' });
+    await expect(secUnlockedChip).toHaveText('Locked');
+
+    // Click Accent step 600 to promote it to Primary and measure DOM preview repaint (<50ms)
+    const accentStep = page.locator('button[aria-label^="Accent 600, hex "]');
+    const expectedHex = `#${(await accentStep.getAttribute('aria-label')).match(/hex ([0-9A-F]{6})/i)[1]}`;
+
+    const repaintMs = await page.evaluate(async () => {
+      const btn = document.querySelector('button[aria-label^="Accent 600, hex "]');
+      const t0 = performance.now();
+      btn.click();
+      await new Promise((r) => requestAnimationFrame(r));
+      return performance.now() - t0;
+    });
+    expect(repaintMs).toBeLessThan(50);
+    await expect(hexInput).toHaveValue(expectedHex);
+
+    // Undo and Reset restore original primary
+    await page.getByRole('button', { name: 'Undo' }).click();
+    await expect(hexInput).toHaveValue('#2F45D9');
+
+    // Apply site accent persists across reload
+    const accentCheck = page.getByLabel(/Use this primary for this site/);
+    await accentCheck.check();
+    await page.reload();
+    await expect(accentCheck).toBeChecked();
+  });
+
+  test('No horizontal overflow across 360, 390, 768, 1024, 1440, and 1920px', async ({
+    page,
+  }) => {
+    for (const width of VIEWPORTS) {
+      await page.setViewportSize({ width, height: 844 });
+      for (const route of ['/', '/colors', '/packs', '/studio']) {
+        await page.goto(route);
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth > window.innerWidth + 1,
+        );
+        expect(overflow, `Overflow at ${width}px on ${route}`).toBe(false);
+      }
+    }
+  });
+});

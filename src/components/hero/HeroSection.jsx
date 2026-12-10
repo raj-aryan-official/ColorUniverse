@@ -110,37 +110,39 @@ export function HeroSection() {
         <h1
           className="font-display font-bold text-ink"
           style={{
-            fontSize: 'clamp(3.2rem, 10.5vw, 9.6rem)',
+            fontSize: 'clamp(2.75rem, 10.5vw, 9.6rem)',
             lineHeight: 0.93,
             letterSpacing: '-0.045em',
           }}
         >
           {HEADLINE_WORDS.map((word, idx) => (
-            <span
-              key={word.text}
-              className="inline-block overflow-hidden align-bottom"
-              style={{ marginRight: idx === HEADLINE_WORDS.length - 1 ? 0 : '0.22em' }}
-            >
-              <motion.span
-                initial={reduceMotion ? false : { y: '108%', opacity: 0 }}
-                animate={{ y: '0%', opacity: 1 }}
-                transition={{
-                  duration: reduceMotion ? 0 : 0.72,
-                  delay: reduceMotion ? 0 : idx * 0.09,
-                  ease: [0.2, 0.8, 0.2, 1],
-                }}
-                className={`inline-block ${word.accent ? 'italic' : ''}`}
-                style={
-                  word.accent
-                    ? {
-                        color: VIVID_CYCLE[colorIdx],
-                        transition: 'color 900ms cubic-bezier(.2,.8,.2,1)',
-                      }
-                    : undefined
-                }
+            <span key={word.text}>
+              <span
+                className="inline-block overflow-hidden align-bottom"
+                style={{ marginRight: idx === HEADLINE_WORDS.length - 1 ? 0 : '0.22em' }}
               >
-                {word.text}
-              </motion.span>
+                <motion.span
+                  initial={reduceMotion ? false : { y: '108%', opacity: 0 }}
+                  animate={{ y: '0%', opacity: 1 }}
+                  transition={{
+                    duration: reduceMotion ? 0 : 0.72,
+                    delay: reduceMotion ? 0 : idx * 0.09,
+                    ease: [0.2, 0.8, 0.2, 1],
+                  }}
+                  className={`inline-block ${word.accent ? 'italic' : ''}`}
+                  style={
+                    word.accent
+                      ? {
+                          color: VIVID_CYCLE[colorIdx],
+                          transition: 'color 900ms cubic-bezier(.2,.8,.2,1)',
+                        }
+                      : undefined
+                  }
+                >
+                  {word.text}
+                </motion.span>
+              </span>
+              {idx < HEADLINE_WORDS.length - 1 && <span className="sr-only"> </span>}
             </span>
           ))}
         </h1>
