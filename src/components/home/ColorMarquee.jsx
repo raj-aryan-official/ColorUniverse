@@ -18,7 +18,7 @@ function MarqueeStrip({ items, slow }) {
             style={{ backgroundColor: fam.hex, color: readableOn(fam.hex) }}
           >
             <span>{fam.name}</span>
-            <span className="font-mono opacity-80">{fam.hex}</span>
+            <span className="font-mono">{fam.hex}</span>
           </Link>
         ))}
       </div>

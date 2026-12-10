@@ -98,7 +98,7 @@ export default function FamilyPage() {
       >
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-widest opacity-80">
+            <p className="text-xs font-semibold uppercase tracking-widest">
               {family.group}
             </p>
             <h1 className="font-display text-5xl font-bold tracking-tight sm:text-7xl">
@@ -111,7 +111,7 @@ export default function FamilyPage() {
             )}
             {family.aliases?.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5 pt-2">
-                <span className="text-xs font-medium opacity-80">Also called:</span>
+                <span className="text-xs font-medium">Also called:</span>
                 {family.aliases.map((alias) => (
                   <span
                     key={alias}
@@ -133,12 +133,13 @@ export default function FamilyPage() {
                 <button
                   key={fmt}
                   type="button"
+                  data-testid={`copy-${fmt}`}
                   onClick={() => handleCopy(family.hex, `${family.name} ${fmt.toUpperCase()}`, key, fmt)}
-                  aria-label={`${family.name}, ${labelText}, click to copy`}
                   className="btn-motion rounded-control border px-3 py-2 text-left font-mono text-xs font-semibold focus-ring"
                   style={{ borderColor: 'currentColor' }}
                 >
-                  <span className="block text-[10px] uppercase opacity-75">{fmt}</span>
+                  <span className="sr-only">{family.name}, click to copy </span>
+                  <span className="block text-[10px] uppercase">{fmt}</span>
                   <span>{copiedKey === key ? 'Copied' : labelText}</span>
                 </button>
               );
@@ -173,13 +174,13 @@ export default function FamilyPage() {
                     ease: [0.2, 0.8, 0.2, 1],
                   }}
                   onClick={() => handleCopy(item.hex, `${family.name} ${item.step}`, key)}
-                  aria-label={`${family.name} ${item.step}, hex ${item.hex.slice(1)}, click to copy`}
                   className="flex w-full items-center justify-between rounded-chip border border-line px-3.5 py-2.5 text-left transition-transform hover:-translate-y-0.5 focus-ring"
                   style={{ backgroundColor: item.hex, color: readableOn(item.hex) }}
                 >
+                  <span className="sr-only">{family.name}, click to copy </span>
                   <div className="flex items-center gap-2.5">
                     <span className="w-7 font-mono text-xs font-bold">{item.step}</span>
-                    <span className="text-xs opacity-90">{item.useFor}</span>
+                    <span className="text-xs">{item.useFor}</span>
                     {item.isAnchor && (
                       <span className="rounded-[4px] border border-current px-1.5 py-0.5 font-mono text-[10px] font-bold">
                         Base

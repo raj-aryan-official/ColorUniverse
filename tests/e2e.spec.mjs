@@ -48,11 +48,11 @@ test.describe('Color Universe 3D Redesign Suite', () => {
   }) => {
     await page.goto('/colors');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('634 color families');
-    await page.getByRole('link', { name: /Red, hex E63946/i }).click();
+    await page.getByRole('link', { name: /Reds Red #E63946/i }).click();
 
     await expect(page).toHaveURL(/\/colors\/red/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Red');
-    const rgbBtn = page.getByRole('button', { name: /Red, rgb\(/i });
+    const rgbBtn = page.getByTestId('copy-rgb');
     await rgbBtn.click();
     await expect(rgbBtn).toContainText('Copied');
 
@@ -82,11 +82,11 @@ test.describe('Color Universe 3D Redesign Suite', () => {
     await expect(secUnlockedChip).toHaveText('Locked');
 
     // Click Accent step 600 to promote it to Primary and measure DOM preview repaint (<50ms)
-    const accentStep = page.locator('button[aria-label^="Accent 600, hex "]');
-    const expectedHex = `#${(await accentStep.getAttribute('aria-label')).match(/hex ([0-9A-F]{6})/i)[1]}`;
+    const accentStep = page.locator('[data-role-step="accent-600"]');
+    const expectedHex = (await accentStep.textContent()).match(/#[0-9A-F]{6}/i)[0].toUpperCase();
 
     const repaintMs = await page.evaluate(async () => {
-      const btn = document.querySelector('button[aria-label^="Accent 600, hex "]');
+      const btn = document.querySelector('[data-role-step="accent-600"]');
       const t0 = performance.now();
       btn.click();
       await new Promise((r) => requestAnimationFrame(r));

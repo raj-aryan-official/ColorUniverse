@@ -255,6 +255,7 @@ export function StudioPreview({ roles }) {
             </div>
 
             <div
+              role="img"
               className="flex h-28 items-end gap-2 rounded-control border p-3"
               style={{ borderColor: 'var(--st-line)', backgroundColor: 'var(--st-surface-2)' }}
               aria-label="Sample palette bar chart"

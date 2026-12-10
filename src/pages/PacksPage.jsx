@@ -72,7 +72,7 @@ export default function PacksPage() {
                   : 'border-line bg-surface text-ink-muted hover:text-ink'
               }`}
             >
-              {item.name} <span className="font-mono opacity-75">({item.count})</span>
+              {item.name} <span className="font-mono">({item.count})</span>
             </button>
           );
         })}

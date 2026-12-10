@@ -171,7 +171,7 @@ export function HeroSection({ activeGroup, onSelectGroup }) {
                     : 'border-line bg-surface/90 text-ink-muted hover:text-ink'
                 }`}
               >
-                {group} <span className="font-mono opacity-75">({count})</span>
+                {group} <span className="font-mono">({count})</span>
               </button>
             );
           })}

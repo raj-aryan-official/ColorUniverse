@@ -90,7 +90,7 @@ export function StudioRoleRows({ roles, locks, onToggleLock, onSelectPrimary }) 
                             handleCopyCell(null, item.hex, `${cfg.label} ${item.step}`, cellKey);
                           }
                         }}
-                        aria-label={`${cfg.label} ${item.step}, hex ${item.hex.slice(1)}, click to set primary`}
+                        data-role-step={`${cfg.key}-${item.step}`}
                         className={`flex h-14 w-full flex-col justify-between rounded-chip border p-1.5 text-left transition-transform hover:-translate-y-0.5 focus-ring ${
                           isPrimaryCell
                             ? 'ring-2 ring-ink ring-offset-2 ring-offset-surface'
@@ -98,13 +98,14 @@ export function StudioRoleRows({ roles, locks, onToggleLock, onSelectPrimary }) 
                         }`}
                         style={{ backgroundColor: item.hex, color: fg }}
                       >
+                        <span className="sr-only">{cfg.label} </span>
                         <span className="font-mono text-[10px] font-bold">{item.step}</span>
                         {isPrimaryCell ? (
                           <span className="truncate font-mono text-[9px] font-bold uppercase">
                             Primary
                           </span>
                         ) : (
-                          <span className="hidden truncate font-mono text-[9px] opacity-80 xl:inline">
+                          <span className="hidden truncate font-mono text-[9px] xl:inline">
                             {item.hex}
                           </span>
                         )}

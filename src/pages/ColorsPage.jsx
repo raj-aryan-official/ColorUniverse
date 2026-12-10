@@ -113,7 +113,7 @@ export default function ColorsPage() {
                   : 'border-line bg-surface text-ink-muted hover:text-ink'
               }`}
             >
-              {g} <span className="font-mono opacity-75">({count})</span>
+              {g} <span className="font-mono">({count})</span>
             </button>
           );
         })}
@@ -158,7 +158,6 @@ export default function ColorsPage() {
                         e.preventDefault();
                         navigateWithViewTransition(navigate, `/colors/${fam.slug}`, reduceMotion);
                       }}
-                      aria-label={`${fam.name}, hex ${fam.hex.slice(1)}, open family`}
                       className="flex flex-col justify-between overflow-hidden rounded-card border border-line transition-shadow hover:shadow-md focus-ring"
                       style={{
                         backgroundColor: fam.hex,
@@ -167,11 +166,11 @@ export default function ColorsPage() {
                       }}
                     >
                       <div className="space-y-1 p-5 pb-10">
-                        <p className="text-xs font-medium opacity-80">{fam.group}</p>
+                        <p className="text-xs font-medium">{fam.group}</p>
                         <h2 className="font-display text-2xl font-bold leading-tight">
                           {fam.name}
                         </h2>
-                        <p className="font-mono text-xs font-semibold opacity-90">{fam.hex}</p>
+                        <p className="font-mono text-xs font-semibold">{fam.hex}</p>
                       </div>
 
                       <div className="grid h-8 grid-cols-5 border-t border-black/15">
