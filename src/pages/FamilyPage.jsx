@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import familiesData from '../data/families.json';
 import { anchoredScale, formatColor, generateShadesOnDemand, readableOn } from '../lib/color';
+import { familyTransitionName, navigateWithViewTransition } from '../lib/viewTransitions';
+import { HueSlice3DPlane } from '../components/family/HueSlice3DPlane';
 import { useAppStore } from '../store/useAppStore';
 import { useCopiedState } from '../hooks/useCopiedState';
 
@@ -10,8 +12,10 @@ const FORMAT_BUTTONS = ['hex', 'rgb', 'hsl', 'oklch'];
 
 export default function FamilyPage() {
   const { slug } = useParams();
+  const location = useLocation();
+  const navigate = useNavigate();
   const { copyColorValue, reduceMotion } = useAppStore();
-  const { copiedKey, markCopied } = useCopiedState();
+  const { copiedKey, markCopied } = useCopiedState(1200);
   const [nearestName, setNearestName] = useState(null);
 
   const famIndex = useMemo(
@@ -62,6 +66,7 @@ export default function FamilyPage() {
   }
 
   const heroInk = readableOn(family.hex);
+  const skipClipFallback = reduceMotion || Boolean(location.state?.viewTransitioned);
 
   const handleCopy = async (hex, label, key, fmt) => {
     await copyColorValue({ hex, label, formatOverride: fmt });
@@ -78,13 +83,18 @@ export default function FamilyPage() {
         <span className="font-semibold text-ink">{family.name}</span>
       </nav>
 
-      {/* Clip-path hero panel */}
+      {/* Shared View Transition hero (falls back to 0.8s clip-path wipe when opened directly or without VT) */}
       <motion.section
-        initial={reduceMotion ? false : { clipPath: 'inset(0 0 100% 0)' }}
+        key={family.slug}
+        initial={skipClipFallback ? false : { clipPath: 'inset(0 0 100% 0)' }}
         animate={{ clipPath: 'inset(0 0 0% 0)' }}
         transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}
         className="rounded-card border border-line p-6 sm:p-10"
-        style={{ backgroundColor: family.hex, color: heroInk }}
+        style={{
+          backgroundColor: family.hex,
+          color: heroInk,
+          viewTransitionName: familyTransitionName(family.slug),
+        }}
       >
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="space-y-2">
@@ -145,23 +155,30 @@ export default function FamilyPage() {
       </motion.section>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        {/* Left: 11-step anchored scale ladder */}
-        <section className="space-y-3 lg:col-span-5">
+        {/* Left: 11-step anchored scale ladder (40ms row stagger) */}
+        <section className="space-y-3 lg:col-span-4">
           <h2 className="font-display text-2xl font-bold text-ink">11-step scale</h2>
           <div className="space-y-1.5">
-            {scale.map((item) => {
+            {scale.map((item, idx) => {
               const key = `step-${item.step}`;
               return (
-                <button
-                  key={item.step}
+                <motion.button
+                  key={`${family.slug}-${item.step}`}
                   type="button"
+                  initial={reduceMotion ? false : { opacity: 0, x: -16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    duration: reduceMotion ? 0 : 0.34,
+                    delay: reduceMotion ? 0 : idx * 0.04,
+                    ease: [0.2, 0.8, 0.2, 1],
+                  }}
                   onClick={() => handleCopy(item.hex, `${family.name} ${item.step}`, key)}
                   aria-label={`${family.name} ${item.step}, hex ${item.hex.slice(1)}, click to copy`}
                   className="flex w-full items-center justify-between rounded-chip border border-line px-3.5 py-2.5 text-left transition-transform hover:-translate-y-0.5 focus-ring"
                   style={{ backgroundColor: item.hex, color: readableOn(item.hex) }}
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="w-8 font-mono text-xs font-bold">{item.step}</span>
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-7 font-mono text-xs font-bold">{item.step}</span>
                     <span className="text-xs opacity-90">{item.useFor}</span>
                     {item.isAnchor && (
                       <span className="rounded-[4px] border border-current px-1.5 py-0.5 font-mono text-[10px] font-bold">
@@ -169,57 +186,78 @@ export default function FamilyPage() {
                       </span>
                     )}
                   </div>
-                  <span className="font-mono text-xs font-semibold">
+                  <span className="shrink-0 font-mono text-xs font-semibold">
                     {copiedKey === key ? 'Copied' : item.hex}
                   </span>
-                </button>
+                </motion.button>
               );
             })}
           </div>
         </section>
 
-        {/* Right: On-demand 11 lightness x 6 chroma shade grid */}
-        <section className="space-y-3 lg:col-span-7">
-          <div className="flex items-baseline justify-between gap-2">
-            <h2 className="font-display text-2xl font-bold text-ink">
-              Lightness x Chroma spectrum (66 on-demand shades)
-            </h2>
-            <span className="font-mono text-xs text-ink-muted">
-              Hue {Math.round(family.oklch.h)}°
-            </span>
-          </div>
+        {/* Right: On-demand 11 x 6 shade grid next to the 3D tilting glossy slice */}
+        <section className="space-y-5 lg:col-span-8">
+          <h2 className="font-display text-2xl font-bold text-ink">
+            Lightness × Chroma spectrum (66 on-demand shades)
+          </h2>
 
-          <div className="space-y-1.5 rounded-card border border-line bg-surface p-3">
-            {shadeMatrix.map((row, rIdx) => (
-              <div key={`row-${rIdx}`} className="grid grid-cols-6 gap-1.5">
-                {row.map((cell) => {
-                  const key = `cell-${cell.id}`;
-                  return (
-                    <button
-                      key={cell.id}
-                      type="button"
-                      onClick={() => handleCopy(cell.hex, `${family.name} shade`, key)}
-                      aria-label={`${family.name}, hex ${cell.hex.slice(1)}, click to copy`}
-                      className="flex h-12 flex-col items-start justify-end rounded-[6px] border border-black/10 p-1.5 font-mono text-[10px] font-semibold transition-transform hover:-translate-y-0.5 focus-ring"
-                      style={{ backgroundColor: cell.hex, color: readableOn(cell.hex) }}
-                    >
-                      {copiedKey === key ? 'Copied' : cell.hex}
-                    </button>
-                  );
-                })}
-              </div>
-            ))}
+          <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
+            <div className="space-y-1.5 rounded-card border border-line bg-surface p-3 xl:col-span-7">
+              {shadeMatrix.map((row, rIdx) => (
+                <div key={`row-${rIdx}`} className="grid grid-cols-6 gap-1.5">
+                  {row.map((cell) => {
+                    const key = `cell-${cell.id}`;
+                    return (
+                      <button
+                        key={cell.id}
+                        type="button"
+                        onClick={() => handleCopy(cell.hex, `${family.name} shade`, key)}
+                        aria-label={`${family.name}, hex ${cell.hex.slice(1)}, click to copy`}
+                        className="flex h-11 flex-col items-start justify-end rounded-[6px] border border-black/10 p-1.5 font-mono text-[10px] font-semibold transition-transform hover:-translate-y-0.5 focus-ring"
+                        style={{ backgroundColor: cell.hex, color: readableOn(cell.hex) }}
+                      >
+                        {copiedKey === key ? 'Copied' : cell.hex}
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+
+            <div className="xl:col-span-5">
+              <HueSlice3DPlane
+                familyName={family.name}
+                hue={family.oklch.h}
+                shadeMatrix={shadeMatrix}
+                copiedKey={copiedKey}
+                onCopyCell={(hex, label, key) => handleCopy(hex, label, key)}
+              />
+            </div>
           </div>
         </section>
       </div>
 
       <footer className="flex items-center justify-between border-t border-line pt-6 text-sm font-medium text-ink">
-        <Link to={`/colors/${prevFamily.slug}`} className="hover:underline focus-ring rounded">
+        <a
+          href={`/colors/${prevFamily.slug}`}
+          onClick={(e) => {
+            e.preventDefault();
+            navigateWithViewTransition(navigate, `/colors/${prevFamily.slug}`, reduceMotion);
+          }}
+          className="hover:underline focus-ring rounded"
+        >
           Prev: {prevFamily.name}
-        </Link>
-        <Link to={`/colors/${nextFamily.slug}`} className="hover:underline focus-ring rounded">
+        </a>
+        <a
+          href={`/colors/${nextFamily.slug}`}
+          onClick={(e) => {
+            e.preventDefault();
+            navigateWithViewTransition(navigate, `/colors/${nextFamily.slug}`, reduceMotion);
+          }}
+          className="hover:underline focus-ring rounded"
+        >
           Next: {nextFamily.name}
-        </Link>
+        </a>
       </footer>
     </div>
   );

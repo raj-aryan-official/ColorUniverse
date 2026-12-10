@@ -2,6 +2,7 @@ import { Suspense, lazy, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useMotionValueEvent, useScroll } from 'framer-motion';
 import familiesData from '../../data/families.json';
+import { navigateWithViewTransition } from '../../lib/viewTransitions';
 import { useAppStore } from '../../store/useAppStore';
 import { HeroSection } from '../hero/HeroSection';
 import { ThreeDirectionsSection } from './ThreeDirectionsSection';
@@ -50,7 +51,9 @@ export function HomeTopStage() {
             families={familiesData.families}
             activeGroup={activeGroup}
             storyState={reduceMotion ? IDLE_STORY : storyState}
-            onSelectFamily={(fam) => navigate(`/colors/${fam.slug}`)}
+            onSelectFamily={(fam) =>
+              navigateWithViewTransition(navigate, `/colors/${fam.slug}`, reduceMotion)
+            }
           />
         </Suspense>
       </div>

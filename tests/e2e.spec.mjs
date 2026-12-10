@@ -56,6 +56,13 @@ test.describe('Color Universe 3D Redesign Suite', () => {
     await rgbBtn.click();
     await expect(rgbBtn).toContainText('Copied');
 
+    // Phase C: 3D 11x6 glossy hue slice plane + 66-cell grid
+    const slicePlane = page.getByTestId('hue-slice-3d');
+    await expect(slicePlane).toBeVisible();
+    await expect(slicePlane.locator('button')).toHaveCount(66);
+    await slicePlane.locator('button').first().click();
+    await expect(slicePlane.locator('button').first()).toHaveText('OK');
+
     await page.goto('/packs');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('177 UI packs');
   });

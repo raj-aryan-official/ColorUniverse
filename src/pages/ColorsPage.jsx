@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import familiesData from '../data/families.json';
 import { anchoredScale, readableOn } from '../lib/color';
+import { familyTransitionName, navigateWithViewTransition } from '../lib/viewTransitions';
 import { TiltCard } from '../components/MotionPrimitives';
 import { useAppStore } from '../store/useAppStore';
 
@@ -23,6 +24,7 @@ const GROUPS = [
 const STRIP_INDEXES = [0, 2, 5, 7, 9];
 
 export default function ColorsPage() {
+  const navigate = useNavigate();
   const { reduceMotion } = useAppStore();
   const [query, setQuery] = useState('');
   const [group, setGroup] = useState('All');
@@ -152,9 +154,17 @@ export default function ColorsPage() {
                   <TiltCard className="rounded-card">
                     <Link
                       to={`/colors/${fam.slug}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigateWithViewTransition(navigate, `/colors/${fam.slug}`, reduceMotion);
+                      }}
                       aria-label={`${fam.name}, hex ${fam.hex.slice(1)}, open family`}
                       className="flex flex-col justify-between overflow-hidden rounded-card border border-line transition-shadow hover:shadow-md focus-ring"
-                      style={{ backgroundColor: fam.hex, color: textInk }}
+                      style={{
+                        backgroundColor: fam.hex,
+                        color: textInk,
+                        viewTransitionName: familyTransitionName(fam.slug),
+                      }}
                     >
                       <div className="space-y-1 p-5 pb-10">
                         <p className="text-xs font-medium opacity-80">{fam.group}</p>
