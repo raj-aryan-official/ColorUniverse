@@ -91,10 +91,9 @@ export default function ColorSpaceCanvas({ families, activeGroup, onSelectFamily
 
       {hovered && (
         <div
-          className="pointer-events-none absolute z-30 flex items-center gap-2 rounded-control border border-line bg-surface px-2.5 py-1.5 text-xs text-ink shadow-sm"
+          className="pointer-events-none absolute left-0 top-0 z-30 flex items-center gap-2 rounded-control border border-line bg-surface px-2.5 py-1.5 text-xs text-ink shadow-sm transition-transform duration-75 ease-out"
           style={{
-            left: `${Math.min(Math.max(hovered.x + 14, 12), 820)}px`,
-            top: `${Math.max(hovered.y - 34, 12)}px`,
+            transform: `translate3d(${Math.min(Math.max(hovered.x + 16, 12), 1180)}px, ${Math.max(hovered.y - 36, 12)}px, 0)`,
           }}
         >
           <span

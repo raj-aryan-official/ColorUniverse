@@ -1,5 +1,9 @@
 import * as THREE from 'three';
-import { createSceneGuidesAndDust, getBasePositions } from './oklchSceneGuides';
+import { createDepthBackdrop, createSceneGuidesAndDust, getBasePositions } from './oklchSceneGuides';
+import { updateSphereInstances } from './oklchScenePhysics';
+
+const IDLE_DELAY_MS = 4000;
+const IDLE_ORBIT_RAD_PER_SEC = (Math.PI * 2) / 12;
 
 export function createOkLchScene({
   container,
@@ -32,6 +36,7 @@ export function createOkLchScene({
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 160);
+  const depthLayer = createDepthBackdrop(scene, families);
   const cluster = new THREE.Group();
   scene.add(cluster);
 
@@ -45,7 +50,7 @@ export function createOkLchScene({
   const guides = createSceneGuidesAndDust(cluster, families, initialTheme);
 
   const count = families.length;
-  const sphereGeo = new THREE.SphereGeometry(0.46, 26, 20);
+  const sphereGeo = new THREE.SphereGeometry(0.46, 20, 14);
   const sphereMat = new THREE.MeshStandardMaterial({ roughness: 0.26, metalness: 0.06 });
   const mesh = new THREE.InstancedMesh(sphereGeo, sphereMat, count);
   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -57,12 +62,16 @@ export function createOkLchScene({
   const baseColors = families.map((f) => new THREE.Color(f.hex));
   const bgColor = new THREE.Color(initialTheme === 'dark' ? '#0B0B0F' : '#F6F4EE');
   const currentScales = new Float32Array(count).fill(reduceMotion ? 1 : 0.01);
+  const pushX = new Float32Array(count);
+  const pushY = new Float32Array(count);
+  const pushZ = new Float32Array(count);
   const currentColors = baseColors.map((c) => c.clone());
   const mutedTarget = new THREE.Color();
 
   let activeGroup = initialGroup;
   let hoveredIdx = -1;
   const pointerNdc = new THREE.Vector2(99, 99);
+  let pointerScreen = { x: 0, y: 0 };
   let pointerParallax = { x: 0, y: 0 };
   let isDragging = false;
   let dragStart = { x: 0, y: 0 };
@@ -76,6 +85,7 @@ export function createOkLchScene({
   let isVisible = true;
   let rafId = null;
   let needsRaycast = false;
+  let lastInputMs = performance.now();
 
   const setSize = () => {
     const w = container.clientWidth || 1;
@@ -102,12 +112,18 @@ export function createOkLchScene({
   const dummy = new THREE.Object3D();
 
   const onPointerMove = (e) => {
+    lastInputMs = performance.now();
     const rect = dom.getBoundingClientRect();
+    pointerScreen = { x: e.clientX - rect.left, y: e.clientY - rect.top };
     const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const ny = -((e.clientY - rect.top) / rect.height) * 2 + 1;
     pointerNdc.set(nx, ny);
     pointerParallax = { x: nx * 0.25, y: ny * 0.1 };
     needsRaycast = true;
+
+    if (hoveredIdx >= 0 && !isDragging) {
+      onHover?.({ family: families[hoveredIdx], x: pointerScreen.x, y: pointerScreen.y });
+    }
 
     if (isDragging) {
       const dx = e.clientX - prevDrag.x;
@@ -121,6 +137,7 @@ export function createOkLchScene({
   };
 
   const onPointerDown = (e) => {
+    lastInputMs = performance.now();
     isDragging = true;
     dragStart = { x: e.clientX, y: e.clientY };
     prevDrag = { x: e.clientX, y: e.clientY };
@@ -170,13 +187,17 @@ export function createOkLchScene({
       lastMs = now;
       return;
     }
+    const tickStart = performance.now();
 
     const dt = Math.min(0.05, (now - lastMs) / 1000);
     lastMs = now;
     const elapsedSec = (now - startMs) / 1000;
+    const isIdle = !isDragging && now - lastInputMs >= IDLE_DELAY_MS;
 
     if (!isDragging) {
-      if (!reduceMotion) yaw += 0.07 * dt;
+      if (!reduceMotion) {
+        yaw += (isIdle ? IDLE_ORBIT_RAD_PER_SEC : 0.07) * dt;
+      }
       yaw += velY;
       pitch = Math.max(-0.55, Math.min(0.55, pitch + velX));
       velY *= 0.92;
@@ -187,41 +208,38 @@ export function createOkLchScene({
     const targetPitch = pitch + (reduceMotion ? 0 : pointerParallax.y);
     cluster.rotation.y += (targetYaw - cluster.rotation.y) * 0.12;
     cluster.rotation.x += (targetPitch - cluster.rotation.x) * 0.12;
-    if (!reduceMotion) guides.dustPoints.rotation.y += 0.015 * dt;
 
-    camera.position.z += (baseCamZ + scrollBackZ - camera.position.z) * 0.14;
-
-    for (let i = 0; i < count; i += 1) {
-      const fam = families[i];
-      const base = positions[i];
-      const inGroup = activeGroup === 'All' || fam.group === activeGroup;
-
-      let introEase = 1;
-      if (!reduceMotion) {
-        const t = Math.max(0, Math.min(1, (elapsedSec - i * 0.007) / 1.3));
-        introEase = 1 - Math.pow(1 - t, 3);
-      }
-
-      const bob = reduceMotion ? 0 : Math.sin(elapsedSec * 0.95 + base.phase) * 0.12;
-      dummy.position.set(base.x * introEase, base.y * introEase + bob, base.z * introEase);
-
-      const targetScale = !inGroup ? 0.2 : hoveredIdx === i ? 1.7 : 1;
-      currentScales[i] += (targetScale - currentScales[i]) * (reduceMotion ? 1 : 0.16);
-      const s = currentScales[i] * introEase;
-      dummy.scale.set(s, s, s);
-      dummy.updateMatrix();
-      mesh.setMatrixAt(i, dummy.matrix);
-
-      if (inGroup) {
-        currentColors[i].lerp(baseColors[i], reduceMotion ? 1 : 0.14);
-      } else {
-        mutedTarget.copy(baseColors[i]).lerp(bgColor, 0.84);
-        currentColors[i].lerp(mutedTarget, reduceMotion ? 1 : 0.14);
-      }
-      mesh.setColorAt(i, currentColors[i]);
+    if (!reduceMotion) {
+      guides.dustPoints.rotation.y += 0.015 * dt;
+      depthLayer.bgGroup.rotation.y = cluster.rotation.y * 0.28 + pointerParallax.x * 0.15;
+      depthLayer.bgGroup.position.x = -pointerParallax.x * 2.4;
+      depthLayer.bgGroup.position.y = -pointerParallax.y * 1.4;
     }
-    mesh.instanceMatrix.needsUpdate = true;
-    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+
+    // Camera starts 20% closer on mount and eases back over ~1.9s
+    const camEase = reduceMotion ? 1 : 1 - Math.pow(1 - Math.min(1, elapsedSec / 1.9), 3);
+    const introCamZ = baseCamZ * (0.8 + 0.2 * camEase);
+    camera.position.z += (introCamZ + scrollBackZ - camera.position.z) * 0.18;
+
+    updateSphereInstances({
+      mesh,
+      families,
+      positions,
+      baseColors,
+      bgColor,
+      mutedTarget,
+      currentScales,
+      currentColors,
+      pushX,
+      pushY,
+      pushZ,
+      dummy,
+      activeGroup,
+      hoveredIdx,
+      reduceMotion,
+      elapsedSec,
+      dt,
+    });
 
     if (needsRaycast && !isDragging) {
       needsRaycast = false;
@@ -231,20 +249,21 @@ export function createOkLchScene({
       if (hitId !== hoveredIdx) {
         hoveredIdx = hitId;
         dom.style.cursor = hoveredIdx >= 0 ? 'pointer' : 'grab';
-        if (hoveredIdx >= 0) {
-          const rect = dom.getBoundingClientRect();
-          onHover?.({
-            family: families[hoveredIdx],
-            x: ((pointerNdc.x + 1) / 2) * rect.width,
-            y: ((-pointerNdc.y + 1) / 2) * rect.height,
-          });
-        } else {
-          onHover?.(null);
-        }
+        onHover?.(
+          hoveredIdx >= 0
+            ? { family: families[hoveredIdx], x: pointerScreen.x, y: pointerScreen.y }
+            : null,
+        );
       }
     }
 
     renderer.render(scene, camera);
+    const frameWorkMs = performance.now() - tickStart;
+    if (typeof window !== 'undefined') {
+      if (!window.__heroFrameSamples) window.__heroFrameSamples = [];
+      window.__heroFrameSamples.push(frameWorkMs);
+      if (window.__heroFrameSamples.length > 90) window.__heroFrameSamples.shift();
+    }
   };
 
   rafId = requestAnimationFrame(tick);
@@ -270,6 +289,7 @@ export function createOkLchScene({
       dom.removeEventListener('pointerleave', onPointerLeave);
       sphereGeo.dispose();
       sphereMat.dispose();
+      depthLayer.dispose();
       guides.dispose();
       renderer.dispose();
       if (dom.parentNode === container) container.removeChild(dom);

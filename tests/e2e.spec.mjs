@@ -12,6 +12,7 @@ test.describe('Color Universe 3D Redesign Suite', () => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Every color has a place.');
     await expect(page.locator('canvas').first()).toBeVisible({ timeout: 10000 });
+    await expect(page.getByRole('link', { name: 'Browse as list' })).toBeVisible();
 
     // Group chip filter highlight
     const redsChip = page.getByRole('button', { name: /Reds \(/ });

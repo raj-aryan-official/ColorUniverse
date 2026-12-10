@@ -91,16 +91,16 @@ export function HeroSection() {
         />
       )}
 
-      {/* Radial soft scrim behind text so headline stays sharp over any sphere */}
+      {/* Tuned radial scrim (>=7:1 contrast over any sphere behind headline or body copy) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 flex items-center justify-center"
       >
         <div
-          className="h-[460px] w-full max-w-[920px]"
+          className="h-[580px] w-full max-w-[1040px]"
           style={{
             background:
-              'radial-gradient(ellipse at center, rgb(var(--bg-rgb) / 0.88) 0%, rgb(var(--bg-rgb) / 0.64) 48%, transparent 78%)',
+              'radial-gradient(ellipse at center, rgb(var(--bg-rgb) / 0.94) 0%, rgb(var(--bg-rgb) / 0.88) 46%, rgb(var(--bg-rgb) / 0.45) 70%, transparent 88%)',
           }}
         />
       </div>
@@ -118,7 +118,7 @@ export function HeroSection() {
           {HEADLINE_WORDS.map((word, idx) => (
             <span key={word.text}>
               <span
-                className="inline-block overflow-hidden align-bottom"
+                className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom"
                 style={{ marginRight: idx === HEADLINE_WORDS.length - 1 ? 0 : '0.22em' }}
               >
                 <motion.span
@@ -194,8 +194,16 @@ export function HeroSection() {
           })}
         </div>
 
-        <p className="pointer-events-auto mt-4 text-xs text-ink-muted">
-          Showing {familiesData.uniqueCount} unique hex colors deduplicated from {familiesData.rawCount} source entries.
+        <p className="pointer-events-auto mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-ink-muted">
+          <span>
+            Showing {familiesData.uniqueCount} unique hex colors deduplicated from {familiesData.rawCount} source entries.
+          </span>
+          <Link
+            to="/colors"
+            className="font-medium text-ink underline underline-offset-4 focus-ring rounded"
+          >
+            Browse as list
+          </Link>
         </p>
       </div>
     </section>

@@ -36,6 +36,49 @@ export function getBasePositions(families) {
   });
 }
 
+export function createDepthBackdrop(scene, families) {
+  const bgGroup = new THREE.Group();
+  const count = 34;
+  const geo = new THREE.SphereGeometry(1.9, 14, 10);
+  const mat = new THREE.MeshBasicMaterial({
+    transparent: true,
+    opacity: 0.13,
+    depthWrite: false,
+  });
+  const bgMesh = new THREE.InstancedMesh(geo, mat, count);
+  bgMesh.frustumCulled = false;
+
+  const dummy = new THREE.Object3D();
+  const color = new THREE.Color();
+  for (let i = 0; i < count; i += 1) {
+    const fam = families[(i * 4) % families.length];
+    const angle = ((i * 137.5) % 360) * (Math.PI / 180);
+    const spread = 12 + (i % 7) * 2.8;
+    const x = Math.cos(angle) * spread;
+    const y = (((i * 47) % 100) / 50 - 1) * 11;
+    const z = -15 - (i % 5) * 3.4;
+    const scale = 0.8 + (i % 4) * 0.45;
+    dummy.position.set(x, y, z);
+    dummy.scale.set(scale, scale, scale);
+    dummy.updateMatrix();
+    bgMesh.setMatrixAt(i, dummy.matrix);
+    color.set(fam.hex);
+    bgMesh.setColorAt(i, color);
+  }
+  bgMesh.instanceMatrix.needsUpdate = true;
+  if (bgMesh.instanceColor) bgMesh.instanceColor.needsUpdate = true;
+  bgGroup.add(bgMesh);
+  scene.add(bgGroup);
+
+  return {
+    bgGroup,
+    dispose() {
+      geo.dispose();
+      mat.dispose();
+    },
+  };
+}
+
 export function createSceneGuidesAndDust(cluster, families, initialTheme) {
   const guideMat = new THREE.LineBasicMaterial({
     color: initialTheme === 'dark' ? 0xedeae2 : 0x14130f,
