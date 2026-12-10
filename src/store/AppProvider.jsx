@@ -3,60 +3,18 @@ import PropTypes from 'prop-types';
 import { flushSync } from 'react-dom';
 import { formatColor, normalizeHex } from '../lib/color';
 import { AppContext } from './useAppStore';
-
-const THEME_KEY = 'cu3d-theme';
-const FORMAT_KEY = 'cu3d-format';
-const SITE_PRIMARY_KEY = 'cu3d-site-primary';
-const APPLY_SITE_KEY = 'cu3d-apply-site';
-
-function readStorage(key, fallback = null) {
-  try {
-    const val = window.localStorage.getItem(key);
-    return val ?? fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function writeStorage(key, val) {
-  try {
-    window.localStorage.setItem(key, val);
-  } catch {
-    // Ignore storage quota/private mode errors
-  }
-}
-
-function applyThemeDom(mode) {
-  const isDark = mode === 'dark';
-  const root = document.documentElement;
-  root.classList.toggle('dark', isDark);
-  root.dataset.theme = mode;
-  root.style.colorScheme = mode;
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', isDark ? '#0B0B0F' : '#F6F4EE');
-}
-
-function applyAccentDom(hex, enabled, themeMode) {
-  const root = document.documentElement;
-  if (!enabled || !hex) {
-    const fallbackHex = themeMode === 'dark' ? '#8C9BFF' : '#2F45D9';
-    const fallbackRgb = themeMode === 'dark' ? '140 155 255' : '47 69 217';
-    const fallbackInk = themeMode === 'dark' ? '11 11 15' : '255 255 255';
-    root.style.setProperty('--cu-accent', fallbackHex);
-    root.style.setProperty('--cu-accent-rgb', fallbackRgb);
-    root.style.setProperty('--cu-accent-ink-rgb', fallbackInk);
-    return;
-  }
-  const clean = normalizeHex(hex);
-  const n = parseInt(clean.slice(1), 16);
-  const r = (n >> 16) & 255;
-  const g = (n >> 8) & 255;
-  const b = n & 255;
-  const lum = r * 0.2126 + g * 0.7152 + b * 0.0722;
-  root.style.setProperty('--cu-accent', clean);
-  root.style.setProperty('--cu-accent-rgb', `${r} ${g} ${b}`);
-  root.style.setProperty('--cu-accent-ink-rgb', lum > 140 ? '20 19 15' : '255 255 255');
-}
+import {
+  APPLY_SITE_KEY,
+  FORMAT_KEY,
+  SITE_PRIMARY_KEY,
+  THEME_KEY,
+  applyAccentDom,
+  applyThemeDom,
+  readSavedPacks,
+  readStorage,
+  writeSavedPacks,
+  writeStorage,
+} from './themePersistence';
 
 export function AppProvider({ children }) {
   const [theme, setThemeState] = useState(() => {
@@ -78,6 +36,7 @@ export function AppProvider({ children }) {
   const [applySiteAccent, setApplySiteAccentState] = useState(
     () => readStorage(APPLY_SITE_KEY, '0') === '1',
   );
+  const [savedPacks, setSavedPacks] = useState(() => readSavedPacks());
 
   const [reduceMotion, setReduceMotion] = useState(() => {
     try {
@@ -153,17 +112,8 @@ export function AppProvider({ children }) {
       transition.ready
         .then(() => {
           document.documentElement.animate(
-            {
-              clipPath: [
-                `circle(0px at ${x}px ${y}px)`,
-                `circle(${maxRadius}px at ${x}px ${y}px)`,
-              ],
-            },
-            {
-              duration: 650,
-              easing: 'cubic-bezier(.2,.8,.2,1)',
-              pseudoElement: '::view-transition-new(root)',
-            },
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxRadius}px at ${x}px ${y}px)`] },
+            { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)', pseudoElement: '::view-transition-new(root)' },
           );
         })
         .catch(() => {});
@@ -204,6 +154,40 @@ export function AppProvider({ children }) {
     [showToast],
   );
 
+  const savePack = useCallback((packData) => {
+    const entry = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      name: String(packData.name || `Studio ${packData.primary}`).trim(),
+      primary: normalizeHex(packData.primary),
+      roles: packData.roles,
+      savedAt: Date.now(),
+    };
+    setSavedPacks((prev) => {
+      const next = [entry, ...prev].slice(0, 40);
+      writeSavedPacks(next);
+      return next;
+    });
+    return entry;
+  }, []);
+
+  const renameSavedPack = useCallback((id, name) => {
+    const trimmed = String(name ?? '').trim();
+    if (!trimmed) return;
+    setSavedPacks((prev) => {
+      const next = prev.map((p) => (p.id === id ? { ...p, name: trimmed } : p));
+      writeSavedPacks(next);
+      return next;
+    });
+  }, []);
+
+  const deleteSavedPack = useCallback((id) => {
+    setSavedPacks((prev) => {
+      const next = prev.filter((p) => p.id !== id);
+      writeSavedPacks(next);
+      return next;
+    });
+  }, []);
+
   const value = useMemo(
     () => ({
       theme,
@@ -217,6 +201,10 @@ export function AppProvider({ children }) {
       toast,
       copyColorValue,
       copyPlainText,
+      savedPacks,
+      savePack,
+      renameSavedPack,
+      deleteSavedPack,
     }),
     [
       theme,
@@ -230,6 +218,10 @@ export function AppProvider({ children }) {
       toast,
       copyColorValue,
       copyPlainText,
+      savedPacks,
+      savePack,
+      renameSavedPack,
+      deleteSavedPack,
     ],
   );
 

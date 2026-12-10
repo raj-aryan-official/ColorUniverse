@@ -250,3 +250,43 @@ export function generateShadesOnDemand(hex) {
     }),
   );
 }
+
+/**
+ * Interpolates two hex colors linearly in OKLCH along the shortest hue arc (t in 0..1).
+ */
+export function lerpOklchHex(hexA, hexB, t) {
+  const u = Math.max(0, Math.min(1, t));
+  if (u <= 0) return normalizeHex(hexA);
+  if (u >= 1) return normalizeHex(hexB);
+  const a = hexToOklch(hexA);
+  const b = hexToOklch(hexB);
+  let dh = b.h - a.h;
+  if (dh > 180) dh -= 360;
+  if (dh < -180) dh += 360;
+  return oklchToHex({
+    l: a.l + (b.l - a.l) * u,
+    c: a.c + (b.c - a.c) * u,
+    h: (a.h + dh * u + 360) % 360,
+  });
+}
+
+/**
+ * Moves lightness of fgHex in OKLCH by the smallest step needed to reach target WCAG contrast vs bgHex.
+ */
+export function findNearestPassingLightness(fgHex, bgHex, targetRatio = 4.5) {
+  const cleanFg = normalizeHex(fgHex);
+  const cleanBg = normalizeHex(bgHex);
+  if (contrastRatio(cleanFg, cleanBg) >= targetRatio) return cleanFg;
+
+  const base = hexToOklch(cleanFg);
+  for (let i = 1; i <= 98; i += 1) {
+    const step = i / 100;
+    const candidates = [base.l - step, base.l + step].filter((l) => l >= 0.02 && l <= 0.98);
+    for (const candL of candidates) {
+      const candHex = oklchToHex({ l: candL, c: base.c, h: base.h });
+      if (contrastRatio(candHex, cleanBg) >= targetRatio) return candHex;
+    }
+  }
+
+  return contrastRatio('#14130F', cleanBg) >= contrastRatio('#FFFFFF', cleanBg) ? '#14130F' : '#FFFFFF';
+}

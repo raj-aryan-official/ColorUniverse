@@ -104,6 +104,35 @@ test.describe('Color Universe 3D Redesign Suite', () => {
     await accentCheck.check();
     await page.reload();
     await expect(accentCheck).toBeChecked();
+
+    // Phase D: Hue wheel keyboard control, Fix it contrast, CVD toggle, Save -> /saved Rename/Delete
+    const hueWheel = page.getByRole('slider', { name: 'Primary hue wheel' });
+    await expect(hueWheel).toBeVisible();
+    const startHue = await hueWheel.getAttribute('aria-valuenow');
+    await hueWheel.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(hueWheel).not.toHaveAttribute('aria-valuenow', startHue);
+
+    const fixBtn = page.getByRole('button', { name: 'Fix it' });
+    if (await fixBtn.count()) {
+      await fixBtn.first().click();
+      await expect(page.getByRole('button', { name: 'Fix it' })).toHaveCount(0);
+    }
+
+    const cvdSelect = page.getByLabel('Color-blindness preview mode');
+    await cvdSelect.selectOption('protanopia');
+    await expect(page.getByTestId('studio-preview')).toHaveCSS('filter', /url\(/);
+
+    await page.getByRole('button', { name: 'Save palette' }).click();
+    await page.goto('/saved');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Saved palettes (1)');
+    await page.getByRole('button', { name: 'Rename' }).first().click();
+    const nameInput = page.locator('input[aria-label^="Edit name for "]');
+    await nameInput.fill('Studio Indigo System');
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
+    await expect(page.getByRole('heading', { level: 2, name: 'Studio Indigo System' })).toBeVisible();
+    await page.getByRole('button', { name: 'Delete Studio Indigo System' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Saved palettes (0)');
   });
 
   test('No horizontal overflow across 360, 390, 768, 1024, 1440, and 1920px', async ({
@@ -111,7 +140,7 @@ test.describe('Color Universe 3D Redesign Suite', () => {
   }) => {
     for (const width of VIEWPORTS) {
       await page.setViewportSize({ width, height: 844 });
-      for (const route of ['/', '/colors', '/packs', '/studio']) {
+      for (const route of ['/', '/colors', '/packs', '/studio', '/saved']) {
         await page.goto(route);
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth > window.innerWidth + 1,

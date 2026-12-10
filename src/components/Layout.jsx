@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { to: '/colors', label: 'Colors' },
   { to: '/packs', label: 'Packs' },
   { to: '/studio', label: 'Studio' },
+  { to: '/saved', label: 'Saved' },
 ];
 
 const COPY_FORMATS = [
@@ -94,6 +95,7 @@ export function Layout({ children }) {
             <Link to="/colors" className="hover:underline focus-ring rounded">Colors</Link>
             <Link to="/packs" className="hover:underline focus-ring rounded">Packs</Link>
             <Link to="/studio" className="hover:underline focus-ring rounded">Studio</Link>
+            <Link to="/saved" className="hover:underline focus-ring rounded">Saved</Link>
           </nav>
         </div>
       </footer>

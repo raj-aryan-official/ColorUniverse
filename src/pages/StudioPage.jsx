@@ -1,13 +1,14 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import uiPacks from '../data/uiPacks.json';
-import { deriveRoles, hexToOklch, isValidHex, normalizeHex, oklchToHex } from '../lib/color';
+import { deriveRoles, isValidHex, normalizeHex } from '../lib/color';
 import { useAppStore } from '../store/useAppStore';
+import { useCopiedState } from '../hooks/useCopiedState';
+import { StudioSidebar } from '../components/studio/StudioSidebar';
 import { StudioRoleRows } from '../components/studio/StudioRoleRows';
+import { StudioContrastPanel } from '../components/studio/StudioContrastPanel';
 import { StudioPreview } from '../components/studio/StudioPreview';
 import { StudioExportPanel } from '../components/studio/StudioExportPanel';
-
-const StudioOrbCanvas = lazy(() => import('../components/studio/StudioOrbCanvas'));
 
 function getInitialRoles(searchParams) {
   const packSlug = searchParams.get('pack');
@@ -15,7 +16,7 @@ function getInitialRoles(searchParams) {
   if (packSlug) {
     const found = uiPacks.find((p) => p.slug === packSlug);
     if (found) {
-      return {
+      const base = {
         primary: found.primary,
         secondary: found.secondary,
         accent: found.accent,
@@ -25,17 +26,20 @@ function getInitialRoles(searchParams) {
         error: found.error,
         info: found.info,
       };
+      if (pHex && isValidHex(pHex) && normalizeHex(pHex) !== found.primary) {
+        return deriveRoles(normalizeHex(pHex));
+      }
+      return base;
     }
   }
-  if (pHex && isValidHex(pHex)) {
-    return deriveRoles(normalizeHex(pHex));
-  }
+  if (pHex && isValidHex(pHex)) return deriveRoles(normalizeHex(pHex));
   return deriveRoles('#2F45D9');
 }
 
 export default function StudioPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { applySiteAccent, setSiteAccent } = useAppStore();
+  const { applySiteAccent, setSiteAccent, savePack, copyPlainText } = useAppStore();
+  const { copiedKey, markCopied } = useCopiedState(1200);
 
   const [initialRoles] = useState(() => getInitialRoles(searchParams));
   const [history, setHistory] = useState([initialRoles]);
@@ -44,7 +48,6 @@ export default function StudioPage() {
   const [hexDraft, setHexDraft] = useState(initialRoles.primary);
 
   const roles = history[cursor] ?? initialRoles;
-  const oklch = hexToOklch(roles.primary);
 
   useEffect(() => {
     setHexDraft(roles.primary);
@@ -68,27 +71,16 @@ export default function StudioPage() {
     setCursor(nextHistory.length - 1);
   };
 
-  const handleHexChange = (e) => {
-    const val = e.target.value;
-    setHexDraft(val);
-    const clean = val.trim().replace(/^#/, '');
-    if (/^[0-9a-fA-F]{6}$/.test(clean)) {
-      applyPrimary(clean);
+  const handleFixRole = (roleKey, fixedHex) => {
+    if (roleKey === 'primary') {
+      applyPrimary(fixedHex);
+      return;
     }
-  };
-
-  const commitHexDraft = () => {
-    if (isValidHex(hexDraft)) applyPrimary(hexDraft);
-    else setHexDraft(roles.primary);
-  };
-
-  const updateOklchSlider = (patch) => {
-    const nextHex = oklchToHex({ ...oklch, ...patch });
-    applyPrimary(nextHex);
-  };
-
-  const handleToggleLock = (roleKey) => {
-    setLocks((prev) => ({ ...prev, [roleKey]: !prev[roleKey] }));
+    const updated = { ...roles, [roleKey]: normalizeHex(fixedHex) };
+    const nextHistory = [...history.slice(0, cursor + 1), updated].slice(-25);
+    setHistory(nextHistory);
+    setCursor(nextHistory.length - 1);
+    setLocks((prev) => ({ ...prev, [roleKey]: true }));
   };
 
   const handleReset = () => {
@@ -98,138 +90,85 @@ export default function StudioPage() {
     setLocks({});
   };
 
+  const handleSavePalette = () => {
+    const entry = savePack({
+      name: `Studio ${roles.primary}`,
+      primary: roles.primary,
+      roles,
+    });
+    markCopied('saved-palette');
+    copyPlainText({ text: entry.name, label: `Saved ${entry.name}`, hex: roles.primary });
+  };
+
+  const handleCopyShareLink = async () => {
+    await copyPlainText({
+      text: window.location.href,
+      label: 'Copied share URL',
+      hex: roles.primary,
+    });
+    markCopied('share-link');
+  };
+
   return (
     <div className="mx-auto w-full max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8">
-      <header className="mb-8 space-y-2 border-b border-line pb-5">
-        <h1 className="font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
-          Palette Studio
-        </h1>
-        <p className="text-sm text-ink-muted">
-          Click any step in any row to rebuild the system around that color. Locked roles stay unchanged.
-        </p>
+      <header className="mb-8 flex flex-col gap-4 border-b border-line pb-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-1.5">
+          <h1 className="font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+            Palette Studio
+          </h1>
+          <p className="text-sm text-ink-muted">
+            Click any step in any row to rebuild the system around that color. Locked roles stay unchanged.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleCopyShareLink}
+            className="btn-motion rounded-control border border-line bg-surface px-3.5 py-2 text-xs font-medium text-ink focus-ring"
+          >
+            {copiedKey === 'share-link' ? 'Copied' : 'Copy link'}
+          </button>
+          <button
+            type="button"
+            onClick={handleSavePalette}
+            className="btn-motion rounded-control bg-ink px-4 py-2 text-xs font-semibold text-bg focus-ring"
+          >
+            {copiedKey === 'saved-palette' ? 'Saved' : 'Save palette'}
+          </button>
+          <Link
+            to="/saved"
+            className="btn-motion rounded-control border border-line bg-surface px-3.5 py-2 text-xs font-medium text-ink focus-ring"
+          >
+            Saved list
+          </Link>
+        </div>
       </header>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-        {/* Left Sticky Column: 3D Object, Controls, Site Accent Checkbox */}
-        <aside className="space-y-5 rounded-card border border-line bg-surface p-5 lg:sticky lg:top-20 lg:col-span-4">
-          <Suspense fallback={<div className="h-44 w-full rounded-control border border-line bg-surface-2" />}>
-            <StudioOrbCanvas roles={roles} />
-          </Suspense>
+        <StudioSidebar
+          roles={roles}
+          hexDraft={hexDraft}
+          setHexDraft={setHexDraft}
+          applyPrimary={applyPrimary}
+          canUndo={cursor > 0}
+          canRedo={cursor < history.length - 1}
+          canReset={roles.primary !== initialRoles.primary || Object.keys(locks).length > 0}
+          onUndo={() => setCursor((c) => Math.max(0, c - 1))}
+          onRedo={() => setCursor((c) => Math.min(history.length - 1, c + 1))}
+          onReset={handleReset}
+          applySiteAccent={applySiteAccent}
+          onToggleSiteAccent={(checked) => setSiteAccent(roles.primary, checked)}
+        />
 
-          <label className="block space-y-1.5 text-xs">
-            <span className="font-semibold text-ink">Primary HEX (3 or 6 digits)</span>
-            <input
-              type="text"
-              value={hexDraft}
-              onChange={handleHexChange}
-              onBlur={commitHexDraft}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') commitHexDraft();
-              }}
-              aria-label="Primary HEX input"
-              spellCheck={false}
-              className="h-10 w-full rounded-control border border-line bg-surface-2 px-3 font-mono text-sm font-bold uppercase text-ink focus-ring"
-            />
-          </label>
-
-          <div className="space-y-3 border-t border-line pt-4 text-xs">
-            <label className="block space-y-1">
-              <div className="flex justify-between">
-                <span className="font-medium text-ink">Hue</span>
-                <span className="font-mono text-ink-muted">{Math.round(oklch.h)}°</span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={360}
-                value={Math.round(oklch.h)}
-                onChange={(e) => updateOklchSlider({ h: Number(e.target.value) })}
-                aria-label="Primary hue"
-                className="w-full accent-accent"
-              />
-            </label>
-
-            <label className="block space-y-1">
-              <div className="flex justify-between">
-                <span className="font-medium text-ink">Chroma</span>
-                <span className="font-mono text-ink-muted">{oklch.c.toFixed(3)}</span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={0.32}
-                step={0.005}
-                value={Math.min(0.32, oklch.c)}
-                onChange={(e) => updateOklchSlider({ c: Number(e.target.value) })}
-                aria-label="Primary chroma"
-                className="w-full accent-accent"
-              />
-            </label>
-
-            <label className="block space-y-1">
-              <div className="flex justify-between">
-                <span className="font-medium text-ink">Lightness</span>
-                <span className="font-mono text-ink-muted">{Math.round(oklch.l * 100)}%</span>
-              </div>
-              <input
-                type="range"
-                min={0.12}
-                max={0.94}
-                step={0.01}
-                value={oklch.l}
-                onChange={(e) => updateOklchSlider({ l: Number(e.target.value) })}
-                aria-label="Primary lightness"
-                className="w-full accent-accent"
-              />
-            </label>
-          </div>
-
-          <div className="flex flex-wrap gap-2 border-t border-line pt-4">
-            <button
-              type="button"
-              disabled={cursor === 0}
-              onClick={() => setCursor((c) => Math.max(0, c - 1))}
-              className="btn-motion rounded-control border border-line bg-surface-2 px-3 py-1.5 text-xs font-medium text-ink disabled:opacity-40 focus-ring"
-            >
-              Undo
-            </button>
-            <button
-              type="button"
-              disabled={cursor >= history.length - 1}
-              onClick={() => setCursor((c) => Math.min(history.length - 1, c + 1))}
-              className="btn-motion rounded-control border border-line bg-surface-2 px-3 py-1.5 text-xs font-medium text-ink disabled:opacity-40 focus-ring"
-            >
-              Redo
-            </button>
-            <button
-              type="button"
-              disabled={roles.primary === initialRoles.primary && Object.keys(locks).length === 0}
-              onClick={handleReset}
-              className="btn-motion rounded-control border border-line bg-surface-2 px-3 py-1.5 text-xs font-medium text-ink disabled:opacity-40 focus-ring"
-            >
-              Reset
-            </button>
-          </div>
-
-          <label className="flex cursor-pointer items-center gap-2.5 border-t border-line pt-4 text-xs font-medium text-ink">
-            <input
-              type="checkbox"
-              checked={applySiteAccent}
-              onChange={(e) => setSiteAccent(roles.primary, e.target.checked)}
-              className="h-4 w-4 accent-accent"
-            />
-            <span>Use this primary for this site&apos;s own accent</span>
-          </label>
-        </aside>
-
-        {/* Right Main Column: Role Ladders, Mock Screen Preview, Export */}
         <div className="space-y-8 lg:col-span-8">
           <StudioRoleRows
             roles={roles}
             locks={locks}
-            onToggleLock={handleToggleLock}
+            onToggleLock={(k) => setLocks((prev) => ({ ...prev, [k]: !prev[k] }))}
             onSelectPrimary={applyPrimary}
           />
+          <StudioContrastPanel roles={roles} onFixRole={handleFixRole} />
           <StudioPreview roles={roles} />
           <StudioExportPanel roles={roles} />
         </div>

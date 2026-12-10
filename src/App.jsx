@@ -9,6 +9,7 @@ const ColorsPage = lazy(() => import('./pages/ColorsPage'));
 const FamilyPage = lazy(() => import('./pages/FamilyPage'));
 const PacksPage = lazy(() => import('./pages/PacksPage'));
 const StudioPage = lazy(() => import('./pages/StudioPage'));
+const SavedPage = lazy(() => import('./pages/SavedPage'));
 
 function AppRoutes() {
   const location = useLocation();
@@ -22,6 +23,7 @@ function AppRoutes() {
             <Route path="/colors/:slug" element={<FamilyPage />} />
             <Route path="/packs" element={<PacksPage />} />
             <Route path="/studio" element={<StudioPage />} />
+            <Route path="/saved" element={<SavedPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>

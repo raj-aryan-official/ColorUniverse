@@ -4,9 +4,11 @@ import {
   anchoredScale,
   contrastRatio,
   deriveRoles,
+  findNearestPassingLightness,
   formatColor,
   generateShadesOnDemand,
   hexToOklch,
+  lerpOklchHex,
   oklabDistance,
 } from '../src/lib/color.js';
 
@@ -67,5 +69,18 @@ describe('OKLCH Color Engine & Data Guarantees', () => {
       expect(nc).toBeLessThanOrEqual(0.025);
       expect(pack.description).toMatch(/primary, .* secondary, .* accent\.$/);
     }
+  });
+
+  it('interpolates OKLCH smoothly without grey wash and fixes failing contrast by smallest delta-L', () => {
+    const mid = lerpOklchHex('#E63946', '#2F45D9', 0.5);
+    expect(hexToOklch(mid).c).toBeGreaterThan(0.14);
+
+    // Light error red on white/Neutral-50 fails 4.5:1 -> fixed by minimal lightness move
+    const failingFg = '#EF4444';
+    const bg50 = '#F8FAFC';
+    expect(contrastRatio(failingFg, bg50)).toBeLessThan(4.5);
+    const fixed = findNearestPassingLightness(failingFg, bg50, 4.5);
+    expect(contrastRatio(fixed, bg50)).toBeGreaterThanOrEqual(4.5);
+    expect(hexToOklch(fixed).l).toBeLessThan(hexToOklch(failingFg).l);
   });
 });
