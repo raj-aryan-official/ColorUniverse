@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import uiPacks from '../../data/uiPacks.json';
+import uiPacks from '../../data/packsCatalog';
 import { readableOn } from '../../lib/color';
 import { Reveal, TiltCard } from '../MotionPrimitives';
 

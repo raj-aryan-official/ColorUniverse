@@ -1,7 +1,7 @@
 import { Suspense, lazy, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useMotionValueEvent, useScroll } from 'framer-motion';
-import familiesData from '../../data/families.json';
+import familiesData from '../../data/familiesCatalog';
 import { navigateWithViewTransition } from '../../lib/viewTransitions';
 import { useAppStore } from '../../store/useAppStore';
 import { HeroSection } from '../hero/HeroSection';

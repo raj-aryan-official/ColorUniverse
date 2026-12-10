@@ -21,6 +21,7 @@ export function updateSphereInstances({
   const count = families.length;
   const hPos = hoveredIdx >= 0 ? positions[hoveredIdx] : null;
   const springAlpha = reduceMotion ? 1 : 1 - Math.exp(-dt * 10);
+  const staggerStep = Math.min(0.008, 1.5 / Math.max(1, count));
 
   for (let i = 0; i < count; i += 1) {
     const fam = families[i];
@@ -29,7 +30,7 @@ export function updateSphereInstances({
 
     let introEase = 1;
     if (!reduceMotion) {
-      const t = Math.max(0, Math.min(1, (elapsedSec - i * 0.008) / 1.35));
+      const t = Math.max(0, Math.min(1, (elapsedSec - i * staggerStep) / 1.35));
       introEase = t >= 1 ? 1 : 1 - Math.pow(2, -8 * t);
     }
 

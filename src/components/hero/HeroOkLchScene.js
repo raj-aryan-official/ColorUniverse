@@ -50,7 +50,8 @@ export function createOkLchScene({
   const guides = createSceneGuidesAndDust(cluster, families, initialTheme);
 
   const count = families.length;
-  const sphereGeo = new THREE.SphereGeometry(0.46, 20, 14);
+  // Slightly smaller radius + 12x8 LOD keeps 634 spheres crisp at 60 fps
+  const sphereGeo = new THREE.SphereGeometry(0.34, 12, 8);
   const sphereMat = new THREE.MeshStandardMaterial({ roughness: 0.26, metalness: 0.06 });
   const mesh = new THREE.InstancedMesh(sphereGeo, sphereMat, count);
   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);

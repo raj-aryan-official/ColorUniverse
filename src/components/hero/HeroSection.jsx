@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import familiesData from '../../data/families.json';
+import familiesData from '../../data/familiesCatalog';
 import { useAppStore } from '../../store/useAppStore';
 
 const GROUPS = [

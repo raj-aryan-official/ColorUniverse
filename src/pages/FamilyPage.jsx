@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import familiesData from '../data/families.json';
+import familiesData from '../data/familiesCatalog';
 import { anchoredScale, formatColor, generateShadesOnDemand, readableOn } from '../lib/color';
 import { familyTransitionName, navigateWithViewTransition } from '../lib/viewTransitions';
 import { HueSlice3DPlane } from '../components/family/HueSlice3DPlane';

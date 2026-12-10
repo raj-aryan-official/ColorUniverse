@@ -43,11 +43,11 @@ test.describe('Color Universe 3D Redesign Suite', () => {
     await expect(page.locator('[data-story-axis="lightness"]')).toHaveAttribute('data-active', 'false');
   });
 
-  test('Colors, Family, and Packs navigate, deduplicate (134/177), and copy in chosen format', async ({
+  test('Colors, Family, and Packs navigate, deduplicate (634/477), and copy in chosen format', async ({
     page,
   }) => {
     await page.goto('/colors');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('134 color families');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('634 color families');
     await page.getByRole('link', { name: /Red, hex E63946/i }).click();
 
     await expect(page).toHaveURL(/\/colors\/red/);
@@ -64,7 +64,7 @@ test.describe('Color Universe 3D Redesign Suite', () => {
     await expect(slicePlane.locator('button').first()).toHaveText('OK');
 
     await page.goto('/packs');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('177 UI packs');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('477 UI packs');
   });
 
   test('Studio click-to-primary works across roles, locks hold, undo/reset work, and preview repaints <50ms', async ({

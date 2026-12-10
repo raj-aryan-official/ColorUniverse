@@ -1,0 +1,6502 @@
+[
+  {
+    "slug": "extraviolet",
+    "name": "Extraviolet",
+    "hex": "#661188",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3926,
+      "c": 0.1808,
+      "h": 313.04567029418195
+    },
+    "minGap": 0.1342
+  },
+  {
+    "slug": "black-hole",
+    "name": "Black Hole",
+    "hex": "#010203",
+    "group": "Neutrals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.0823,
+      "c": 0.008,
+      "h": 240.7509227994193
+    },
+    "minGap": 0.1296
+  },
+  {
+    "slug": "eggplant",
+    "name": "Eggplant",
+    "hex": "#430541",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.2718,
+      "c": 0.1157,
+      "h": 329.7032875848488
+    },
+    "minGap": 0.1226
+  },
+  {
+    "slug": "haunted-hills",
+    "name": "Haunted Hills",
+    "hex": "#003311",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.2804,
+      "c": 0.0788,
+      "h": 149.16264034247342
+    },
+    "minGap": 0.1207
+  },
+  {
+    "slug": "awkward-purple",
+    "name": "Awkward Purple",
+    "hex": "#D208CC",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.604,
+      "c": 0.2727,
+      "h": 329.9084343016424
+    },
+    "minGap": 0.1074
+  },
+  {
+    "slug": "violet-poison",
+    "name": "Violet Poison",
+    "hex": "#8601BF",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4788,
+      "c": 0.2417,
+      "h": 309.9372214205998
+    },
+    "minGap": 0.1008
+  },
+  {
+    "slug": "nether",
+    "name": "Nether",
+    "hex": "#2E0303",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.1955,
+      "c": 0.0713,
+      "h": 26.96005877570599
+    },
+    "minGap": 0.0988
+  },
+  {
+    "slug": "green-not-found",
+    "name": "Green Not Found",
+    "hex": "#404404",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3706,
+      "c": 0.0803,
+      "h": 113.54469384887977
+    },
+    "minGap": 0.0977
+  },
+  {
+    "slug": "grapest",
+    "name": "Grapest",
+    "hex": "#880066",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4198,
+      "c": 0.18,
+      "h": 342.991962172052
+    },
+    "minGap": 0.0971
+  },
+  {
+    "slug": "vivid-blue",
+    "name": "Vivid Blue",
+    "hex": "#152EFF",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4824,
+      "c": 0.2925,
+      "h": 265.5688292016398
+    },
+    "minGap": 0.096
+  },
+  {
+    "slug": "bubblegum",
+    "name": "Bubblegum",
+    "hex": "#FF85FF",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7936,
+      "c": 0.2066,
+      "h": 327.30397050751264
+    },
+    "minGap": 0.0951
+  },
+  {
+    "slug": "drifting-violet",
+    "name": "Drifting Violet",
+    "hex": "#5B4276",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4293,
+      "c": 0.0879,
+      "h": 305.14440216726166
+    },
+    "minGap": 0.0947
+  },
+  {
+    "slug": "ethereal-espresso",
+    "name": "Ethereal Espresso",
+    "hex": "#3E2723",
+    "group": "Browns",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3,
+      "c": 0.0358,
+      "h": 30.204204360495623
+    },
+    "minGap": 0.0904
+  },
+  {
+    "slug": "endless-galaxy",
+    "name": "Endless Galaxy",
+    "hex": "#000044",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.1748,
+      "c": 0.1211,
+      "h": 264.05202261636987
+    },
+    "minGap": 0.0877
+  },
+  {
+    "slug": "jealous-jellyfish",
+    "name": "Jealous Jellyfish",
+    "hex": "#BB0099",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5363,
+      "c": 0.2341,
+      "h": 338.95811769199975
+    },
+    "minGap": 0.0875
+  },
+  {
+    "slug": "witch-hazel",
+    "name": "Witch Hazel",
+    "hex": "#FBF073",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.9397,
+      "c": 0.1463,
+      "h": 104.24605934505274
+    },
+    "minGap": 0.087
+  },
+  {
+    "slug": "reptile-revenge",
+    "name": "Reptile Revenge",
+    "hex": "#5E582B",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4553,
+      "c": 0.0647,
+      "h": 101.77828307287706
+    },
+    "minGap": 0.0864
+  },
+  {
+    "slug": "cosmic-bit-flip",
+    "name": "Cosmic Bit Flip",
+    "hex": "#001000",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.1499,
+      "c": 0.051,
+      "h": 142.49534504144378
+    },
+    "minGap": 0.0858
+  },
+  {
+    "slug": "phosphor-green",
+    "name": "Phosphor Green",
+    "hex": "#00AA00",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6394,
+      "c": 0.2176,
+      "h": 142.4953450414439
+    },
+    "minGap": 0.0858
+  },
+  {
+    "slug": "space-battle-blue",
+    "name": "Space Battle Blue",
+    "hex": "#440099",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.355,
+      "c": 0.2,
+      "h": 290.6790393763456
+    },
+    "minGap": 0.085
+  },
+  {
+    "slug": "in-good-taste",
+    "name": "In Good Taste",
+    "hex": "#B6D4A0",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8345,
+      "c": 0.0773,
+      "h": 132.30989853788265
+    },
+    "minGap": 0.0843
+  },
+  {
+    "slug": "berries-galore",
+    "name": "Berries Galore",
+    "hex": "#AB7CB4",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6524,
+      "c": 0.0969,
+      "h": 320.94995564624
+    },
+    "minGap": 0.0842
+  },
+  {
+    "slug": "vibrant-purple",
+    "name": "Vibrant Purple",
+    "hex": "#AD03DE",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5595,
+      "c": 0.2743,
+      "h": 315.08384764184257
+    },
+    "minGap": 0.0834
+  },
+  {
+    "slug": "lucky",
+    "name": "Lucky",
+    "hex": "#AB9A1C",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6807,
+      "c": 0.1348,
+      "h": 100.91241806096366
+    },
+    "minGap": 0.0828
+  },
+  {
+    "slug": "fading-horizon",
+    "name": "Fading Horizon",
+    "hex": "#442266",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3351,
+      "c": 0.1157,
+      "h": 303.7712967519427
+    },
+    "minGap": 0.0819
+  },
+  {
+    "slug": "flaming-flamingo",
+    "name": "Flaming Flamingo",
+    "hex": "#DD55FF",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6954,
+      "c": 0.2569,
+      "h": 318.9233481269082
+    },
+    "minGap": 0.0812
+  },
+  {
+    "slug": "evergreen",
+    "name": "Evergreen",
+    "hex": "#125B49",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4231,
+      "c": 0.0752,
+      "h": 171.85793145378148
+    },
+    "minGap": 0.0804
+  },
+  {
+    "slug": "widowmaker",
+    "name": "Widowmaker",
+    "hex": "#99AAFF",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7586,
+      "c": 0.1238,
+      "h": 274.45840977162163
+    },
+    "minGap": 0.0804
+  },
+  {
+    "slug": "plastic-lips",
+    "name": "Plastic Lips",
+    "hex": "#AA2266",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4977,
+      "c": 0.1793,
+      "h": 355.89331440133265
+    },
+    "minGap": 0.0803
+  },
+  {
+    "slug": "purple-pizzazz",
+    "name": "Purple Pizzazz",
+    "hex": "#FE4EDA",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7144,
+      "c": 0.2532,
+      "h": 337.3129686022728
+    },
+    "minGap": 0.0797
+  },
+  {
+    "slug": "black-sabbath",
+    "name": "Black Sabbath",
+    "hex": "#220022",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.1768,
+      "c": 0.0813,
+      "h": 328.3634151749902
+    },
+    "minGap": 0.0775
+  },
+  {
+    "slug": "grand-bleu",
+    "name": "Grand Bleu",
+    "hex": "#015482",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4279,
+      "c": 0.1022,
+      "h": 242.57289057160915
+    },
+    "minGap": 0.0767
+  },
+  {
+    "slug": "in-a-pickle",
+    "name": "In a Pickle",
+    "hex": "#978C59",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6375,
+      "c": 0.0709,
+      "h": 97.49443292400895
+    },
+    "minGap": 0.0767
+  },
+  {
+    "slug": "fruit-of-passion",
+    "name": "Fruit of Passion",
+    "hex": "#946985",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5741,
+      "c": 0.0673,
+      "h": 340.21775068838076
+    },
+    "minGap": 0.076
+  },
+  {
+    "slug": "poppy-pompadour",
+    "name": "Poppy Pompadour",
+    "hex": "#6B3FA0",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4685,
+      "c": 0.1522,
+      "h": 301.70139827023445
+    },
+    "minGap": 0.0756
+  },
+  {
+    "slug": "liaison",
+    "name": "Liaison",
+    "hex": "#8C3F52",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4737,
+      "c": 0.1063,
+      "h": 6.519036483600985
+    },
+    "minGap": 0.0756
+  },
+  {
+    "slug": "satin-lime",
+    "name": "Satin Lime",
+    "hex": "#33EE00",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8266,
+      "c": 0.274,
+      "h": 141.34692854612422
+    },
+    "minGap": 0.0753
+  },
+  {
+    "slug": "toxic-steam",
+    "name": "Toxic Steam",
+    "hex": "#C1FDC9",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.9399,
+      "c": 0.0924,
+      "h": 148.38035785698696
+    },
+    "minGap": 0.075
+  },
+  {
+    "slug": "pinot-noir",
+    "name": "Pinot Noir",
+    "hex": "#605258",
+    "group": "Neutrals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4545,
+      "c": 0.0206,
+      "h": 350.22416518556065
+    },
+    "minGap": 0.0748
+  },
+  {
+    "slug": "hello-summer",
+    "name": "Hello Summer",
+    "hex": "#55BBFF",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7601,
+      "c": 0.136,
+      "h": 241.04307975040456
+    },
+    "minGap": 0.0746
+  },
+  {
+    "slug": "mintnight",
+    "name": "Mintnight",
+    "hex": "#7CBBAE",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7456,
+      "c": 0.0676,
+      "h": 179.94140565529597
+    },
+    "minGap": 0.0746
+  },
+  {
+    "slug": "leaf",
+    "name": "Leaf",
+    "hex": "#71AA34",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6748,
+      "c": 0.1595,
+      "h": 131.7620833045347
+    },
+    "minGap": 0.0744
+  },
+  {
+    "slug": "meteor-shower",
+    "name": "Meteor Shower",
+    "hex": "#5533FF",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5172,
+      "c": 0.275,
+      "h": 278.3157032914197
+    },
+    "minGap": 0.074
+  },
+  {
+    "slug": "lasting-lime",
+    "name": "Lasting Lime",
+    "hex": "#88FF00",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8939,
+      "c": 0.2608,
+      "h": 134.9277946268786
+    },
+    "minGap": 0.0738
+  },
+  {
+    "slug": "flirtatious-flamingo",
+    "name": "Flirtatious Flamingo",
+    "hex": "#CC22FF",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6361,
+      "c": 0.2959,
+      "h": 315.9593718252411
+    },
+    "minGap": 0.0724
+  },
+  {
+    "slug": "sugar-chic",
+    "name": "Sugar Chic",
+    "hex": "#FFCCFF",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.9051,
+      "c": 0.0874,
+      "h": 326.27002555615763
+    },
+    "minGap": 0.0722
+  },
+  {
+    "slug": "pretty-in-prune",
+    "name": "Pretty in Prune",
+    "hex": "#6B295A",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3939,
+      "c": 0.1131,
+      "h": 338.77501165070294
+    },
+    "minGap": 0.0722
+  },
+  {
+    "slug": "llilacquered",
+    "name": "Llilacquered",
+    "hex": "#C35B99",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6177,
+      "c": 0.1508,
+      "h": 345.6436388499378
+    },
+    "minGap": 0.0722
+  },
+  {
+    "slug": "hokkaido-lavender",
+    "name": "Hokkaido Lavender",
+    "hex": "#7736D9",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5147,
+      "c": 0.2293,
+      "h": 295.16276665467467
+    },
+    "minGap": 0.0713
+  },
+  {
+    "slug": "plunge-pool",
+    "name": "Plunge Pool",
+    "hex": "#00FFCC",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8903,
+      "c": 0.1739,
+      "h": 171.26899938979875
+    },
+    "minGap": 0.0711
+  },
+  {
+    "slug": "oceanic-noir",
+    "name": "Oceanic Noir",
+    "hex": "#172B36",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.2774,
+      "c": 0.033,
+      "h": 233.7887311716422
+    },
+    "minGap": 0.071
+  },
+  {
+    "slug": "cherry-on-top",
+    "name": "Cherry on Top",
+    "hex": "#AC495C",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5396,
+      "c": 0.1305,
+      "h": 10.690731769713977
+    },
+    "minGap": 0.0707
+  },
+  {
+    "slug": "pomelo-red",
+    "name": "Pomelo Red",
+    "hex": "#E38FAC",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7442,
+      "c": 0.1073,
+      "h": 357.7948417584968
+    },
+    "minGap": 0.0707
+  },
+  {
+    "slug": "salsa-verde",
+    "name": "Salsa Verde",
+    "hex": "#CEC754",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8133,
+      "c": 0.1362,
+      "h": 105.78623831089931
+    },
+    "minGap": 0.0705
+  },
+  {
+    "slug": "over-the-hills",
+    "name": "Over the Hills",
+    "hex": "#4D6D08",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4917,
+      "c": 0.124,
+      "h": 127.41793506341651
+    },
+    "minGap": 0.0704
+  },
+  {
+    "slug": "cranberry",
+    "name": "Cranberry",
+    "hex": "#9E003A",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4461,
+      "c": 0.1783,
+      "h": 11.523321525983476
+    },
+    "minGap": 0.0695
+  },
+  {
+    "slug": "blue-ocean",
+    "name": "Blue Ocean",
+    "hex": "#009DC4",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6464,
+      "c": 0.121,
+      "h": 223.65605903241453
+    },
+    "minGap": 0.0692
+  },
+  {
+    "slug": "shivering-green",
+    "name": "Shivering Green",
+    "hex": "#24DD7E",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7905,
+      "c": 0.1929,
+      "h": 153.72620575036672
+    },
+    "minGap": 0.0692
+  },
+  {
+    "slug": "bellflower",
+    "name": "Bellflower",
+    "hex": "#5D66AA",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5337,
+      "c": 0.1068,
+      "h": 276.44148511132937
+    },
+    "minGap": 0.0686
+  },
+  {
+    "slug": "purple-ink",
+    "name": "Purple Ink",
+    "hex": "#9A2CA0",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5079,
+      "c": 0.196,
+      "h": 325.7394613873721
+    },
+    "minGap": 0.0685
+  },
+  {
+    "slug": "fresh-cut-grass",
+    "name": "Fresh Cut Grass",
+    "hex": "#91CB7D",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7832,
+      "c": 0.1221,
+      "h": 137.96577010198553
+    },
+    "minGap": 0.0683
+  },
+  {
+    "slug": "galactic-gossamer",
+    "name": "Galactic Gossamer",
+    "hex": "#7F8CB8",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6461,
+      "c": 0.0678,
+      "h": 271.6524599924088
+    },
+    "minGap": 0.0677
+  },
+  {
+    "slug": "infrared",
+    "name": "Infrared",
+    "hex": "#FE486C",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6721,
+      "c": 0.2169,
+      "h": 14.095961334882418
+    },
+    "minGap": 0.0672
+  },
+  {
+    "slug": "moelleux-au-chocolat",
+    "name": "Moelleux au Chocolat",
+    "hex": "#553311",
+    "group": "Browns",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3559,
+      "c": 0.068,
+      "h": 62.15240504527327
+    },
+    "minGap": 0.0669
+  },
+  {
+    "slug": "boa",
+    "name": "Boa",
+    "hex": "#7F7755",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5675,
+      "c": 0.05,
+      "h": 96.46830934513747
+    },
+    "minGap": 0.0667
+  },
+  {
+    "slug": "french-blue",
+    "name": "French Blue",
+    "hex": "#0072BB",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5375,
+      "c": 0.1421,
+      "h": 247.23698324486418
+    },
+    "minGap": 0.0662
+  },
+  {
+    "slug": "mademoiselle-pink",
+    "name": "Mademoiselle Pink",
+    "hex": "#F504C9",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6575,
+      "c": 0.2858,
+      "h": 339.024123833613
+    },
+    "minGap": 0.0661
+  },
+  {
+    "slug": "woodland-grass",
+    "name": "Woodland Grass",
+    "hex": "#004400",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.335,
+      "c": 0.114,
+      "h": 142.4953450414439
+    },
+    "minGap": 0.0659
+  },
+  {
+    "slug": "stormy",
+    "name": "Stormy",
+    "hex": "#B0BCC3",
+    "group": "Neutrals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.788,
+      "c": 0.0166,
+      "h": 233.09018072220158
+    },
+    "minGap": 0.0658
+  },
+  {
+    "slug": "silent-orbit",
+    "name": "Silent Orbit",
+    "hex": "#231C4D",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.2659,
+      "c": 0.0869,
+      "h": 285.3711098702163
+    },
+    "minGap": 0.0657
+  },
+  {
+    "slug": "high-seas",
+    "name": "High Seas",
+    "hex": "#7DABD8",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7253,
+      "c": 0.0823,
+      "h": 248.477561097533
+    },
+    "minGap": 0.0648
+  },
+  {
+    "slug": "burnt-coffee",
+    "name": "Burnt Coffee",
+    "hex": "#271B10",
+    "group": "Neutrals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.2338,
+      "c": 0.0273,
+      "h": 63.372607495123134
+    },
+    "minGap": 0.0646
+  },
+  {
+    "slug": "green-dynasty",
+    "name": "Green Dynasty",
+    "hex": "#00988E",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6118,
+      "c": 0.107,
+      "h": 186.64025714424884
+    },
+    "minGap": 0.0644
+  },
+  {
+    "slug": "lonely-chocolate",
+    "name": "Lonely Chocolate",
+    "hex": "#4A0A00",
+    "group": "Browns",
+    "aliases": [],
+    "oklch": {
+      "l": 0.2669,
+      "c": 0.0965,
+      "h": 33.790083873621086
+    },
+    "minGap": 0.0643
+  },
+  {
+    "slug": "leafy",
+    "name": "Leafy",
+    "hex": "#679B6A",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6395,
+      "c": 0.0912,
+      "h": 145.7778351303009
+    },
+    "minGap": 0.0636
+  },
+  {
+    "slug": "galaxy-express",
+    "name": "Galaxy Express",
+    "hex": "#444499",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4348,
+      "c": 0.1354,
+      "h": 279.1664665124106
+    },
+    "minGap": 0.0636
+  },
+  {
+    "slug": "melodramatic-magenta",
+    "name": "Melodramatic Magenta",
+    "hex": "#DD22AA",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6119,
+      "c": 0.2457,
+      "h": 342.7304713350486
+    },
+    "minGap": 0.063
+  },
+  {
+    "slug": "shadow-purple",
+    "name": "Shadow Purple",
+    "hex": "#4E334E",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3636,
+      "c": 0.0575,
+      "h": 326.67889301166974
+    },
+    "minGap": 0.0627
+  },
+  {
+    "slug": "dr-who",
+    "name": "Dr Who",
+    "hex": "#78587D",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5073,
+      "c": 0.069,
+      "h": 321.873838370984
+    },
+    "minGap": 0.0624
+  },
+  {
+    "slug": "galactic-highway",
+    "name": "Galactic Highway",
+    "hex": "#3311BB",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3883,
+      "c": 0.2305,
+      "h": 275.90580655541294
+    },
+    "minGap": 0.0623
+  },
+  {
+    "slug": "limolicious",
+    "name": "Limolicious",
+    "hex": "#97B73A",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7316,
+      "c": 0.1535,
+      "h": 122.68585921541143
+    },
+    "minGap": 0.0623
+  },
+  {
+    "slug": "narwhal-grey",
+    "name": "Narwhal Grey",
+    "hex": "#080813",
+    "group": "Neutrals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.1411,
+      "c": 0.0241,
+      "h": 282.8697014599577
+    },
+    "minGap": 0.0618
+  },
+  {
+    "slug": "cotinga-purple",
+    "name": "Cotinga Purple",
+    "hex": "#340059",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.2628,
+      "c": 0.1376,
+      "h": 303.56214168033137
+    },
+    "minGap": 0.0614
+  },
+  {
+    "slug": "sassy-lime",
+    "name": "Sassy Lime",
+    "hex": "#DFE289",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8909,
+      "c": 0.1118,
+      "h": 110.1348497129814
+    },
+    "minGap": 0.0605
+  },
+  {
+    "slug": "nipple",
+    "name": "Nipple",
+    "hex": "#BB7777",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6409,
+      "c": 0.0858,
+      "h": 19.696363950518162
+    },
+    "minGap": 0.0604
+  },
+  {
+    "slug": "motherland",
+    "name": "Motherland",
+    "hex": "#BCB667",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7639,
+      "c": 0.1013,
+      "h": 104.71471482189713
+    },
+    "minGap": 0.0604
+  },
+  {
+    "slug": "tiger",
+    "name": "Tiger",
+    "hex": "#BE9C67",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7115,
+      "c": 0.0809,
+      "h": 77.99383133239422
+    },
+    "minGap": 0.0601
+  },
+  {
+    "slug": "candy",
+    "name": "Candy",
+    "hex": "#FF9B87",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7878,
+      "c": 0.124,
+      "h": 32.108275739635815
+    },
+    "minGap": 0.06
+  },
+  {
+    "slug": "wishing-well",
+    "name": "Wishing Well",
+    "hex": "#D0D1C1",
+    "group": "Neutrals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8555,
+      "c": 0.0217,
+      "h": 109.75422980251113
+    },
+    "minGap": 0.06
+  },
+  {
+    "slug": "lost-in-space",
+    "name": "Lost in Space",
+    "hex": "#03386A",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3399,
+      "c": 0.1011,
+      "h": 252.8043962113028
+    },
+    "minGap": 0.0597
+  },
+  {
+    "slug": "billiard",
+    "name": "Billiard",
+    "hex": "#00AF9F",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6772,
+      "c": 0.1203,
+      "h": 183.4752647756393
+    },
+    "minGap": 0.0596
+  },
+  {
+    "slug": "wasabi-nori",
+    "name": "Wasabi Nori",
+    "hex": "#333300",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3108,
+      "c": 0.0678,
+      "h": 109.76923612816609
+    },
+    "minGap": 0.0589
+  },
+  {
+    "slug": "razzle-dazzle",
+    "name": "Razzle Dazzle",
+    "hex": "#BA417B",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5607,
+      "c": 0.1655,
+      "h": 354.1332678941353
+    },
+    "minGap": 0.0588
+  },
+  {
+    "slug": "bubblegum-beam",
+    "name": "Bubblegum Beam",
+    "hex": "#F887C7",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7655,
+      "c": 0.1554,
+      "h": 346.33379637175244
+    },
+    "minGap": 0.0585
+  },
+  {
+    "slug": "herbalist",
+    "name": "Herbalist",
+    "hex": "#969E86",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.686,
+      "c": 0.0354,
+      "h": 122.33453859831133
+    },
+    "minGap": 0.0584
+  },
+  {
+    "slug": "pastel-blue",
+    "name": "Pastel Blue",
+    "hex": "#A2BFFE",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8062,
+      "c": 0.0952,
+      "h": 265.2198531290669
+    },
+    "minGap": 0.0582
+  },
+  {
+    "slug": "pink-flamingo",
+    "name": "Pink Flamingo",
+    "hex": "#FF66FF",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7566,
+      "c": 0.2511,
+      "h": 327.7071740846826
+    },
+    "minGap": 0.0579
+  },
+  {
+    "slug": "o-tannenbaum",
+    "name": "O Tannenbaum",
+    "hex": "#005522",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3927,
+      "c": 0.1096,
+      "h": 149.45138137924232
+    },
+    "minGap": 0.0579
+  },
+  {
+    "slug": "volcanic-rock",
+    "name": "Volcanic Rock",
+    "hex": "#6B6965",
+    "group": "Neutrals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5213,
+      "c": 0.0067,
+      "h": 84.58002037714118
+    },
+    "minGap": 0.0577
+  },
+  {
+    "slug": "venus-violet",
+    "name": "Venus Violet",
+    "hex": "#7A6DC0",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5835,
+      "c": 0.1248,
+      "h": 289.1259727423567
+    },
+    "minGap": 0.0577
+  },
+  {
+    "slug": "puma",
+    "name": "Puma",
+    "hex": "#96711C",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.571,
+      "c": 0.1073,
+      "h": 83.21486795823591
+    },
+    "minGap": 0.0577
+  },
+  {
+    "slug": "chocolate-truffle",
+    "name": "Chocolate Truffle",
+    "hex": "#612E32",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3706,
+      "c": 0.074,
+      "h": 16.44830495326994
+    },
+    "minGap": 0.0573
+  },
+  {
+    "slug": "enchanted-lilac",
+    "name": "Enchanted Lilac",
+    "hex": "#A893C1",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6978,
+      "c": 0.07,
+      "h": 305.42901549902103
+    },
+    "minGap": 0.0573
+  },
+  {
+    "slug": "night-shift",
+    "name": "Night Shift",
+    "hex": "#2A5C6A",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4463,
+      "c": 0.0581,
+      "h": 218.67132001306857
+    },
+    "minGap": 0.0573
+  },
+  {
+    "slug": "hot-cacao",
+    "name": "Hot Cacao",
+    "hex": "#A5694F",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5795,
+      "c": 0.0863,
+      "h": 44.06346514211316
+    },
+    "minGap": 0.057
+  },
+  {
+    "slug": "persicus",
+    "name": "Persicus",
+    "hex": "#FFB49B",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8347,
+      "c": 0.0947,
+      "h": 39.208094750685575
+    },
+    "minGap": 0.0569
+  },
+  {
+    "slug": "succulents",
+    "name": "Succulents",
+    "hex": "#007744",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5003,
+      "c": 0.122,
+      "h": 155.7014817030015
+    },
+    "minGap": 0.0569
+  },
+  {
+    "slug": "wavy-navy",
+    "name": "Wavy Navy",
+    "hex": "#006597",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4837,
+      "c": 0.1117,
+      "h": 240.46482696912938
+    },
+    "minGap": 0.0568
+  },
+  {
+    "slug": "strawberry-latte",
+    "name": "Strawberry Latte",
+    "hex": "#D2ADB5",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7827,
+      "c": 0.0443,
+      "h": 3.6144062932269208
+    },
+    "minGap": 0.0568
+  },
+  {
+    "slug": "zucchini",
+    "name": "Zucchini",
+    "hex": "#17462E",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3545,
+      "c": 0.0664,
+      "h": 157.8973674055262
+    },
+    "minGap": 0.0565
+  },
+  {
+    "slug": "jurassic-park",
+    "name": "Jurassic Park",
+    "hex": "#3C663E",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4681,
+      "c": 0.0792,
+      "h": 145.23277789569363
+    },
+    "minGap": 0.0564
+  },
+  {
+    "slug": "glaucous-green",
+    "name": "Glaucous Green",
+    "hex": "#B3E8C2",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8841,
+      "c": 0.0754,
+      "h": 153.49646017458554
+    },
+    "minGap": 0.0564
+  },
+  {
+    "slug": "dark-matter",
+    "name": "Dark Matter",
+    "hex": "#110101",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.1175,
+      "c": 0.04,
+      "h": 25.893760283798827
+    },
+    "minGap": 0.0563
+  },
+  {
+    "slug": "ballerina",
+    "name": "Ballerina",
+    "hex": "#F2CFDC",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8877,
+      "c": 0.0426,
+      "h": 353.6245494164666
+    },
+    "minGap": 0.0561
+  },
+  {
+    "slug": "splashing-wave",
+    "name": "Splashing Wave",
+    "hex": "#44DDFF",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8327,
+      "c": 0.132,
+      "h": 216.2511904489511
+    },
+    "minGap": 0.0559
+  },
+  {
+    "slug": "dreamscape-purple",
+    "name": "Dreamscape Purple",
+    "hex": "#9632CE",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5387,
+      "c": 0.2282,
+      "h": 309.891240589737
+    },
+    "minGap": 0.0555
+  },
+  {
+    "slug": "diva-mecha",
+    "name": "Diva Mecha",
+    "hex": "#EE99EE",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7962,
+      "c": 0.1479,
+      "h": 326.85319280191266
+    },
+    "minGap": 0.0551
+  },
+  {
+    "slug": "wintermint",
+    "name": "Wintermint",
+    "hex": "#94D2BF",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8163,
+      "c": 0.0689,
+      "h": 173.48131832842353
+    },
+    "minGap": 0.0551
+  },
+  {
+    "slug": "candy-grape-fizz",
+    "name": "Candy Grape Fizz",
+    "hex": "#7755EE",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5713,
+      "c": 0.2183,
+      "h": 287.6113386495259
+    },
+    "minGap": 0.0551
+  },
+  {
+    "slug": "purple-zergling",
+    "name": "Purple Zergling",
+    "hex": "#A15589",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.557,
+      "c": 0.1197,
+      "h": 340.38968082732936
+    },
+    "minGap": 0.0551
+  },
+  {
+    "slug": "eternal-summer",
+    "name": "Eternal Summer",
+    "hex": "#F7E504",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.9077,
+      "c": 0.191,
+      "h": 103.75074714183336
+    },
+    "minGap": 0.055
+  },
+  {
+    "slug": "her-fierceness",
+    "name": "Her Fierceness",
+    "hex": "#6F123C",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.363,
+      "c": 0.1302,
+      "h": 359.2490060633563
+    },
+    "minGap": 0.055
+  },
+  {
+    "slug": "space-missions",
+    "name": "Space Missions",
+    "hex": "#324471",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.394,
+      "c": 0.0799,
+      "h": 266.3200191995438
+    },
+    "minGap": 0.055
+  },
+  {
+    "slug": "olive-leaf",
+    "name": "Olive Leaf",
+    "hex": "#4E4B35",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4094,
+      "c": 0.0348,
+      "h": 101.23992015138987
+    },
+    "minGap": 0.0548
+  },
+  {
+    "slug": "interstellar-blue",
+    "name": "Interstellar Blue",
+    "hex": "#001155",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.2292,
+      "c": 0.1234,
+      "h": 263.5710551887487
+    },
+    "minGap": 0.0545
+  },
+  {
+    "slug": "pristine-seas",
+    "name": "Pristine Seas",
+    "hex": "#007799",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5305,
+      "c": 0.1019,
+      "h": 226.45820643108334
+    },
+    "minGap": 0.0544
+  },
+  {
+    "slug": "perrywinkle",
+    "name": "Perrywinkle",
+    "hex": "#8F8CE7",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6809,
+      "c": 0.1324,
+      "h": 283.7999085915029
+    },
+    "minGap": 0.0544
+  },
+  {
+    "slug": "venus-slipper-orchid",
+    "name": "Venus Slipper Orchid",
+    "hex": "#DF73FF",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7324,
+      "c": 0.2174,
+      "h": 317.9619093349397
+    },
+    "minGap": 0.0542
+  },
+  {
+    "slug": "hyperlink-blue",
+    "name": "Hyperlink Blue",
+    "hex": "#0000EE",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.429,
+      "c": 0.2973,
+      "h": 264.05202261636987
+    },
+    "minGap": 0.0542
+  },
+  {
+    "slug": "blackberry",
+    "name": "Blackberry",
+    "hex": "#43182F",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.2834,
+      "c": 0.0731,
+      "h": 349.5196425567941
+    },
+    "minGap": 0.0542
+  },
+  {
+    "slug": "arrowwood",
+    "name": "Arrowwood",
+    "hex": "#B3861E",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6471,
+      "c": 0.1243,
+      "h": 82.74663646059707
+    },
+    "minGap": 0.0539
+  },
+  {
+    "slug": "galactic-compass",
+    "name": "Galactic Compass",
+    "hex": "#48357B",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3878,
+      "c": 0.1143,
+      "h": 292.7959147701922
+    },
+    "minGap": 0.0537
+  },
+  {
+    "slug": "cosmic-explorer",
+    "name": "Cosmic Explorer",
+    "hex": "#551155",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3274,
+      "c": 0.1291,
+      "h": 328.0370039672232
+    },
+    "minGap": 0.0536
+  },
+  {
+    "slug": "dramatic-blue",
+    "name": "Dramatic Blue",
+    "hex": "#240093",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3167,
+      "c": 0.1984,
+      "h": 275.36700973835104
+    },
+    "minGap": 0.0536
+  },
+  {
+    "slug": "incision",
+    "name": "Incision",
+    "hex": "#FF0022",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6293,
+      "c": 0.256,
+      "h": 26.41667073111347
+    },
+    "minGap": 0.0535
+  },
+  {
+    "slug": "sun-flooded-woods",
+    "name": "Sun Flooded Woods",
+    "hex": "#D0D418",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8392,
+      "c": 0.1806,
+      "h": 111.11840402823395
+    },
+    "minGap": 0.0535
+  },
+  {
+    "slug": "galactic-federation",
+    "name": "Galactic Federation",
+    "hex": "#330077",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.2955,
+      "c": 0.1667,
+      "h": 290.47684088222627
+    },
+    "minGap": 0.0535
+  },
+  {
+    "slug": "jittery-jade",
+    "name": "Jittery Jade",
+    "hex": "#77EEBB",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8661,
+      "c": 0.131,
+      "h": 163.48782097641856
+    },
+    "minGap": 0.0533
+  },
+  {
+    "slug": "space-opera",
+    "name": "Space Opera",
+    "hex": "#5511DD",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4559,
+      "c": 0.2591,
+      "h": 284.0818555801278
+    },
+    "minGap": 0.0532
+  },
+  {
+    "slug": "fresh-gum",
+    "name": "Fresh Gum",
+    "hex": "#FFAADD",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8355,
+      "c": 0.1177,
+      "h": 343.2096760144984
+    },
+    "minGap": 0.0531
+  },
+  {
+    "slug": "saffronaut",
+    "name": "Saffronaut",
+    "hex": "#932A25",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4475,
+      "c": 0.1413,
+      "h": 27.186937315974035
+    },
+    "minGap": 0.0531
+  },
+  {
+    "slug": "quiet-abyss",
+    "name": "Quiet Abyss",
+    "hex": "#160435",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.1836,
+      "c": 0.0889,
+      "h": 292.8196584504017
+    },
+    "minGap": 0.0529
+  },
+  {
+    "slug": "hotter-butter",
+    "name": "Hotter Butter",
+    "hex": "#E68A00",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7149,
+      "c": 0.1606,
+      "h": 64.83923245561272
+    },
+    "minGap": 0.0528
+  },
+  {
+    "slug": "molten-gold",
+    "name": "Molten Gold",
+    "hex": "#E8C690",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8431,
+      "c": 0.0799,
+      "h": 78.8728265455727
+    },
+    "minGap": 0.0525
+  },
+  {
+    "slug": "sapphire-glitter",
+    "name": "Sapphire Glitter",
+    "hex": "#0033CC",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4261,
+      "c": 0.2353,
+      "h": 263.7417678958559
+    },
+    "minGap": 0.0524
+  },
+  {
+    "slug": "snarky-mint",
+    "name": "Snarky Mint",
+    "hex": "#9AE37D",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8444,
+      "c": 0.153,
+      "h": 137.349262497347
+    },
+    "minGap": 0.0524
+  },
+  {
+    "slug": "deep-sea-base",
+    "name": "Deep Sea Base",
+    "hex": "#2C2C57",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3167,
+      "c": 0.0754,
+      "h": 281.2025746419979
+    },
+    "minGap": 0.0523
+  },
+  {
+    "slug": "soothing-sapphire",
+    "name": "Soothing Sapphire",
+    "hex": "#307DD3",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5861,
+      "c": 0.1516,
+      "h": 253.8597327141905
+    },
+    "minGap": 0.0523
+  },
+  {
+    "slug": "waikiki",
+    "name": "Waikiki",
+    "hex": "#218BA0",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5889,
+      "c": 0.0955,
+      "h": 214.67513416568022
+    },
+    "minGap": 0.0523
+  },
+  {
+    "slug": "feverish-passion",
+    "name": "Feverish Passion",
+    "hex": "#DE4D7B",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6299,
+      "c": 0.1834,
+      "h": 4.588161637875601
+    },
+    "minGap": 0.0523
+  },
+  {
+    "slug": "toffee",
+    "name": "Toffee",
+    "hex": "#755139",
+    "group": "Browns",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4681,
+      "c": 0.0605,
+      "h": 54.37586822230753
+    },
+    "minGap": 0.0519
+  },
+  {
+    "slug": "prickly-purple",
+    "name": "Prickly Purple",
+    "hex": "#A264BA",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6045,
+      "c": 0.1416,
+      "h": 315.9843008068293
+    },
+    "minGap": 0.0519
+  },
+  {
+    "slug": "dreamy-candy-forest",
+    "name": "Dreamy Candy Forest",
+    "hex": "#B195E4",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7247,
+      "c": 0.1157,
+      "h": 299.82255882518007
+    },
+    "minGap": 0.0518
+  },
+  {
+    "slug": "communist",
+    "name": "Communist",
+    "hex": "#CC0000",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5308,
+      "c": 0.2178,
+      "h": 29.233880279627897
+    },
+    "minGap": 0.0517
+  },
+  {
+    "slug": "vegetation",
+    "name": "Vegetation",
+    "hex": "#5CCD97",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7682,
+      "c": 0.1306,
+      "h": 160.1924565185759
+    },
+    "minGap": 0.0517
+  },
+  {
+    "slug": "royalty",
+    "name": "Royalty",
+    "hex": "#5930A9",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4345,
+      "c": 0.1812,
+      "h": 292.7693944487961
+    },
+    "minGap": 0.0516
+  },
+  {
+    "slug": "emerald-glitter",
+    "name": "Emerald Glitter",
+    "hex": "#66BB00",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7099,
+      "c": 0.2046,
+      "h": 134.2498866539956
+    },
+    "minGap": 0.0515
+  },
+  {
+    "slug": "thunderdome",
+    "name": "Thunderdome",
+    "hex": "#F6F3A7",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.9492,
+      "c": 0.0958,
+      "h": 106.1678770409822
+    },
+    "minGap": 0.0515
+  },
+  {
+    "slug": "cowboy",
+    "name": "Cowboy",
+    "hex": "#443736",
+    "group": "Neutrals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3505,
+      "c": 0.0187,
+      "h": 23.25012983203169
+    },
+    "minGap": 0.0515
+  },
+  {
+    "slug": "magentleman",
+    "name": "Magentleman",
+    "hex": "#AA22BB",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5413,
+      "c": 0.2335,
+      "h": 322.85379221069536
+    },
+    "minGap": 0.0514
+  },
+  {
+    "slug": "diva",
+    "name": "Diva",
+    "hex": "#C9A0FF",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7784,
+      "c": 0.138,
+      "h": 303.2014577949251
+    },
+    "minGap": 0.0513
+  },
+  {
+    "slug": "raging-thunderstorm",
+    "name": "Raging Thunderstorm",
+    "hex": "#004F63",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3965,
+      "c": 0.0734,
+      "h": 222.26570698582282
+    },
+    "minGap": 0.0513
+  },
+  {
+    "slug": "orb-of-discord",
+    "name": "Orb of Discord",
+    "hex": "#772299",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4434,
+      "c": 0.1864,
+      "h": 313.97218957651626
+    },
+    "minGap": 0.0512
+  },
+  {
+    "slug": "sea-serpent",
+    "name": "Sea Serpent",
+    "hex": "#4BC7CF",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7647,
+      "c": 0.1083,
+      "h": 201.2039450128683
+    },
+    "minGap": 0.0509
+  },
+  {
+    "slug": "strawberry-memory",
+    "name": "Strawberry Memory",
+    "hex": "#E2958D",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7449,
+      "c": 0.0945,
+      "h": 26.0673864091234
+    },
+    "minGap": 0.0508
+  },
+  {
+    "slug": "roastery",
+    "name": "Roastery",
+    "hex": "#692302",
+    "group": "Browns",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3592,
+      "c": 0.108,
+      "h": 41.18715545755816
+    },
+    "minGap": 0.0508
+  },
+  {
+    "slug": "glitter-shower",
+    "name": "Glitter Shower",
+    "hex": "#88FFFF",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.9308,
+      "c": 0.108,
+      "h": 195.45660151757784
+    },
+    "minGap": 0.0508
+  },
+  {
+    "slug": "dusk",
+    "name": "Dusk",
+    "hex": "#4E5481",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4606,
+      "c": 0.0735,
+      "h": 277.2955388061182
+    },
+    "minGap": 0.0507
+  },
+  {
+    "slug": "tropical-turquoise",
+    "name": "Tropical Turquoise",
+    "hex": "#04CDFF",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7881,
+      "c": 0.1473,
+      "h": 223.74813770450794
+    },
+    "minGap": 0.0506
+  },
+  {
+    "slug": "evil-cigar",
+    "name": "Evil Cigar",
+    "hex": "#522000",
+    "group": "Browns",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3127,
+      "c": 0.0853,
+      "h": 47.85393737952597
+    },
+    "minGap": 0.0502
+  },
+  {
+    "slug": "peppy-pineapple",
+    "name": "Peppy Pineapple",
+    "hex": "#FFFF44",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.9699,
+      "c": 0.193,
+      "h": 109.51605424118497
+    },
+    "minGap": 0.0502
+  },
+  {
+    "slug": "green-venom",
+    "name": "Green Venom",
+    "hex": "#B8F818",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.9026,
+      "c": 0.2271,
+      "h": 126.42698624622159
+    },
+    "minGap": 0.0501
+  },
+  {
+    "slug": "muddy-rose",
+    "name": "Muddy Rose",
+    "hex": "#E2BEB4",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.83,
+      "c": 0.0438,
+      "h": 36.02066525886289
+    },
+    "minGap": 0.0501
+  },
+  {
+    "slug": "thyme-and-place",
+    "name": "Thyme and Place",
+    "hex": "#6F8770",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5977,
+      "c": 0.0442,
+      "h": 146.09552135510967
+    },
+    "minGap": 0.05
+  },
+  {
+    "slug": "moonraker",
+    "name": "Moonraker",
+    "hex": "#C0B2D7",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7873,
+      "c": 0.0539,
+      "h": 302.4039149769342
+    },
+    "minGap": 0.05
+  },
+  {
+    "slug": "naval-adventures",
+    "name": "Naval Adventures",
+    "hex": "#072688",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.33,
+      "c": 0.1651,
+      "h": 264.40560008217244
+    },
+    "minGap": 0.0498
+  },
+  {
+    "slug": "moonlight-mauve",
+    "name": "Moonlight Mauve",
+    "hex": "#CA83A7",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6937,
+      "c": 0.0984,
+      "h": 348.1953270143805
+    },
+    "minGap": 0.0498
+  },
+  {
+    "slug": "passionate-plum",
+    "name": "Passionate Plum",
+    "hex": "#753A58",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4338,
+      "c": 0.0909,
+      "h": 349.76655717543895
+    },
+    "minGap": 0.0496
+  },
+  {
+    "slug": "jungle-civilization",
+    "name": "Jungle Civilization",
+    "hex": "#69673A",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5044,
+      "c": 0.0645,
+      "h": 106.27131096993821
+    },
+    "minGap": 0.0494
+  },
+  {
+    "slug": "very-coffee",
+    "name": "Very Coffee",
+    "hex": "#664411",
+    "group": "Browns",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4157,
+      "c": 0.0793,
+      "h": 72.45079626691893
+    },
+    "minGap": 0.0493
+  },
+  {
+    "slug": "overdue-blue",
+    "name": "Overdue Blue",
+    "hex": "#4400FF",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4764,
+      "c": 0.2996,
+      "h": 274.9365232074755
+    },
+    "minGap": 0.0492
+  },
+  {
+    "slug": "pinky-pickle",
+    "name": "Pinky Pickle",
+    "hex": "#B96D8E",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6281,
+      "c": 0.1044,
+      "h": 352.99470033428884
+    },
+    "minGap": 0.0492
+  },
+  {
+    "slug": "glimpse-into-space",
+    "name": "Glimpse Into Space",
+    "hex": "#121210",
+    "group": "Neutrals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.1814,
+      "c": 0.004,
+      "h": 106.79183975909166
+    },
+    "minGap": 0.0491
+  },
+  {
+    "slug": "juvie",
+    "name": "Juvie",
+    "hex": "#8ABBD0",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7648,
+      "c": 0.0597,
+      "h": 226.27622220520755
+    },
+    "minGap": 0.0491
+  },
+  {
+    "slug": "copper-coin",
+    "name": "Copper Coin",
+    "hex": "#DA8A67",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7085,
+      "c": 0.1096,
+      "h": 44.199362687325674
+    },
+    "minGap": 0.049
+  },
+  {
+    "slug": "densetsu-green",
+    "name": "Densetsu Green",
+    "hex": "#889911",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6472,
+      "c": 0.1456,
+      "h": 117.48238714109647
+    },
+    "minGap": 0.0489
+  },
+  {
+    "slug": "beyond-the-pines",
+    "name": "Beyond the Pines",
+    "hex": "#688049",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5669,
+      "c": 0.0839,
+      "h": 128.0721049184288
+    },
+    "minGap": 0.0489
+  },
+  {
+    "slug": "green-glimmer",
+    "name": "Green Glimmer",
+    "hex": "#00BB00",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6863,
+      "c": 0.2335,
+      "h": 142.4953450414439
+    },
+    "minGap": 0.0488
+  },
+  {
+    "slug": "rural-red",
+    "name": "Rural Red",
+    "hex": "#BB1144",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5098,
+      "c": 0.1961,
+      "h": 13.352364474547073
+    },
+    "minGap": 0.0487
+  },
+  {
+    "slug": "mantis",
+    "name": "Mantis",
+    "hex": "#74C365",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7442,
+      "c": 0.1506,
+      "h": 140.51308597566037
+    },
+    "minGap": 0.0487
+  },
+  {
+    "slug": "grapes-of-italy",
+    "name": "Grapes of Italy",
+    "hex": "#714A8B",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4804,
+      "c": 0.1094,
+      "h": 310.5290208408069
+    },
+    "minGap": 0.0487
+  },
+  {
+    "slug": "galactic-grapevine",
+    "name": "Galactic Grapevine",
+    "hex": "#6B327B",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4248,
+      "c": 0.1297,
+      "h": 318.35284087130765
+    },
+    "minGap": 0.0486
+  },
+  {
+    "slug": "master-chief",
+    "name": "Master Chief",
+    "hex": "#507D2A",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5386,
+      "c": 0.1238,
+      "h": 133.2853117716263
+    },
+    "minGap": 0.0486
+  },
+  {
+    "slug": "jigglypuff",
+    "name": "Jigglypuff",
+    "hex": "#FFAAFF",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8479,
+      "c": 0.1461,
+      "h": 326.76857388743247
+    },
+    "minGap": 0.0486
+  },
+  {
+    "slug": "poppy",
+    "name": "Poppy",
+    "hex": "#C23C47",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5541,
+      "c": 0.1698,
+      "h": 20.152713906940164
+    },
+    "minGap": 0.0485
+  },
+  {
+    "slug": "high-blue",
+    "name": "High Blue",
+    "hex": "#4CA8E0",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6995,
+      "c": 0.1196,
+      "h": 238.56727384393275
+    },
+    "minGap": 0.0485
+  },
+  {
+    "slug": "ferocious-fox",
+    "name": "Ferocious Fox",
+    "hex": "#E25D1B",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6406,
+      "c": 0.1805,
+      "h": 42.32850863846818
+    },
+    "minGap": 0.0482
+  },
+  {
+    "slug": "venomous-sting",
+    "name": "Venomous Sting",
+    "hex": "#C6EC7A",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8917,
+      "c": 0.1476,
+      "h": 124.51387856257674
+    },
+    "minGap": 0.0481
+  },
+  {
+    "slug": "midnight",
+    "name": "Midnight",
+    "hex": "#03012D",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.1421,
+      "c": 0.0879,
+      "h": 270.71905099571836
+    },
+    "minGap": 0.0481
+  },
+  {
+    "slug": "blazing-dragonfruit",
+    "name": "Blazing Dragonfruit",
+    "hex": "#FF0054",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6352,
+      "c": 0.254,
+      "h": 15.735945906743552
+    },
+    "minGap": 0.0479
+  },
+  {
+    "slug": "muddy-yellow",
+    "name": "Muddy Yellow",
+    "hex": "#BFAC05",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7379,
+      "c": 0.1533,
+      "h": 101.37219396029946
+    },
+    "minGap": 0.0478
+  },
+  {
+    "slug": "magical-merlin",
+    "name": "Magical Merlin",
+    "hex": "#3D8ED0",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6269,
+      "c": 0.127,
+      "h": 246.4012271994784
+    },
+    "minGap": 0.0477
+  },
+  {
+    "slug": "magenta-affair",
+    "name": "Magenta Affair",
+    "hex": "#AA44DD",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5922,
+      "c": 0.2282,
+      "h": 312.0035707835069
+    },
+    "minGap": 0.0477
+  },
+  {
+    "slug": "arabica-mint",
+    "name": "Arabica Mint",
+    "hex": "#C0FFEE",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.953,
+      "c": 0.0671,
+      "h": 176.3570230429351
+    },
+    "minGap": 0.0476
+  },
+  {
+    "slug": "woodhaven",
+    "name": "Woodhaven",
+    "hex": "#9E7B6C",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6127,
+      "c": 0.0492,
+      "h": 44.34054834698344
+    },
+    "minGap": 0.0475
+  },
+  {
+    "slug": "norway",
+    "name": "Norway",
+    "hex": "#A4B88F",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7564,
+      "c": 0.061,
+      "h": 128.9460669090376
+    },
+    "minGap": 0.0475
+  },
+  {
+    "slug": "nuclear-throne",
+    "name": "Nuclear Throne",
+    "hex": "#00DE00",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7803,
+      "c": 0.2655,
+      "h": 142.4953450414439
+    },
+    "minGap": 0.0474
+  },
+  {
+    "slug": "hyperpop-green",
+    "name": "Hyperpop Green",
+    "hex": "#17F9A6",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8677,
+      "c": 0.1939,
+      "h": 159.88605870146966
+    },
+    "minGap": 0.0473
+  },
+  {
+    "slug": "bright-star",
+    "name": "Bright Star",
+    "hex": "#DDE2E6",
+    "group": "Neutrals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.9101,
+      "c": 0.0077,
+      "h": 241.67156367895882
+    },
+    "minGap": 0.0472
+  },
+  {
+    "slug": "islamic-green",
+    "name": "Islamic Green",
+    "hex": "#009900",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5917,
+      "c": 0.2014,
+      "h": 142.4953450414439
+    },
+    "minGap": 0.0471
+  },
+  {
+    "slug": "lily",
+    "name": "Lily",
+    "hex": "#C19FB3",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7391,
+      "c": 0.0483,
+      "h": 342.2315307774709
+    },
+    "minGap": 0.047
+  },
+  {
+    "slug": "glossy-black",
+    "name": "Glossy Black",
+    "hex": "#110011",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.1246,
+      "c": 0.0573,
+      "h": 328.3634151749902
+    },
+    "minGap": 0.0469
+  },
+  {
+    "slug": "lumberjack",
+    "name": "Lumberjack",
+    "hex": "#9D4542",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5047,
+      "c": 0.1183,
+      "h": 24.188504105598554
+    },
+    "minGap": 0.0469
+  },
+  {
+    "slug": "brain-freeze",
+    "name": "Brain Freeze",
+    "hex": "#00EEFF",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8653,
+      "c": 0.1475,
+      "h": 204.01709515997788
+    },
+    "minGap": 0.0468
+  },
+  {
+    "slug": "haunted-purple",
+    "name": "Haunted Purple",
+    "hex": "#991177",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4652,
+      "c": 0.1903,
+      "h": 341.64939311102216
+    },
+    "minGap": 0.0468
+  },
+  {
+    "slug": "crisps",
+    "name": "Crisps",
+    "hex": "#E2BD67",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8132,
+      "c": 0.1134,
+      "h": 86.52471712716306
+    },
+    "minGap": 0.0467
+  },
+  {
+    "slug": "golf-course",
+    "name": "Golf Course",
+    "hex": "#5A9E4B",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6344,
+      "c": 0.136,
+      "h": 140.05474270336742
+    },
+    "minGap": 0.0465
+  },
+  {
+    "slug": "trumpet-gold",
+    "name": "Trumpet Gold",
+    "hex": "#E9B413",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7963,
+      "c": 0.1599,
+      "h": 86.70075086192884
+    },
+    "minGap": 0.0464
+  },
+  {
+    "slug": "signal-green",
+    "name": "Signal Green",
+    "hex": "#33FF00",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8703,
+      "c": 0.2896,
+      "h": 141.51448189314385
+    },
+    "minGap": 0.0464
+  },
+  {
+    "slug": "gentian-blue",
+    "name": "Gentian Blue",
+    "hex": "#312297",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3614,
+      "c": 0.1783,
+      "h": 278.4066334640992
+    },
+    "minGap": 0.0463
+  },
+  {
+    "slug": "the-matrix",
+    "name": "The Matrix",
+    "hex": "#70F15E",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8547,
+      "c": 0.2194,
+      "h": 141.2957975005629
+    },
+    "minGap": 0.0463
+  },
+  {
+    "slug": "lavendless",
+    "name": "Lavendless",
+    "hex": "#B86FC2",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6509,
+      "c": 0.143,
+      "h": 322.5903487506823
+    },
+    "minGap": 0.0463
+  },
+  {
+    "slug": "cotton-candy",
+    "name": "Cotton Candy",
+    "hex": "#FFBCD9",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8647,
+      "c": 0.085,
+      "h": 351.33408060291094
+    },
+    "minGap": 0.046
+  },
+  {
+    "slug": "rogue-waters",
+    "name": "Rogue Waters",
+    "hex": "#4E7376",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5289,
+      "c": 0.0421,
+      "h": 202.35327784191475
+    },
+    "minGap": 0.046
+  },
+  {
+    "slug": "vienna-roast",
+    "name": "Vienna Roast",
+    "hex": "#330022",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.2138,
+      "c": 0.0907,
+      "h": 345.544434321959
+    },
+    "minGap": 0.046
+  },
+  {
+    "slug": "deep-space-rodeo",
+    "name": "Deep Space Rodeo",
+    "hex": "#332277",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3307,
+      "c": 0.137,
+      "h": 285.2969513406972
+    },
+    "minGap": 0.0459
+  },
+  {
+    "slug": "aster",
+    "name": "Aster",
+    "hex": "#867BA9",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.61,
+      "c": 0.0697,
+      "h": 295.2255754859243
+    },
+    "minGap": 0.0458
+  },
+  {
+    "slug": "paper-hearts",
+    "name": "Paper Hearts",
+    "hex": "#CC4466",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.586,
+      "c": 0.1725,
+      "h": 9.181182343830358
+    },
+    "minGap": 0.0458
+  },
+  {
+    "slug": "midnight-mirage",
+    "name": "Midnight Mirage",
+    "hex": "#001F3F",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.2381,
+      "c": 0.0713,
+      "h": 252.01433168654535
+    },
+    "minGap": 0.0456
+  },
+  {
+    "slug": "paprika",
+    "name": "Paprika",
+    "hex": "#7C2D37",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4145,
+      "c": 0.1099,
+      "h": 15.71576775396511
+    },
+    "minGap": 0.0456
+  },
+  {
+    "slug": "muddy",
+    "name": "Muddy",
+    "hex": "#A13905",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4876,
+      "c": 0.1479,
+      "h": 40.72383921617961
+    },
+    "minGap": 0.0456
+  },
+  {
+    "slug": "frosted-blueberries",
+    "name": "Frosted Blueberries",
+    "hex": "#0055DD",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5013,
+      "c": 0.2189,
+      "h": 261.1633457648916
+    },
+    "minGap": 0.0455
+  },
+  {
+    "slug": "rainforest",
+    "name": "Rainforest",
+    "hex": "#009A70",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6082,
+      "c": 0.1271,
+      "h": 165.4589884487733
+    },
+    "minGap": 0.0455
+  },
+  {
+    "slug": "vertigo-cherry",
+    "name": "Vertigo Cherry",
+    "hex": "#990055",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4444,
+      "c": 0.1814,
+      "h": 357.0461617290707
+    },
+    "minGap": 0.0455
+  },
+  {
+    "slug": "midnight-pines",
+    "name": "Midnight Pines",
+    "hex": "#17240B",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.241,
+      "c": 0.047,
+      "h": 131.83428622986264
+    },
+    "minGap": 0.0454
+  },
+  {
+    "slug": "terminal-black",
+    "name": "Terminal Black",
+    "hex": "#2B322D",
+    "group": "Neutrals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3086,
+      "c": 0.0131,
+      "h": 154.47977867689747
+    },
+    "minGap": 0.0454
+  },
+  {
+    "slug": "blue-eye-samurai",
+    "name": "Blue Eye Samurai",
+    "hex": "#75AEBD",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7169,
+      "c": 0.0631,
+      "h": 216.08432347985115
+    },
+    "minGap": 0.0454
+  },
+  {
+    "slug": "jade-palace",
+    "name": "Jade Palace",
+    "hex": "#D0EED7",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.9211,
+      "c": 0.0441,
+      "h": 152.4323448452709
+    },
+    "minGap": 0.0454
+  },
+  {
+    "slug": "lemon-tart",
+    "name": "Lemon Tart",
+    "hex": "#FFDD66",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.9037,
+      "c": 0.1419,
+      "h": 93.41997083506175
+    },
+    "minGap": 0.0453
+  },
+  {
+    "slug": "golden-mean",
+    "name": "Golden Mean",
+    "hex": "#C49B35",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7095,
+      "c": 0.1257,
+      "h": 86.1041153843322
+    },
+    "minGap": 0.0451
+  },
+  {
+    "slug": "pulp",
+    "name": "Pulp",
+    "hex": "#E18289",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7108,
+      "c": 0.1171,
+      "h": 15.76065873914456
+    },
+    "minGap": 0.0451
+  },
+  {
+    "slug": "grape-green",
+    "name": "Grape Green",
+    "hex": "#A8E4A0",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8609,
+      "c": 0.1107,
+      "h": 141.64793221670664
+    },
+    "minGap": 0.0451
+  },
+  {
+    "slug": "candied-apple",
+    "name": "Candied Apple",
+    "hex": "#B95B6D",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5893,
+      "c": 0.1222,
+      "h": 9.503703318602561
+    },
+    "minGap": 0.045
+  },
+  {
+    "slug": "grotesque-green",
+    "name": "Grotesque Green",
+    "hex": "#64E986",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8363,
+      "c": 0.1805,
+      "h": 149.31696176886248
+    },
+    "minGap": 0.045
+  },
+  {
+    "slug": "velour-scar",
+    "name": "Velour Scar",
+    "hex": "#8E5164",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5117,
+      "c": 0.0846,
+      "h": 0.5078225564387253
+    },
+    "minGap": 0.0448
+  },
+  {
+    "slug": "occult",
+    "name": "Occult",
+    "hex": "#4B1E87",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3664,
+      "c": 0.1616,
+      "h": 297.0773414387817
+    },
+    "minGap": 0.0448
+  },
+  {
+    "slug": "winter-scene",
+    "name": "Winter Scene",
+    "hex": "#BECEDB",
+    "group": "Neutrals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8433,
+      "c": 0.0252,
+      "h": 242.39611667013173
+    },
+    "minGap": 0.0447
+  },
+  {
+    "slug": "matt-green",
+    "name": "Matt Green",
+    "hex": "#39AD48",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6607,
+      "c": 0.1746,
+      "h": 145.35412102007922
+    },
+    "minGap": 0.0446
+  },
+  {
+    "slug": "blue-hour",
+    "name": "Blue Hour",
+    "hex": "#0034AB",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3915,
+      "c": 0.1948,
+      "h": 262.87177721705825
+    },
+    "minGap": 0.0446
+  },
+  {
+    "slug": "strawberry-dreams",
+    "name": "Strawberry Dreams",
+    "hex": "#FF88AA",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7665,
+      "c": 0.1478,
+      "h": 2.9704580113037764
+    },
+    "minGap": 0.0445
+  },
+  {
+    "slug": "verdant-hush",
+    "name": "Verdant Hush",
+    "hex": "#4E5A4A",
+    "group": "Neutrals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4522,
+      "c": 0.0296,
+      "h": 137.8830110338988
+    },
+    "minGap": 0.0445
+  },
+  {
+    "slug": "monsoon-season",
+    "name": "Monsoon Season",
+    "hex": "#839AB0",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.676,
+      "c": 0.0418,
+      "h": 247.26709056945947
+    },
+    "minGap": 0.0444
+  },
+  {
+    "slug": "beyond-the-stars",
+    "name": "Beyond the Stars",
+    "hex": "#0A3251",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3077,
+      "c": 0.0705,
+      "h": 246.727218835229
+    },
+    "minGap": 0.0444
+  },
+  {
+    "slug": "stellar-strawberry",
+    "name": "Stellar Strawberry",
+    "hex": "#FF5C8D",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7015,
+      "c": 0.2006,
+      "h": 5.4504703012052005
+    },
+    "minGap": 0.0444
+  },
+  {
+    "slug": "bruise",
+    "name": "Bruise",
+    "hex": "#7E4071",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4667,
+      "c": 0.1076,
+      "h": 335.5907082910628
+    },
+    "minGap": 0.0443
+  },
+  {
+    "slug": "pink-pride",
+    "name": "Pink Pride",
+    "hex": "#EF1DE7",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6695,
+      "c": 0.2937,
+      "h": 330.16457054463126
+    },
+    "minGap": 0.0442
+  },
+  {
+    "slug": "bakery-brown",
+    "name": "Bakery Brown",
+    "hex": "#AB9078",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6716,
+      "c": 0.0471,
+      "h": 63.527159912435366
+    },
+    "minGap": 0.0442
+  },
+  {
+    "slug": "purple-pleasures",
+    "name": "Purple Pleasures",
+    "hex": "#81459E",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5022,
+      "c": 0.1473,
+      "h": 313.44094386952634
+    },
+    "minGap": 0.0442
+  },
+  {
+    "slug": "lovely-little-rosy",
+    "name": "Lovely Little Rosy",
+    "hex": "#E35F66",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.654,
+      "c": 0.1646,
+      "h": 19.671311067321597
+    },
+    "minGap": 0.0442
+  },
+  {
+    "slug": "moorland",
+    "name": "Moorland",
+    "hex": "#A6AB9B",
+    "group": "Neutrals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7326,
+      "c": 0.0232,
+      "h": 121.11387106783621
+    },
+    "minGap": 0.0442
+  },
+  {
+    "slug": "blackmail",
+    "name": "Blackmail",
+    "hex": "#220066",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.2549,
+      "c": 0.1501,
+      "h": 283.85424679508685
+    },
+    "minGap": 0.0442
+  },
+  {
+    "slug": "coffee-adept",
+    "name": "Coffee Adept",
+    "hex": "#775511",
+    "group": "Browns",
+    "aliases": [],
+    "oklch": {
+      "l": 0.474,
+      "c": 0.0912,
+      "h": 79.29898271839824
+    },
+    "minGap": 0.0442
+  },
+  {
+    "slug": "rich-black",
+    "name": "Rich Black",
+    "hex": "#004040",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3364,
+      "c": 0.0574,
+      "h": 194.76895989798186
+    },
+    "minGap": 0.044
+  },
+  {
+    "slug": "soda-pop",
+    "name": "Soda Pop",
+    "hex": "#C3C67E",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8076,
+      "c": 0.0937,
+      "h": 110.36332730996605
+    },
+    "minGap": 0.0438
+  },
+  {
+    "slug": "gremlin",
+    "name": "Gremlin",
+    "hex": "#A79954",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6799,
+      "c": 0.0913,
+      "h": 98.12766815266451
+    },
+    "minGap": 0.0438
+  },
+  {
+    "slug": "deep-sky-blue",
+    "name": "Deep Sky Blue",
+    "hex": "#0D75F8",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5882,
+      "c": 0.2139,
+      "h": 258.26746749914514
+    },
+    "minGap": 0.0438
+  },
+  {
+    "slug": "lustful-wishes",
+    "name": "Lustful Wishes",
+    "hex": "#CC4499",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6029,
+      "c": 0.1919,
+      "h": 345.9293400566538
+    },
+    "minGap": 0.0437
+  },
+  {
+    "slug": "macaroni-and-cheese",
+    "name": "Macaroni and Cheese",
+    "hex": "#FFB97B",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8379,
+      "c": 0.1129,
+      "h": 61.86525045384326
+    },
+    "minGap": 0.0436
+  },
+  {
+    "slug": "surgical",
+    "name": "Surgical",
+    "hex": "#59A4C1",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6816,
+      "c": 0.0858,
+      "h": 225.43660832277885
+    },
+    "minGap": 0.0436
+  },
+  {
+    "slug": "electra",
+    "name": "Electra",
+    "hex": "#55B492",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7026,
+      "c": 0.1042,
+      "h": 167.3917788712307
+    },
+    "minGap": 0.0434
+  },
+  {
+    "slug": "celery",
+    "name": "Celery",
+    "hex": "#B4C04C",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7757,
+      "c": 0.1401,
+      "h": 114.68709533854928
+    },
+    "minGap": 0.0434
+  },
+  {
+    "slug": "overgrown",
+    "name": "Overgrown",
+    "hex": "#88DD00",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8114,
+      "c": 0.2248,
+      "h": 131.88119853756916
+    },
+    "minGap": 0.0433
+  },
+  {
+    "slug": "lucid-dreams",
+    "name": "Lucid Dreams",
+    "hex": "#632F92",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.426,
+      "c": 0.1571,
+      "h": 304.6573407332319
+    },
+    "minGap": 0.0433
+  },
+  {
+    "slug": "mystifying-magenta",
+    "name": "Mystifying Magenta",
+    "hex": "#C920B0",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5816,
+      "c": 0.2406,
+      "h": 335.58840300957195
+    },
+    "minGap": 0.0431
+  },
+  {
+    "slug": "dazzling-red",
+    "name": "Dazzling Red",
+    "hex": "#D82C0D",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5723,
+      "c": 0.2103,
+      "h": 31.939254879265945
+    },
+    "minGap": 0.0431
+  },
+  {
+    "slug": "kombucha",
+    "name": "Kombucha",
+    "hex": "#D89F66",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7444,
+      "c": 0.1002,
+      "h": 65.24555829318302
+    },
+    "minGap": 0.043
+  },
+  {
+    "slug": "mean-girls-lipstick",
+    "name": "Mean Girls Lipstick",
+    "hex": "#FF00AE",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6613,
+      "c": 0.2773,
+      "h": 348.55072710058766
+    },
+    "minGap": 0.043
+  },
+  {
+    "slug": "lonestar",
+    "name": "Lonestar",
+    "hex": "#522426",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3257,
+      "c": 0.0689,
+      "h": 18.964846817835394
+    },
+    "minGap": 0.043
+  },
+  {
+    "slug": "plum-intended",
+    "name": "Plum Intended",
+    "hex": "#644348",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4216,
+      "c": 0.0463,
+      "h": 9.252691235545853
+    },
+    "minGap": 0.0429
+  },
+  {
+    "slug": "tadorna-teal",
+    "name": "Tadorna Teal",
+    "hex": "#7AD7AD",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8097,
+      "c": 0.1083,
+      "h": 163.18621991647603
+    },
+    "minGap": 0.0428
+  },
+  {
+    "slug": "celery-mousse",
+    "name": "Celery Mousse",
+    "hex": "#C1FD95",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.9299,
+      "c": 0.1465,
+      "h": 133.03983528675644
+    },
+    "minGap": 0.0428
+  },
+  {
+    "slug": "prophet-violet",
+    "name": "Prophet Violet",
+    "hex": "#6F58A6",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5191,
+      "c": 0.1211,
+      "h": 295.4640994410614
+    },
+    "minGap": 0.0428
+  },
+  {
+    "slug": "green-revolution",
+    "name": "Green Revolution",
+    "hex": "#009944",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5967,
+      "c": 0.1656,
+      "h": 149.6820645400593
+    },
+    "minGap": 0.0428
+  },
+  {
+    "slug": "piercing-pink",
+    "name": "Piercing Pink",
+    "hex": "#DD00EE",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6404,
+      "c": 0.3004,
+      "h": 324.3596632673125
+    },
+    "minGap": 0.0424
+  },
+  {
+    "slug": "pastel-lavender",
+    "name": "Pastel Lavender",
+    "hex": "#D8A1C4",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7711,
+      "c": 0.0794,
+      "h": 340.65597903392336
+    },
+    "minGap": 0.0424
+  },
+  {
+    "slug": "pan-purple",
+    "name": "Pan Purple",
+    "hex": "#657AEF",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6219,
+      "c": 0.1759,
+      "h": 272.62576842757244
+    },
+    "minGap": 0.0424
+  },
+  {
+    "slug": "obsidian",
+    "name": "Obsidian",
+    "hex": "#445055",
+    "group": "Neutrals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4226,
+      "c": 0.0174,
+      "h": 224.86032946993623
+    },
+    "minGap": 0.0424
+  },
+  {
+    "slug": "opera",
+    "name": "Opera",
+    "hex": "#816575",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5398,
+      "c": 0.0427,
+      "h": 343.3647595881937
+    },
+    "minGap": 0.0424
+  },
+  {
+    "slug": "cold-blue",
+    "name": "Cold Blue",
+    "hex": "#88DDDD",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8438,
+      "c": 0.0826,
+      "h": 195.6997821328473
+    },
+    "minGap": 0.0423
+  },
+  {
+    "slug": "radish",
+    "name": "Radish",
+    "hex": "#A42E41",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4869,
+      "c": 0.1533,
+      "h": 15.921439418249975
+    },
+    "minGap": 0.0423
+  },
+  {
+    "slug": "warm-blue",
+    "name": "Warm Blue",
+    "hex": "#4B57DB",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5267,
+      "c": 0.1993,
+      "h": 273.419221680992
+    },
+    "minGap": 0.0422
+  },
+  {
+    "slug": "nirvana",
+    "name": "Nirvana",
+    "hex": "#A2919B",
+    "group": "Neutrals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6747,
+      "c": 0.0246,
+      "h": 341.60659758223665
+    },
+    "minGap": 0.0422
+  },
+  {
+    "slug": "cheek-red",
+    "name": "Cheek Red",
+    "hex": "#A55A55",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.554,
+      "c": 0.0993,
+      "h": 24.77833953701969
+    },
+    "minGap": 0.0421
+  },
+  {
+    "slug": "treasure-map-waters",
+    "name": "Treasure Map Waters",
+    "hex": "#658FAA",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6296,
+      "c": 0.0616,
+      "h": 237.23461610811069
+    },
+    "minGap": 0.0421
+  },
+  {
+    "slug": "barbiecore",
+    "name": "Barbiecore",
+    "hex": "#E15ACB",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6786,
+      "c": 0.21,
+      "h": 334.52813875931065
+    },
+    "minGap": 0.0421
+  },
+  {
+    "slug": "ginger",
+    "name": "Ginger",
+    "hex": "#B06500",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5792,
+      "c": 0.1327,
+      "h": 62.485659541353016
+    },
+    "minGap": 0.042
+  },
+  {
+    "slug": "baby-blue",
+    "name": "Baby Blue",
+    "hex": "#A2CFFE",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8392,
+      "c": 0.0815,
+      "h": 249.91747155368387
+    },
+    "minGap": 0.042
+  },
+  {
+    "slug": "teal-with-it",
+    "name": "Teal With It",
+    "hex": "#01697A",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4789,
+      "c": 0.0839,
+      "h": 213.91267332313555
+    },
+    "minGap": 0.042
+  },
+  {
+    "slug": "captain-kirk",
+    "name": "Captain Kirk",
+    "hex": "#9B870C",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6229,
+      "c": 0.1262,
+      "h": 98.43067919015681
+    },
+    "minGap": 0.0419
+  },
+  {
+    "slug": "electric-indigo",
+    "name": "Electric Indigo",
+    "hex": "#6600FF",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5038,
+      "c": 0.2937,
+      "h": 285.3753245081208
+    },
+    "minGap": 0.0418
+  },
+  {
+    "slug": "stone-fortress",
+    "name": "Stone Fortress",
+    "hex": "#C5C0B0",
+    "group": "Neutrals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8074,
+      "c": 0.0227,
+      "h": 92.54842641736656
+    },
+    "minGap": 0.0418
+  },
+  {
+    "slug": "pastel-magenta",
+    "name": "Pastel Magenta",
+    "hex": "#F49AC2",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7885,
+      "c": 0.1175,
+      "h": 351.94377019168644
+    },
+    "minGap": 0.0418
+  },
+  {
+    "slug": "silken-chocolate",
+    "name": "Silken Chocolate",
+    "hex": "#B77D5F",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6418,
+      "c": 0.0842,
+      "h": 48.10986037341365
+    },
+    "minGap": 0.0418
+  },
+  {
+    "slug": "caponata",
+    "name": "Caponata",
+    "hex": "#822A10",
+    "group": "Browns",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4148,
+      "c": 0.1265,
+      "h": 36.26555194824124
+    },
+    "minGap": 0.0417
+  },
+  {
+    "slug": "dear-darling",
+    "name": "Dear Darling",
+    "hex": "#A30112",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4506,
+      "c": 0.1828,
+      "h": 26.411590734438846
+    },
+    "minGap": 0.0417
+  },
+  {
+    "slug": "pink-punk",
+    "name": "Pink Punk",
+    "hex": "#D983BD",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7188,
+      "c": 0.1278,
+      "h": 340.1993670597333
+    },
+    "minGap": 0.0417
+  },
+  {
+    "slug": "green-priestess",
+    "name": "Green Priestess",
+    "hex": "#11DD55",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.783,
+      "c": 0.2292,
+      "h": 147.09698774929592
+    },
+    "minGap": 0.0415
+  },
+  {
+    "slug": "blue-chip",
+    "name": "Blue Chip",
+    "hex": "#1D5699",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4534,
+      "c": 0.124,
+      "h": 254.97564498668828
+    },
+    "minGap": 0.0414
+  },
+  {
+    "slug": "gotham",
+    "name": "Gotham",
+    "hex": "#807872",
+    "group": "Neutrals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.578,
+      "c": 0.0134,
+      "h": 59.41486492176921
+    },
+    "minGap": 0.0414
+  },
+  {
+    "slug": "gunmetal",
+    "name": "Gunmetal",
+    "hex": "#536267",
+    "group": "Neutrals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4853,
+      "c": 0.0201,
+      "h": 219.91016191687595
+    },
+    "minGap": 0.0414
+  },
+  {
+    "slug": "galactic-purple",
+    "name": "Galactic Purple",
+    "hex": "#472E97",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3978,
+      "c": 0.1619,
+      "h": 287.57650904448224
+    },
+    "minGap": 0.0412
+  },
+  {
+    "slug": "lusty-lavender",
+    "name": "Lusty Lavender",
+    "hex": "#8D5EB7",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.57,
+      "c": 0.1399,
+      "h": 306.87654393565253
+    },
+    "minGap": 0.0412
+  },
+  {
+    "slug": "nocturne-red",
+    "name": "Nocturne Red",
+    "hex": "#7A4B56",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.47,
+      "c": 0.0653,
+      "h": 4.686628753555624
+    },
+    "minGap": 0.0412
+  },
+  {
+    "slug": "rosemarried",
+    "name": "Rosemarried",
+    "hex": "#819B4F",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6518,
+      "c": 0.1069,
+      "h": 124.82540349836017
+    },
+    "minGap": 0.0411
+  },
+  {
+    "slug": "alligator",
+    "name": "Alligator",
+    "hex": "#886600",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5303,
+      "c": 0.1086,
+      "h": 85.58352339122382
+    },
+    "minGap": 0.041
+  },
+  {
+    "slug": "sugar-rush",
+    "name": "Sugar Rush",
+    "hex": "#D85DA1",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6524,
+      "c": 0.1709,
+      "h": 348.56854821697266
+    },
+    "minGap": 0.0409
+  },
+  {
+    "slug": "light-green",
+    "name": "Light Green",
+    "hex": "#76FF7B",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8945,
+      "c": 0.211,
+      "h": 144.20634406486647
+    },
+    "minGap": 0.0409
+  },
+  {
+    "slug": "caramelised-pecan",
+    "name": "Caramelised Pecan",
+    "hex": "#A17B4D",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6096,
+      "c": 0.0783,
+      "h": 70.79150445450995
+    },
+    "minGap": 0.0408
+  },
+  {
+    "slug": "pink-horror",
+    "name": "Pink Horror",
+    "hex": "#90305D",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4634,
+      "c": 0.1371,
+      "h": 354.8340756630223
+    },
+    "minGap": 0.0407
+  },
+  {
+    "slug": "electric-eel",
+    "name": "Electric Eel",
+    "hex": "#88BBEE",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7753,
+      "c": 0.091,
+      "h": 249.07152284525068
+    },
+    "minGap": 0.0407
+  },
+  {
+    "slug": "purple-void",
+    "name": "Purple Void",
+    "hex": "#442244",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3124,
+      "c": 0.0735,
+      "h": 327.15586863636076
+    },
+    "minGap": 0.0407
+  },
+  {
+    "slug": "pacific-navy",
+    "name": "Pacific Navy",
+    "hex": "#25488A",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4131,
+      "c": 0.1174,
+      "h": 261.6983012609918
+    },
+    "minGap": 0.0406
+  },
+  {
+    "slug": "pine-needle",
+    "name": "Pine Needle",
+    "hex": "#334D41",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3952,
+      "c": 0.0378,
+      "h": 164.2184881235579
+    },
+    "minGap": 0.0406
+  },
+  {
+    "slug": "medium-roast",
+    "name": "Medium Roast",
+    "hex": "#3C2005",
+    "group": "Browns",
+    "aliases": [],
+    "oklch": {
+      "l": 0.2757,
+      "c": 0.0579,
+      "h": 60.343914459552025
+    },
+    "minGap": 0.0405
+  },
+  {
+    "slug": "pumping-spice",
+    "name": "Pumping Spice",
+    "hex": "#F7504A",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6626,
+      "c": 0.2044,
+      "h": 26.416493454957106
+    },
+    "minGap": 0.0404
+  },
+  {
+    "slug": "vivid-violet",
+    "name": "Vivid Violet",
+    "hex": "#9F00FF",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5672,
+      "c": 0.2966,
+      "h": 303.7493897873985
+    },
+    "minGap": 0.0404
+  },
+  {
+    "slug": "peach-scone",
+    "name": "Peach Scone",
+    "hex": "#FFBCBC",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8566,
+      "c": 0.0777,
+      "h": 18.793102907941204
+    },
+    "minGap": 0.0401
+  },
+  {
+    "slug": "fandango",
+    "name": "Fandango",
+    "hex": "#B53389",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.544,
+      "c": 0.1871,
+      "h": 344.54421953861197
+    },
+    "minGap": 0.0401
+  },
+  {
+    "slug": "pleasant-purple",
+    "name": "Pleasant Purple",
+    "hex": "#8833AA",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4957,
+      "c": 0.1887,
+      "h": 314.55156308931464
+    },
+    "minGap": 0.0401
+  },
+  {
+    "slug": "mexican-chile",
+    "name": "Mexican Chile",
+    "hex": "#D16D76",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6521,
+      "c": 0.126,
+      "h": 15.531127976394714
+    },
+    "minGap": 0.0401
+  },
+  {
+    "slug": "amor",
+    "name": "Amor",
+    "hex": "#EE3377",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6316,
+      "c": 0.2233,
+      "h": 5.1583117717222535
+    },
+    "minGap": 0.04
+  },
+  {
+    "slug": "imperial-purple",
+    "name": "Imperial Purple",
+    "hex": "#5B3167",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.39,
+      "c": 0.1003,
+      "h": 318.3848212933581
+    },
+    "minGap": 0.04
+  },
+  {
+    "slug": "broad-daylight",
+    "name": "Broad Daylight",
+    "hex": "#BBDDFF",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8841,
+      "c": 0.0593,
+      "h": 248.4993802705951
+    },
+    "minGap": 0.04
+  },
+  {
+    "slug": "mermaid-blues",
+    "name": "Mermaid Blues",
+    "hex": "#004477",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3794,
+      "c": 0.1052,
+      "h": 249.20620070729456
+    },
+    "minGap": 0.04
+  },
+  {
+    "slug": "never-forget",
+    "name": "Never Forget",
+    "hex": "#A67283",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6106,
+      "c": 0.0693,
+      "h": 358.09022099936794
+    },
+    "minGap": 0.04
+  },
+  {
+    "slug": "fennel-flower",
+    "name": "Fennel Flower",
+    "hex": "#77AAFF",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.738,
+      "c": 0.1354,
+      "h": 260.18690883033696
+    },
+    "minGap": 0.0399
+  },
+  {
+    "slug": "alarm",
+    "name": "Alarm",
+    "hex": "#EC0003",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5923,
+      "c": 0.2429,
+      "h": 29.036137770726896
+    },
+    "minGap": 0.0399
+  },
+  {
+    "slug": "black-cherry",
+    "name": "Black Cherry",
+    "hex": "#2C1620",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.2349,
+      "c": 0.039,
+      "h": 351.7869217178463
+    },
+    "minGap": 0.0399
+  },
+  {
+    "slug": "mocha-madness",
+    "name": "Mocha Madness",
+    "hex": "#8B6B58",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5545,
+      "c": 0.0499,
+      "h": 52.07582089899006
+    },
+    "minGap": 0.0399
+  },
+  {
+    "slug": "old-gold",
+    "name": "Old Gold",
+    "hex": "#CFB53B",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7742,
+      "c": 0.1393,
+      "h": 96.80168225129893
+    },
+    "minGap": 0.0399
+  },
+  {
+    "slug": "winter-lake",
+    "name": "Winter Lake",
+    "hex": "#5C97CF",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6595,
+      "c": 0.1043,
+      "h": 248.4755660388114
+    },
+    "minGap": 0.0399
+  },
+  {
+    "slug": "ficus-elastica",
+    "name": "Ficus Elastica",
+    "hex": "#006131",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4319,
+      "c": 0.1111,
+      "h": 153.0411986266506
+    },
+    "minGap": 0.0398
+  },
+  {
+    "slug": "cardamom",
+    "name": "Cardamom",
+    "hex": "#AAAA77",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7254,
+      "c": 0.0692,
+      "h": 108.00793956822423
+    },
+    "minGap": 0.0398
+  },
+  {
+    "slug": "void",
+    "name": "Void",
+    "hex": "#050D25",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.1678,
+      "c": 0.0516,
+      "h": 265.61078249939123
+    },
+    "minGap": 0.0398
+  },
+  {
+    "slug": "turquoise-pearl",
+    "name": "Turquoise Pearl",
+    "hex": "#89F5E3",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.9002,
+      "c": 0.1039,
+      "h": 181.86359890494612
+    },
+    "minGap": 0.0398
+  },
+  {
+    "slug": "tropical-escape",
+    "name": "Tropical Escape",
+    "hex": "#4DBBAF",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7255,
+      "c": 0.1016,
+      "h": 185.36987621678293
+    },
+    "minGap": 0.0396
+  },
+  {
+    "slug": "evil-empire",
+    "name": "Evil Empire",
+    "hex": "#4C022F",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.2763,
+      "c": 0.112,
+      "h": 350.498856785875
+    },
+    "minGap": 0.0395
+  },
+  {
+    "slug": "stream-burble",
+    "name": "Stream Burble",
+    "hex": "#5E7E7D",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5683,
+      "c": 0.0364,
+      "h": 193.77088255881176
+    },
+    "minGap": 0.0395
+  },
+  {
+    "slug": "tandoori",
+    "name": "Tandoori",
+    "hex": "#BB5C4D",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5865,
+      "c": 0.1257,
+      "h": 30.515397395499576
+    },
+    "minGap": 0.0395
+  },
+  {
+    "slug": "poblano",
+    "name": "Poblano",
+    "hex": "#077F1B",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5187,
+      "c": 0.1648,
+      "h": 144.1145989034227
+    },
+    "minGap": 0.0394
+  },
+  {
+    "slug": "crown-jewels",
+    "name": "Crown Jewels",
+    "hex": "#946DAD",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5983,
+      "c": 0.1039,
+      "h": 311.43932976878966
+    },
+    "minGap": 0.0394
+  },
+  {
+    "slug": "vicious-violet",
+    "name": "Vicious Violet",
+    "hex": "#8F509D",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5356,
+      "c": 0.1344,
+      "h": 320.12262651919445
+    },
+    "minGap": 0.0393
+  },
+  {
+    "slug": "catnip",
+    "name": "Catnip",
+    "hex": "#80AA95",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7013,
+      "c": 0.0549,
+      "h": 162.8870111688958
+    },
+    "minGap": 0.0393
+  },
+  {
+    "slug": "june-ivy",
+    "name": "June Ivy",
+    "hex": "#416858",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4831,
+      "c": 0.0516,
+      "h": 166.48939487683492
+    },
+    "minGap": 0.0393
+  },
+  {
+    "slug": "wasabi",
+    "name": "Wasabi",
+    "hex": "#AFD77F",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8301,
+      "c": 0.1227,
+      "h": 128.73276044006798
+    },
+    "minGap": 0.0393
+  },
+  {
+    "slug": "candy-floss",
+    "name": "Candy Floss",
+    "hex": "#E8A7E2",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8083,
+      "c": 0.108,
+      "h": 329.6967333878556
+    },
+    "minGap": 0.0392
+  },
+  {
+    "slug": "treasury",
+    "name": "Treasury",
+    "hex": "#DBD186",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8519,
+      "c": 0.0961,
+      "h": 101.6325387309015
+    },
+    "minGap": 0.0392
+  },
+  {
+    "slug": "peas-please",
+    "name": "Peas Please",
+    "hex": "#8C7F3C",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5938,
+      "c": 0.0891,
+      "h": 98.51061680345947
+    },
+    "minGap": 0.0391
+  },
+  {
+    "slug": "deadly-depths",
+    "name": "Deadly Depths",
+    "hex": "#111144",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.2188,
+      "c": 0.093,
+      "h": 275.5025184703659
+    },
+    "minGap": 0.0391
+  },
+  {
+    "slug": "purple-sultan",
+    "name": "Purple Sultan",
+    "hex": "#853682",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4707,
+      "c": 0.1451,
+      "h": 329.0780839884592
+    },
+    "minGap": 0.0391
+  },
+  {
+    "slug": "flamenco",
+    "name": "Flamenco",
+    "hex": "#EA8645",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7169,
+      "c": 0.1458,
+      "h": 51.323698733103015
+    },
+    "minGap": 0.039
+  },
+  {
+    "slug": "instant-noodles",
+    "name": "Instant Noodles",
+    "hex": "#F4D493",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8822,
+      "c": 0.0899,
+      "h": 84.46807392959022
+    },
+    "minGap": 0.039
+  },
+  {
+    "slug": "cashmere-clay",
+    "name": "Cashmere Clay",
+    "hex": "#CDA291",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7471,
+      "c": 0.0566,
+      "h": 42.62690226778386
+    },
+    "minGap": 0.039
+  },
+  {
+    "slug": "lima",
+    "name": "Lima",
+    "hex": "#A9F971",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.902,
+      "c": 0.1869,
+      "h": 134.12441252927135
+    },
+    "minGap": 0.0389
+  },
+  {
+    "slug": "spectacular-purple",
+    "name": "Spectacular Purple",
+    "hex": "#BB02FE",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6034,
+      "c": 0.3013,
+      "h": 312.03687636318386
+    },
+    "minGap": 0.0389
+  },
+  {
+    "slug": "hot-caramel",
+    "name": "Hot Caramel",
+    "hex": "#CC6E3B",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6365,
+      "c": 0.1355,
+      "h": 47.26087568478971
+    },
+    "minGap": 0.0389
+  },
+  {
+    "slug": "blue-lips",
+    "name": "Blue Lips",
+    "hex": "#A6BCE2",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7915,
+      "c": 0.0594,
+      "h": 261.33068992726
+    },
+    "minGap": 0.0388
+  },
+  {
+    "slug": "flood",
+    "name": "Flood",
+    "hex": "#6677BB",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5853,
+      "c": 0.1064,
+      "h": 272.1065653380426
+    },
+    "minGap": 0.0388
+  },
+  {
+    "slug": "mochaccino",
+    "name": "Mochaccino",
+    "hex": "#945200",
+    "group": "Browns",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5061,
+      "c": 0.1177,
+      "h": 60.8354442758843
+    },
+    "minGap": 0.0388
+  },
+  {
+    "slug": "crow",
+    "name": "Crow",
+    "hex": "#180614",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.1607,
+      "c": 0.0415,
+      "h": 336.23514181914777
+    },
+    "minGap": 0.0386
+  },
+  {
+    "slug": "wild-west",
+    "name": "Wild West",
+    "hex": "#7E5C52",
+    "group": "Browns",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5074,
+      "c": 0.0477,
+      "h": 37.032842128423624
+    },
+    "minGap": 0.0386
+  },
+  {
+    "slug": "bubblegum-baby-girl",
+    "name": "Bubblegum Baby Girl",
+    "hex": "#CC55EE",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6638,
+      "c": 0.2351,
+      "h": 317.9535584465966
+    },
+    "minGap": 0.0386
+  },
+  {
+    "slug": "muddy-green",
+    "name": "Muddy Green",
+    "hex": "#657432",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5314,
+      "c": 0.0926,
+      "h": 120.31117686204647
+    },
+    "minGap": 0.0385
+  },
+  {
+    "slug": "shadows-of-time",
+    "name": "Shadows of Time",
+    "hex": "#018466",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5455,
+      "c": 0.1082,
+      "h": 169.61992197333518
+    },
+    "minGap": 0.0385
+  },
+  {
+    "slug": "magical-malachite",
+    "name": "Magical Malachite",
+    "hex": "#22CC88",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7485,
+      "c": 0.1635,
+      "h": 159.61254030255043
+    },
+    "minGap": 0.0384
+  },
+  {
+    "slug": "hazelnut-chocolate",
+    "name": "Hazelnut Chocolate",
+    "hex": "#7B3F00",
+    "group": "Browns",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4349,
+      "c": 0.1052,
+      "h": 57.0000465696001
+    },
+    "minGap": 0.0383
+  },
+  {
+    "slug": "naval",
+    "name": "Naval",
+    "hex": "#41729F",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5374,
+      "c": 0.0888,
+      "h": 247.8685894080204
+    },
+    "minGap": 0.0383
+  },
+  {
+    "slug": "deep-forestial-escapade",
+    "name": "Deep Forestial Escapade",
+    "hex": "#335500",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4075,
+      "c": 0.1115,
+      "h": 131.09776288877276
+    },
+    "minGap": 0.0383
+  },
+  {
+    "slug": "sombrero",
+    "name": "Sombrero",
+    "hex": "#B39C8C",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7087,
+      "c": 0.0356,
+      "h": 56.91907262429055
+    },
+    "minGap": 0.0383
+  },
+  {
+    "slug": "madras",
+    "name": "Madras",
+    "hex": "#473E23",
+    "group": "Browns",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3659,
+      "c": 0.0436,
+      "h": 91.62921449891536
+    },
+    "minGap": 0.0383
+  },
+  {
+    "slug": "amorous",
+    "name": "Amorous",
+    "hex": "#967D96",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6213,
+      "c": 0.0472,
+      "h": 326.12731248959676
+    },
+    "minGap": 0.0382
+  },
+  {
+    "slug": "subnautical",
+    "name": "Subnautical",
+    "hex": "#012253",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.2644,
+      "c": 0.0974,
+      "h": 258.4455349543665
+    },
+    "minGap": 0.0382
+  },
+  {
+    "slug": "inescapable-lover",
+    "name": "Inescapable Lover",
+    "hex": "#820E3B",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3969,
+      "c": 0.1492,
+      "h": 5.631987675215896
+    },
+    "minGap": 0.0382
+  },
+  {
+    "slug": "cheerly-kiwi",
+    "name": "Cheerly Kiwi",
+    "hex": "#BCCB08",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8031,
+      "c": 0.1809,
+      "h": 115.03693360302964
+    },
+    "minGap": 0.0382
+  },
+  {
+    "slug": "feasty-fuchsia",
+    "name": "Feasty Fuchsia",
+    "hex": "#EE0088",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6179,
+      "c": 0.2524,
+      "h": 356.8476609313593
+    },
+    "minGap": 0.0382
+  },
+  {
+    "slug": "frail-fuchsia",
+    "name": "Frail Fuchsia",
+    "hex": "#EE88EE",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7705,
+      "c": 0.1764,
+      "h": 327.11807620018135
+    },
+    "minGap": 0.0381
+  },
+  {
+    "slug": "voluptuous-violet",
+    "name": "Voluptuous Violet",
+    "hex": "#7711DD",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4916,
+      "c": 0.2588,
+      "h": 296.8289676043328
+    },
+    "minGap": 0.0381
+  },
+  {
+    "slug": "blue-bikini",
+    "name": "Blue Bikini",
+    "hex": "#00BBEE",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.738,
+      "c": 0.1415,
+      "h": 226.2717641385973
+    },
+    "minGap": 0.038
+  },
+  {
+    "slug": "cyantific",
+    "name": "Cyantific",
+    "hex": "#77C9C2",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7816,
+      "c": 0.0812,
+      "h": 188.62796701671652
+    },
+    "minGap": 0.038
+  },
+  {
+    "slug": "moss-gardens",
+    "name": "Moss Gardens",
+    "hex": "#768B59",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6071,
+      "c": 0.0756,
+      "h": 127.043941517061
+    },
+    "minGap": 0.038
+  },
+  {
+    "slug": "purple-emperor",
+    "name": "Purple Emperor",
+    "hex": "#6633BB",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4675,
+      "c": 0.199,
+      "h": 294.5264530316582
+    },
+    "minGap": 0.0379
+  },
+  {
+    "slug": "pastel-yellow",
+    "name": "Pastel Yellow",
+    "hex": "#FDFD96",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.9723,
+      "c": 0.1256,
+      "h": 108.52416351653483
+    },
+    "minGap": 0.0379
+  },
+  {
+    "slug": "ancient-oak",
+    "name": "Ancient Oak",
+    "hex": "#665B4E",
+    "group": "Neutrals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4779,
+      "c": 0.0248,
+      "h": 71.81665026384621
+    },
+    "minGap": 0.0379
+  },
+  {
+    "slug": "primavera",
+    "name": "Primavera",
+    "hex": "#6FA77A",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6771,
+      "c": 0.0887,
+      "h": 149.70597317389263
+    },
+    "minGap": 0.0379
+  },
+  {
+    "slug": "macau",
+    "name": "Macau",
+    "hex": "#46C299",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7344,
+      "c": 0.1254,
+      "h": 167.44386100855013
+    },
+    "minGap": 0.0378
+  },
+  {
+    "slug": "falafel",
+    "name": "Falafel",
+    "hex": "#AA7711",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6061,
+      "c": 0.1221,
+      "h": 77.49554181136159
+    },
+    "minGap": 0.0378
+  },
+  {
+    "slug": "augustus-asparagus",
+    "name": "Augustus Asparagus",
+    "hex": "#90AA0B",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6936,
+      "c": 0.1626,
+      "h": 120.12957337486051
+    },
+    "minGap": 0.0377
+  },
+  {
+    "slug": "pesto-alla-genovese",
+    "name": "Pesto Alla Genovese",
+    "hex": "#558800",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5684,
+      "c": 0.1552,
+      "h": 130.94828117474356
+    },
+    "minGap": 0.0377
+  },
+  {
+    "slug": "frosted-fir",
+    "name": "Frosted Fir",
+    "hex": "#B4D5BD",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8422,
+      "c": 0.0483,
+      "h": 153.69450991497024
+    },
+    "minGap": 0.0377
+  },
+  {
+    "slug": "enchanted-glen",
+    "name": "Enchanted Glen",
+    "hex": "#166D29",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4696,
+      "c": 0.13,
+      "h": 146.45192635879425
+    },
+    "minGap": 0.0377
+  },
+  {
+    "slug": "badass-grass",
+    "name": "Badass Grass",
+    "hex": "#B4DA55",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8349,
+      "c": 0.1646,
+      "h": 123.46813204201499
+    },
+    "minGap": 0.0377
+  },
+  {
+    "slug": "woodgrain",
+    "name": "Woodgrain",
+    "hex": "#996633",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5543,
+      "c": 0.0937,
+      "h": 63.6622690417027
+    },
+    "minGap": 0.0376
+  },
+  {
+    "slug": "into-the-night",
+    "name": "Into the Night",
+    "hex": "#1E3642",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3188,
+      "c": 0.0368,
+      "h": 231.24911059946555
+    },
+    "minGap": 0.0376
+  },
+  {
+    "slug": "nightly-walk",
+    "name": "Nightly Walk",
+    "hex": "#544563",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.418,
+      "c": 0.0523,
+      "h": 307.05878194284946
+    },
+    "minGap": 0.0375
+  },
+  {
+    "slug": "shallow-water",
+    "name": "Shallow Water",
+    "hex": "#8AF1FE",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.9002,
+      "c": 0.0977,
+      "h": 206.09795250902675
+    },
+    "minGap": 0.0375
+  },
+  {
+    "slug": "easter-egg",
+    "name": "Easter Egg",
+    "hex": "#8E97C7",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6868,
+      "c": 0.0715,
+      "h": 276.11674776049676
+    },
+    "minGap": 0.0375
+  },
+  {
+    "slug": "cinnapink",
+    "name": "Cinnapink",
+    "hex": "#A6646F",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5793,
+      "c": 0.0861,
+      "h": 9.319822985499911
+    },
+    "minGap": 0.0375
+  },
+  {
+    "slug": "sip-of-mint",
+    "name": "Sip of Mint",
+    "hex": "#DEDFC9",
+    "group": "Neutrals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.897,
+      "c": 0.0294,
+      "h": 109.09695638107183
+    },
+    "minGap": 0.0375
+  },
+  {
+    "slug": "martian-cerulean",
+    "name": "Martian Cerulean",
+    "hex": "#57958B",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6249,
+      "c": 0.0664,
+      "h": 182.6374939144522
+    },
+    "minGap": 0.0374
+  },
+  {
+    "slug": "creamy-avocado",
+    "name": "Creamy Avocado",
+    "hex": "#D8F19C",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.9203,
+      "c": 0.1119,
+      "h": 121.95521903847464
+    },
+    "minGap": 0.0373
+  },
+  {
+    "slug": "plum-cheese",
+    "name": "Plum Cheese",
+    "hex": "#670728",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3335,
+      "c": 0.1266,
+      "h": 9.255778092233243
+    },
+    "minGap": 0.0372
+  },
+  {
+    "slug": "heavy-violet",
+    "name": "Heavy Violet",
+    "hex": "#4F566C",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4556,
+      "c": 0.0371,
+      "h": 271.0848351801246
+    },
+    "minGap": 0.0372
+  },
+  {
+    "slug": "epink",
+    "name": "Epink",
+    "hex": "#DD33FF",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6682,
+      "c": 0.2903,
+      "h": 320.01580139579005
+    },
+    "minGap": 0.0371
+  },
+  {
+    "slug": "peacock-pride",
+    "name": "Peacock Pride",
+    "hex": "#006663",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4608,
+      "c": 0.0793,
+      "h": 191.23834582687675
+    },
+    "minGap": 0.0371
+  },
+  {
+    "slug": "yoshi",
+    "name": "Yoshi",
+    "hex": "#55AA00",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6581,
+      "c": 0.1942,
+      "h": 135.57133649302114
+    },
+    "minGap": 0.0371
+  },
+  {
+    "slug": "holy-cannoli",
+    "name": "Holy Cannoli",
+    "hex": "#DB783E",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6734,
+      "c": 0.1427,
+      "h": 48.7934906096786
+    },
+    "minGap": 0.0371
+  },
+  {
+    "slug": "antique",
+    "name": "Antique",
+    "hex": "#8B846D",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6131,
+      "c": 0.0344,
+      "h": 93.08867689841139
+    },
+    "minGap": 0.037
+  },
+  {
+    "slug": "poisonous-pistachio",
+    "name": "Poisonous Pistachio",
+    "hex": "#88EE11",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8529,
+      "c": 0.2409,
+      "h": 133.77462562009447
+    },
+    "minGap": 0.037
+  },
+  {
+    "slug": "dwarf-fortress",
+    "name": "Dwarf Fortress",
+    "hex": "#1D0200",
+    "group": "Browns",
+    "aliases": [],
+    "oklch": {
+      "l": 0.1511,
+      "c": 0.0539,
+      "h": 34.3270782506051
+    },
+    "minGap": 0.037
+  },
+  {
+    "slug": "arugula",
+    "name": "Arugula",
+    "hex": "#75AD5B",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6892,
+      "c": 0.1275,
+      "h": 136.4907720145335
+    },
+    "minGap": 0.037
+  },
+  {
+    "slug": "oh-em-ghee",
+    "name": "Oh Em Ghee",
+    "hex": "#E3C81C",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8307,
+      "c": 0.1673,
+      "h": 99.0255596790497
+    },
+    "minGap": 0.037
+  },
+  {
+    "slug": "grey-sheep",
+    "name": "Grey Sheep",
+    "hex": "#BAAAAA",
+    "group": "Neutrals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7516,
+      "c": 0.0185,
+      "h": 17.57232020543603
+    },
+    "minGap": 0.037
+  },
+  {
+    "slug": "violaceous",
+    "name": "Violaceous",
+    "hex": "#BF8FC4",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7135,
+      "c": 0.0924,
+      "h": 323.309803467448
+    },
+    "minGap": 0.037
+  },
+  {
+    "slug": "pinkalicious",
+    "name": "Pinkalicious",
+    "hex": "#FF99FF",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8218,
+      "c": 0.1746,
+      "h": 327.01840842016793
+    },
+    "minGap": 0.037
+  },
+  {
+    "slug": "around-the-gills",
+    "name": "Around the Gills",
+    "hex": "#A1B670",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7435,
+      "c": 0.0967,
+      "h": 122.37577238747349
+    },
+    "minGap": 0.0369
+  },
+  {
+    "slug": "frozen-boubble",
+    "name": "Frozen Boubble",
+    "hex": "#00EEDD",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8538,
+      "c": 0.15,
+      "h": 185.69398423342136
+    },
+    "minGap": 0.0369
+  },
+  {
+    "slug": "honolulu-blue",
+    "name": "Honolulu Blue",
+    "hex": "#007FBF",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5709,
+      "c": 0.1345,
+      "h": 241.58669896704612
+    },
+    "minGap": 0.0369
+  },
+  {
+    "slug": "banana-republic",
+    "name": "Banana Republic",
+    "hex": "#FFE292",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.9194,
+      "c": 0.1041,
+      "h": 90.27923050767083
+    },
+    "minGap": 0.0368
+  },
+  {
+    "slug": "ultraberry",
+    "name": "Ultraberry",
+    "hex": "#770088",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4116,
+      "c": 0.196,
+      "h": 321.4792312430668
+    },
+    "minGap": 0.0368
+  },
+  {
+    "slug": "peat-brown",
+    "name": "Peat Brown",
+    "hex": "#5A3D29",
+    "group": "Browns",
+    "aliases": [],
+    "oklch": {
+      "l": 0.388,
+      "c": 0.0516,
+      "h": 55.169464972617845
+    },
+    "minGap": 0.0368
+  },
+  {
+    "slug": "ficus",
+    "name": "Ficus",
+    "hex": "#3B593A",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4312,
+      "c": 0.0616,
+      "h": 143.67151811259902
+    },
+    "minGap": 0.0368
+  },
+  {
+    "slug": "botticelli",
+    "name": "Botticelli",
+    "hex": "#B70272",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5119,
+      "c": 0.2109,
+      "h": 352.4657733891444
+    },
+    "minGap": 0.0366
+  },
+  {
+    "slug": "beige-and-sage",
+    "name": "Beige and Sage",
+    "hex": "#BBC199",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7958,
+      "c": 0.0547,
+      "h": 114.58478168491723
+    },
+    "minGap": 0.0366
+  },
+  {
+    "slug": "noble-plum",
+    "name": "Noble Plum",
+    "hex": "#871F78",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4439,
+      "c": 0.1692,
+      "h": 334.6951493638768
+    },
+    "minGap": 0.0365
+  },
+  {
+    "slug": "pickled",
+    "name": "Pickled",
+    "hex": "#B3A74B",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.72,
+      "c": 0.1142,
+      "h": 101.93622273119536
+    },
+    "minGap": 0.0365
+  },
+  {
+    "slug": "fabric-of-space",
+    "name": "Fabric of Space",
+    "hex": "#341758",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.2865,
+      "c": 0.1111,
+      "h": 299.7865245063896
+    },
+    "minGap": 0.0365
+  },
+  {
+    "slug": "legendary-lavender",
+    "name": "Legendary Lavender",
+    "hex": "#9D61D4",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6087,
+      "c": 0.1746,
+      "h": 305.95935364294144
+    },
+    "minGap": 0.0365
+  },
+  {
+    "slug": "clairvoyant",
+    "name": "Clairvoyant",
+    "hex": "#480656",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.2975,
+      "c": 0.1349,
+      "h": 319.3460663300466
+    },
+    "minGap": 0.0364
+  },
+  {
+    "slug": "cool",
+    "name": "Cool",
+    "hex": "#96B3B3",
+    "group": "Neutrals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.745,
+      "c": 0.0317,
+      "h": 196.49062273444235
+    },
+    "minGap": 0.0364
+  },
+  {
+    "slug": "turnip-the-pink",
+    "name": "Turnip the Pink",
+    "hex": "#E5717B",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6864,
+      "c": 0.1441,
+      "h": 16.277219846975868
+    },
+    "minGap": 0.0364
+  },
+  {
+    "slug": "banana-brick",
+    "name": "Banana Brick",
+    "hex": "#E8D82C",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8687,
+      "c": 0.1735,
+      "h": 103.670082301697
+    },
+    "minGap": 0.0364
+  },
+  {
+    "slug": "vaporised",
+    "name": "Vaporised",
+    "hex": "#CBF4F8",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.9395,
+      "c": 0.0425,
+      "h": 203.72874333372556
+    },
+    "minGap": 0.0363
+  },
+  {
+    "slug": "aphrodite-aqua",
+    "name": "Aphrodite Aqua",
+    "hex": "#45E9C1",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8408,
+      "c": 0.145,
+      "h": 172.5888224156713
+    },
+    "minGap": 0.0363
+  },
+  {
+    "slug": "high-dive",
+    "name": "High Dive",
+    "hex": "#59B9CC",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7351,
+      "c": 0.094,
+      "h": 212.3818448082468
+    },
+    "minGap": 0.0362
+  },
+  {
+    "slug": "victorian-garden",
+    "name": "Victorian Garden",
+    "hex": "#558E4C",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5907,
+      "c": 0.1137,
+      "h": 141.04412001394206
+    },
+    "minGap": 0.0362
+  },
+  {
+    "slug": "maniac-mansion",
+    "name": "Maniac Mansion",
+    "hex": "#004058",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3485,
+      "c": 0.0705,
+      "h": 231.24905920885612
+    },
+    "minGap": 0.0362
+  },
+  {
+    "slug": "rosetti",
+    "name": "Rosetti",
+    "hex": "#CF929A",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7217,
+      "c": 0.0745,
+      "h": 10.423305973609786
+    },
+    "minGap": 0.0361
+  },
+  {
+    "slug": "elegant-purple-gown",
+    "name": "Elegant Purple Gown",
+    "hex": "#552367",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3602,
+      "c": 0.1215,
+      "h": 316.0259376075011
+    },
+    "minGap": 0.0361
+  },
+  {
+    "slug": "bite-my-tongue",
+    "name": "Bite My Tongue",
+    "hex": "#D47D72",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6809,
+      "c": 0.1102,
+      "h": 27.972700229828433
+    },
+    "minGap": 0.0361
+  },
+  {
+    "slug": "meteorite",
+    "name": "Meteorite",
+    "hex": "#4A3B6A",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3903,
+      "c": 0.0792,
+      "h": 297.3052423395966
+    },
+    "minGap": 0.036
+  },
+  {
+    "slug": "vivid-orange",
+    "name": "Vivid Orange",
+    "hex": "#FF5F00",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6872,
+      "c": 0.2097,
+      "h": 41.418979473186084
+    },
+    "minGap": 0.036
+  },
+  {
+    "slug": "fruity-licious",
+    "name": "Fruity Licious",
+    "hex": "#F69092",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7614,
+      "c": 0.1236,
+      "h": 19.12186487044869
+    },
+    "minGap": 0.036
+  },
+  {
+    "slug": "herbivore",
+    "name": "Herbivore",
+    "hex": "#88EE77",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8604,
+      "c": 0.1835,
+      "h": 140.88513392429383
+    },
+    "minGap": 0.036
+  },
+  {
+    "slug": "continental-waters",
+    "name": "Continental Waters",
+    "hex": "#98C6CB",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7956,
+      "c": 0.0488,
+      "h": 204.50758028170264
+    },
+    "minGap": 0.0359
+  },
+  {
+    "slug": "pimento",
+    "name": "Pimento",
+    "hex": "#DC5D47",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6355,
+      "c": 0.1639,
+      "h": 31.830193265904825
+    },
+    "minGap": 0.0359
+  },
+  {
+    "slug": "fat-smooch",
+    "name": "Fat Smooch",
+    "hex": "#C1537D",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5941,
+      "c": 0.1472,
+      "h": 358.6463262776906
+    },
+    "minGap": 0.0359
+  },
+  {
+    "slug": "everlasting-night",
+    "name": "Everlasting Night",
+    "hex": "#000099",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3087,
+      "c": 0.2139,
+      "h": 264.05202261636987
+    },
+    "minGap": 0.0359
+  },
+  {
+    "slug": "enchanted-well",
+    "name": "Enchanted Well",
+    "hex": "#3994AF",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6238,
+      "c": 0.0936,
+      "h": 221.03108733013664
+    },
+    "minGap": 0.0359
+  },
+  {
+    "slug": "bloody-salmon",
+    "name": "Bloody Salmon",
+    "hex": "#CC4433",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5765,
+      "c": 0.1751,
+      "h": 30.293710729684335
+    },
+    "minGap": 0.0359
+  },
+  {
+    "slug": "kings-yellow",
+    "name": "Kings Yellow",
+    "hex": "#EAD665",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8707,
+      "c": 0.1349,
+      "h": 99.39753638544875
+    },
+    "minGap": 0.0358
+  },
+  {
+    "slug": "bluedgeons",
+    "name": "Bluedgeons",
+    "hex": "#324C64",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4063,
+      "c": 0.0515,
+      "h": 247.24044010705188
+    },
+    "minGap": 0.0358
+  },
+  {
+    "slug": "orbital",
+    "name": "Orbital",
+    "hex": "#6D83BB",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6156,
+      "c": 0.0891,
+      "h": 267.3473076189265
+    },
+    "minGap": 0.0358
+  },
+  {
+    "slug": "buckeye",
+    "name": "Buckeye",
+    "hex": "#674834",
+    "group": "Browns",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4306,
+      "c": 0.0527,
+      "h": 53.67388572568575
+    },
+    "minGap": 0.0357
+  },
+  {
+    "slug": "petrified-purple",
+    "name": "Petrified Purple",
+    "hex": "#9C87C1",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6638,
+      "c": 0.0873,
+      "h": 300.66159654172316
+    },
+    "minGap": 0.0357
+  },
+  {
+    "slug": "old-whiskey",
+    "name": "Old Whiskey",
+    "hex": "#DDAA55",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7686,
+      "c": 0.1186,
+      "h": 78.182606286355
+    },
+    "minGap": 0.0357
+  },
+  {
+    "slug": "sanctum-of-shadows",
+    "name": "Sanctum of Shadows",
+    "hex": "#3C2F4E",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3337,
+      "c": 0.0557,
+      "h": 302.78479202614926
+    },
+    "minGap": 0.0356
+  },
+  {
+    "slug": "malibu",
+    "name": "Malibu",
+    "hex": "#66B7E1",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7441,
+      "c": 0.0999,
+      "h": 232.90617320096635
+    },
+    "minGap": 0.0356
+  },
+  {
+    "slug": "noble-black",
+    "name": "Noble Black",
+    "hex": "#202124",
+    "group": "Neutrals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.2479,
+      "c": 0.0058,
+      "h": 271.1764187765241
+    },
+    "minGap": 0.0355
+  },
+  {
+    "slug": "chaotic-roses",
+    "name": "Chaotic Roses",
+    "hex": "#BB2266",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5275,
+      "c": 0.1923,
+      "h": 0.2395490768716968
+    },
+    "minGap": 0.0355
+  },
+  {
+    "slug": "salt-caramel",
+    "name": "Salt Caramel",
+    "hex": "#D3934D",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7128,
+      "c": 0.116,
+      "h": 66.44463093838272
+    },
+    "minGap": 0.0355
+  },
+  {
+    "slug": "parisian-patina",
+    "name": "Parisian Patina",
+    "hex": "#7D9B89",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6613,
+      "c": 0.0428,
+      "h": 158.65478584386767
+    },
+    "minGap": 0.0354
+  },
+  {
+    "slug": "beefy-pink",
+    "name": "Beefy Pink",
+    "hex": "#DEBEEF",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8445,
+      "c": 0.0752,
+      "h": 313.8518166954167
+    },
+    "minGap": 0.0354
+  },
+  {
+    "slug": "silken-jade",
+    "name": "Silken Jade",
+    "hex": "#11A39E",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6472,
+      "c": 0.109,
+      "h": 190.88361562918533
+    },
+    "minGap": 0.0354
+  },
+  {
+    "slug": "vintage",
+    "name": "Vintage",
+    "hex": "#847592",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5864,
+      "c": 0.0469,
+      "h": 308.3106437232209
+    },
+    "minGap": 0.0354
+  },
+  {
+    "slug": "bricky-brick",
+    "name": "Bricky Brick",
+    "hex": "#B33A22",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5213,
+      "c": 0.1612,
+      "h": 33.143521596971595
+    },
+    "minGap": 0.0353
+  },
+  {
+    "slug": "blushing-sky",
+    "name": "Blushing Sky",
+    "hex": "#D9B1D6",
+    "group": "Pinks",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8072,
+      "c": 0.0676,
+      "h": 328.6176981502616
+    },
+    "minGap": 0.0353
+  },
+  {
+    "slug": "italian-roast",
+    "name": "Italian Roast",
+    "hex": "#221111",
+    "group": "Neutrals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.2018,
+      "c": 0.0287,
+      "h": 19.878634855168343
+    },
+    "minGap": 0.0353
+  },
+  {
+    "slug": "gratin-dauphinois",
+    "name": "Gratin Dauphinois",
+    "hex": "#E0D2A9",
+    "group": "Yellows",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8649,
+      "c": 0.0563,
+      "h": 91.43092539610598
+    },
+    "minGap": 0.0353
+  },
+  {
+    "slug": "sweet-desire",
+    "name": "Sweet Desire",
+    "hex": "#AA33EE",
+    "group": "Violets",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5888,
+      "c": 0.2611,
+      "h": 309.13249913923187
+    },
+    "minGap": 0.0352
+  },
+  {
+    "slug": "brandywine-spritz",
+    "name": "Brandywine Spritz",
+    "hex": "#E69DAD",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7716,
+      "c": 0.0891,
+      "h": 4.993984462462777
+    },
+    "minGap": 0.0351
+  },
+  {
+    "slug": "pear",
+    "name": "Pear",
+    "hex": "#D1E231",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8713,
+      "c": 0.1855,
+      "h": 115.30728546792074
+    },
+    "minGap": 0.0351
+  },
+  {
+    "slug": "eosin-pink",
+    "name": "Eosin Pink",
+    "hex": "#FF5EC4",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7218,
+      "c": 0.2206,
+      "h": 345.0687288537181
+    },
+    "minGap": 0.0351
+  },
+  {
+    "slug": "bimi-green",
+    "name": "Bimi Green",
+    "hex": "#54682B",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4865,
+      "c": 0.0897,
+      "h": 124.78035844585224
+    },
+    "minGap": 0.035
+  },
+  {
+    "slug": "meatloaf",
+    "name": "Meatloaf",
+    "hex": "#663311",
+    "group": "Browns",
+    "aliases": [],
+    "oklch": {
+      "l": 0.3816,
+      "c": 0.0861,
+      "h": 50.57802983839656
+    },
+    "minGap": 0.035
+  },
+  {
+    "slug": "chantilly",
+    "name": "Chantilly",
+    "hex": "#EDB8C7",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8345,
+      "c": 0.064,
+      "h": 359.8482888426588
+    },
+    "minGap": 0.0349
+  },
+  {
+    "slug": "calypso",
+    "name": "Calypso",
+    "hex": "#3D7188",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.522,
+      "c": 0.0664,
+      "h": 228.68301029122188
+    },
+    "minGap": 0.0349
+  },
+  {
+    "slug": "mellow-mint",
+    "name": "Mellow Mint",
+    "hex": "#DDEDBD",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.922,
+      "c": 0.0654,
+      "h": 122.6599296942839
+    },
+    "minGap": 0.0349
+  },
+  {
+    "slug": "salmon-nigiri",
+    "name": "Salmon Nigiri",
+    "hex": "#F9906F",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7581,
+      "c": 0.1357,
+      "h": 38.20296600194962
+    },
+    "minGap": 0.0348
+  },
+  {
+    "slug": "butterum",
+    "name": "Butterum",
+    "hex": "#C68F65",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6941,
+      "c": 0.0879,
+      "h": 58.04479418890406
+    },
+    "minGap": 0.0347
+  },
+  {
+    "slug": "springtide-melodies",
+    "name": "Springtide Melodies",
+    "hex": "#9AA955",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.7044,
+      "c": 0.1107,
+      "h": 117.69227032333742
+    },
+    "minGap": 0.0347
+  },
+  {
+    "slug": "sleepy-hollow",
+    "name": "Sleepy Hollow",
+    "hex": "#839C6D",
+    "group": "Greens",
+    "aliases": [],
+    "oklch": {
+      "l": 0.661,
+      "c": 0.0726,
+      "h": 130.9241312572538
+    },
+    "minGap": 0.0347
+  },
+  {
+    "slug": "montreux-blue",
+    "name": "Montreux Blue",
+    "hex": "#5879A2",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.5678,
+      "c": 0.0743,
+      "h": 254.2828505587787
+    },
+    "minGap": 0.0346
+  },
+  {
+    "slug": "vermilion",
+    "name": "Vermilion",
+    "hex": "#F4320C",
+    "group": "Oranges",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6265,
+      "c": 0.2314,
+      "h": 32.1096580890528
+    },
+    "minGap": 0.0346
+  },
+  {
+    "slug": "blasphemous-blue",
+    "name": "Blasphemous Blue",
+    "hex": "#3356AA",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4739,
+      "c": 0.1408,
+      "h": 264.59415686292436
+    },
+    "minGap": 0.0345
+  },
+  {
+    "slug": "vibrant-mint",
+    "name": "Vibrant Mint",
+    "hex": "#00FFE5",
+    "group": "Teals",
+    "aliases": [],
+    "oklch": {
+      "l": 0.8972,
+      "c": 0.1608,
+      "h": 181.95764180597325
+    },
+    "minGap": 0.0345
+  },
+  {
+    "slug": "dark-blue",
+    "name": "Dark Blue",
+    "hex": "#315B7D",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.4563,
+      "c": 0.0731,
+      "h": 244.81007816088083
+    },
+    "minGap": 0.0345
+  },
+  {
+    "slug": "blue-jay",
+    "name": "Blue Jay",
+    "hex": "#5588DD",
+    "group": "Blues",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6306,
+      "c": 0.1399,
+      "h": 260.0762435373756
+    },
+    "minGap": 0.0345
+  },
+  {
+    "slug": "watermelon-gelato",
+    "name": "Watermelon Gelato",
+    "hex": "#C0686E",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6195,
+      "c": 0.1123,
+      "h": 16.563561292009467
+    },
+    "minGap": 0.0345
+  },
+  {
+    "slug": "fugitive-flamingo",
+    "name": "Fugitive Flamingo",
+    "hex": "#EE66AA",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6976,
+      "c": 0.1816,
+      "h": 351.67895885025564
+    },
+    "minGap": 0.0344
+  },
+  {
+    "slug": "jellyfish-sting",
+    "name": "Jellyfish Sting",
+    "hex": "#EE6688",
+    "group": "Reds",
+    "aliases": [],
+    "oklch": {
+      "l": 0.6871,
+      "c": 0.1699,
+      "h": 7.14573991998958
+    },
+    "minGap": 0.0344
+  }
+]

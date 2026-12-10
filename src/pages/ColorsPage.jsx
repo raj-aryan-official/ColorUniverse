@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import familiesData from '../data/families.json';
+import familiesData from '../data/familiesCatalog';
 import { anchoredScale, readableOn } from '../lib/color';
 import { familyTransitionName, navigateWithViewTransition } from '../lib/viewTransitions';
 import { TiltCard } from '../components/MotionPrimitives';

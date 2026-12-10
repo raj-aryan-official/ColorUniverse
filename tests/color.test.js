@@ -53,21 +53,49 @@ describe('OKLCH Color Engine & Data Guarantees', () => {
     expect(grid[0]).toHaveLength(6);
   });
 
-  it('exports deduplicated families (~134 unique from 219) and 177 normalized UI packs', () => {
+  it('exports deduplicated families (134 base + 500 generated = 634) and 477 UI packs', () => {
     const fData = JSON.parse(fs.readFileSync('src/data/families.json', 'utf8'));
     expect(fData.rawCount).toBe(219);
     expect(fData.uniqueCount).toBe(134);
     expect(fData.families).toHaveLength(134);
     expect(new Set(fData.families.map((f) => f.hex)).size).toBe(134);
 
+    const fGen = JSON.parse(fs.readFileSync('src/data/families.generated.json', 'utf8'));
+    expect(fGen).toHaveLength(500);
+    const allFamilies = [...fData.families, ...fGen];
+    expect(new Set(allFamilies.map((f) => f.hex)).size).toBe(634);
+    expect(new Set(fGen.map((f) => f.name.toLowerCase())).size).toBe(500);
+    const baseNames = new Set(fData.families.map((f) => f.name.toLowerCase()));
+    for (let i = 0; i < fGen.length; i += 1) {
+      expect(baseNames.has(fGen[i].name.toLowerCase())).toBe(false);
+      expect(fGen[i].name.split(/\s+/).length).toBeLessThanOrEqual(3);
+      for (let j = i + 1; j < fGen.length; j += 1) {
+        expect(oklabDistance(fGen[i].hex, fGen[j].hex)).toBeGreaterThanOrEqual(0.03);
+      }
+    }
+
     const packs = JSON.parse(fs.readFileSync('src/data/uiPacks.json', 'utf8'));
     expect(packs).toHaveLength(177);
-    expect(new Set(packs.map((p) => p.name.toLowerCase())).size).toBe(177);
+    const pGen = JSON.parse(fs.readFileSync('src/data/packs.generated.json', 'utf8'));
+    expect(pGen).toHaveLength(300);
+    const allPacks = [...packs, ...pGen];
+    expect(new Set(allPacks.map((p) => p.name.toLowerCase())).size).toBe(477);
     for (const pack of packs) {
       const nc = hexToOklch(pack.neutral).c;
       expect(nc).toBeGreaterThanOrEqual(0.008);
       expect(nc).toBeLessThanOrEqual(0.025);
       expect(pack.description).toMatch(/primary, .* secondary, .* accent\.$/);
+    }
+    for (let i = 0; i < pGen.length; i += 1) {
+      const p = pGen[i];
+      const nc = hexToOklch(p.neutral).c;
+      expect(nc).toBeGreaterThanOrEqual(0.008);
+      expect(nc).toBeLessThanOrEqual(0.025);
+      expect(oklabDistance(p.primary, p.secondary)).toBeGreaterThanOrEqual(0.1);
+      expect(oklabDistance(p.primary, p.accent)).toBeGreaterThanOrEqual(0.1);
+      for (let j = i + 1; j < pGen.length; j += 1) {
+        expect(oklabDistance(p.primary, pGen[j].primary)).toBeGreaterThanOrEqual(0.05);
+      }
     }
   });
 

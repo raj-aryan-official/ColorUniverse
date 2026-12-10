@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import uiPacks from '../data/uiPacks.json';
+import uiPacks from '../data/packsCatalog';
 import { readableOn } from '../lib/color';
 import { TiltCard } from '../components/MotionPrimitives';
 import { useAppStore } from '../store/useAppStore';

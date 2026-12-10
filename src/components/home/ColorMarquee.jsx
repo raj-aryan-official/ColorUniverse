@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import familiesData from '../../data/families.json';
+import familiesData from '../../data/familiesCatalog';
 import { readableOn } from '../../lib/color';
 
 const ROW_ONE = familiesData.families.slice(0, 32);
