@@ -1,0 +1,71 @@
+import { normalizeHex } from '../lib/color';
+
+export const THEME_KEY = 'cu3d-theme';
+export const FORMAT_KEY = 'cu3d-format';
+export const SITE_PRIMARY_KEY = 'cu3d-site-primary';
+export const APPLY_SITE_KEY = 'cu3d-apply-site';
+export const SAVED_PACKS_KEY = 'cu3d-saved-packs';
+
+export function readStorage(key, fallback = null) {
+  try {
+    const val = window.localStorage.getItem(key);
+    return val ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+export function writeStorage(key, val) {
+  try {
+    window.localStorage.setItem(key, val);
+  } catch {
+    // Ignore storage quota or private mode errors
+  }
+}
+
+export function readSavedPacks() {
+  try {
+    const raw = window.localStorage.getItem(SAVED_PACKS_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function writeSavedPacks(list) {
+  try {
+    window.localStorage.setItem(SAVED_PACKS_KEY, JSON.stringify(list));
+  } catch {
+    // Ignore quota or storage restriction errors
+  }
+}
+
+export function applyThemeDom(mode) {
+  const isDark = mode === 'dark';
+  const root = document.documentElement;
+  root.classList.toggle('dark', isDark);
+  root.dataset.theme = mode;
+  root.style.colorScheme = mode;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', isDark ? '#0B0B0F' : '#F6F4EE');
+}
+
+export function applyAccentDom(hex, enabled, themeMode) {
+  const root = document.documentElement;
+  if (!enabled || !hex) {
+    root.style.setProperty('--cu-accent', themeMode === 'dark' ? '#8C9BFF' : '#2F45D9');
+    root.style.setProperty('--cu-accent-rgb', themeMode === 'dark' ? '140 155 255' : '47 69 217');
+    root.style.setProperty('--cu-accent-ink-rgb', themeMode === 'dark' ? '11 11 15' : '255 255 255');
+    return;
+  }
+  const clean = normalizeHex(hex);
+  const n = parseInt(clean.slice(1), 16);
+  const r = (n >> 16) & 255;
+  const g = (n >> 8) & 255;
+  const b = n & 255;
+  const lum = r * 0.2126 + g * 0.7152 + b * 0.0722;
+  root.style.setProperty('--cu-accent', clean);
+  root.style.setProperty('--cu-accent-rgb', `${r} ${g} ${b}`);
+  root.style.setProperty('--cu-accent-ink-rgb', lum > 140 ? '20 19 15' : '255 255 255');
+}

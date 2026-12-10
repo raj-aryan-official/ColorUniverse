@@ -1,0 +1,19 @@
+const ROUTE_IMPORTERS = {
+  '/': () => import('../pages/HomePage'),
+  '/colors': () => import('../pages/ColorsPage'),
+  '/packs': () => import('../pages/PacksPage'),
+  '/studio': () => import('../pages/StudioPage'),
+  '/saved': () => import('../pages/SavedPage'),
+};
+
+const prefetched = new Set();
+
+export function prefetchRoute(to) {
+  const path = String(to ?? '').split('?')[0];
+  const loader = ROUTE_IMPORTERS[path] || (path.startsWith('/colors/') ? () => import('../pages/FamilyPage') : null);
+  if (!loader || prefetched.has(path)) return;
+  prefetched.add(path);
+  loader().catch(() => {
+    prefetched.delete(path);
+  });
+}

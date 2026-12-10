@@ -1,0 +1,41 @@
+import { expect, test } from '@playwright/test';
+
+test.describe('Part 1 Navigation, Scroll Restoration & 404', () => {
+  test('navigating resets scrollY to 0, Back restores scroll + URL filter, and 404 renders', async ({
+    page,
+  }) => {
+    // 1. Scroll down on Home, click to /colors -> scrollY === 0
+    await page.goto('/');
+    await page.evaluate(() => window.scrollTo(0, 600));
+    await page.getByRole('link', { name: 'Browse as list' }).click();
+    await expect(page).toHaveURL(/\/colors/);
+    await page.waitForTimeout(200);
+    const yAfterNav = await page.evaluate(() => window.scrollY);
+    expect(yAfterNav).toBe(0);
+
+    // 2. Filter Blues, scroll down, open a card, go Back -> restores scroll within 4px + filter
+    await page.getByRole('button', { name: /Blues \(/ }).click();
+    await expect(page).toHaveURL(/group=Blues/);
+    await page.evaluate(() => window.scrollTo(0, 360));
+    await page.waitForTimeout(100);
+    const yBeforeDetail = await page.evaluate(() => window.scrollY);
+
+    await page.locator('main a[href^="/colors/"]').nth(4).click();
+    await expect(page).toHaveURL(/\/colors\/.+/);
+    await page.waitForTimeout(200);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+
+    await page.goBack();
+    await expect(page).toHaveURL(/group=Blues/);
+    await page.waitForTimeout(250);
+    const yRestored = await page.evaluate(() => window.scrollY);
+    expect(Math.abs(yRestored - yBeforeDetail)).toBeLessThanOrEqual(4);
+    await expect(page.getByRole('button', { name: /Blues \(/ })).toHaveAttribute('aria-pressed', 'true');
+
+    // 3. Unknown route renders 404 page with link home
+    await page.goto('/does-not-exist');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
+    await page.getByRole('link', { name: 'Back to home' }).click();
+    await expect(page).toHaveURL(/\/$/);
+  });
+});

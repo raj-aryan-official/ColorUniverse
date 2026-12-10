@@ -1,0 +1,233 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import PropTypes from 'prop-types';
+import { flushSync } from 'react-dom';
+import { formatColor, normalizeHex } from '../lib/color';
+import { AppContext } from './useAppStore';
+import {
+  APPLY_SITE_KEY,
+  FORMAT_KEY,
+  SITE_PRIMARY_KEY,
+  THEME_KEY,
+  applyAccentDom,
+  applyThemeDom,
+  readSavedPacks,
+  readStorage,
+  writeSavedPacks,
+  writeStorage,
+} from './themePersistence';
+
+export function AppProvider({ children }) {
+  const [theme, setThemeState] = useState(() => {
+    const saved = readStorage(THEME_KEY);
+    if (saved === 'light' || saved === 'dark') return saved;
+    try {
+      return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  const [copyFormat, setCopyFormatState] = useState(() => {
+    const saved = readStorage(FORMAT_KEY, 'hex');
+    return ['hex', 'rgb', 'hsl', 'oklch'].includes(saved) ? saved : 'hex';
+  });
+
+  const [sitePrimary, setSitePrimaryState] = useState(() => readStorage(SITE_PRIMARY_KEY, '#2F45D9'));
+  const [applySiteAccent, setApplySiteAccentState] = useState(
+    () => readStorage(APPLY_SITE_KEY, '0') === '1',
+  );
+  const [savedPacks, setSavedPacks] = useState(() => readSavedPacks());
+
+  const [reduceMotion, setReduceMotion] = useState(() => {
+    try {
+      return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    } catch {
+      return false;
+    }
+  });
+
+  const [toast, setToast] = useState(null);
+  const toastTimerRef = useRef(null);
+
+  useEffect(() => {
+    applyThemeDom(theme);
+    applyAccentDom(sitePrimary, applySiteAccent, theme);
+  }, [theme, sitePrimary, applySiteAccent]);
+
+  useEffect(() => {
+    try {
+      const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const onChange = (e) => setReduceMotion(e.matches);
+      mq.addEventListener('change', onChange);
+      return () => mq.removeEventListener('change', onChange);
+    } catch {
+      return undefined;
+    }
+  }, []);
+
+  const setCopyFormat = useCallback((fmt) => {
+    if (!['hex', 'rgb', 'hsl', 'oklch'].includes(fmt)) return;
+    writeStorage(FORMAT_KEY, fmt);
+    setCopyFormatState(fmt);
+  }, []);
+
+  const setSiteAccent = useCallback((hex, enabled) => {
+    const clean = normalizeHex(hex);
+    writeStorage(SITE_PRIMARY_KEY, clean);
+    writeStorage(APPLY_SITE_KEY, enabled ? '1' : '0');
+    setSitePrimaryState(clean);
+    setApplySiteAccentState(Boolean(enabled));
+  }, []);
+
+  const toggleTheme = useCallback(
+    (event) => {
+      const nextMode = theme === 'dark' ? 'light' : 'dark';
+      writeStorage(THEME_KEY, nextMode);
+
+      const canTransition =
+        typeof document !== 'undefined' &&
+        typeof document.startViewTransition === 'function' &&
+        !reduceMotion;
+
+      if (!canTransition) {
+        setThemeState(nextMode);
+        return;
+      }
+
+      const rect = event?.currentTarget?.getBoundingClientRect?.();
+      const x = rect ? rect.left + rect.width / 2 : window.innerWidth - 48;
+      const y = rect ? rect.top + rect.height / 2 : 32;
+      const maxRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y),
+      );
+
+      const transition = document.startViewTransition(() => {
+        flushSync(() => {
+          applyThemeDom(nextMode);
+          setThemeState(nextMode);
+        });
+      });
+
+      transition.ready
+        .then(() => {
+          document.documentElement.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxRadius}px at ${x}px ${y}px)`] },
+            { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)', pseudoElement: '::view-transition-new(root)' },
+          );
+        })
+        .catch(() => {});
+    },
+    [reduceMotion, theme],
+  );
+
+  const showToast = useCallback((payload) => {
+    clearTimeout(toastTimerRef.current);
+    setToast(payload);
+    toastTimerRef.current = setTimeout(() => setToast(null), 1800);
+  }, []);
+
+  const copyColorValue = useCallback(
+    async ({ hex, label, formatOverride }) => {
+      const text = formatColor(hex, formatOverride ?? copyFormat);
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        // Fallback silently; UI indicator still updates
+      }
+      showToast({ hex: normalizeHex(hex), text, label: label || normalizeHex(hex) });
+      return text;
+    },
+    [copyFormat, showToast],
+  );
+
+  const copyPlainText = useCallback(
+    async ({ text, label, hex }) => {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        // Ignore clipboard errors in headless environments
+      }
+      showToast({ hex: hex || '#2F45D9', text: label || 'Copied', label: label || 'Copied' });
+      return true;
+    },
+    [showToast],
+  );
+
+  const savePack = useCallback((packData) => {
+    const entry = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      name: String(packData.name || `Studio ${packData.primary}`).trim(),
+      primary: normalizeHex(packData.primary),
+      roles: packData.roles,
+      savedAt: Date.now(),
+    };
+    setSavedPacks((prev) => {
+      const next = [entry, ...prev].slice(0, 40);
+      writeSavedPacks(next);
+      return next;
+    });
+    return entry;
+  }, []);
+
+  const renameSavedPack = useCallback((id, name) => {
+    const trimmed = String(name ?? '').trim();
+    if (!trimmed) return;
+    setSavedPacks((prev) => {
+      const next = prev.map((p) => (p.id === id ? { ...p, name: trimmed } : p));
+      writeSavedPacks(next);
+      return next;
+    });
+  }, []);
+
+  const deleteSavedPack = useCallback((id) => {
+    setSavedPacks((prev) => {
+      const next = prev.filter((p) => p.id !== id);
+      writeSavedPacks(next);
+      return next;
+    });
+  }, []);
+
+  const value = useMemo(
+    () => ({
+      theme,
+      toggleTheme,
+      copyFormat,
+      setCopyFormat,
+      sitePrimary,
+      applySiteAccent,
+      setSiteAccent,
+      reduceMotion,
+      toast,
+      copyColorValue,
+      copyPlainText,
+      savedPacks,
+      savePack,
+      renameSavedPack,
+      deleteSavedPack,
+    }),
+    [
+      theme,
+      toggleTheme,
+      copyFormat,
+      setCopyFormat,
+      sitePrimary,
+      applySiteAccent,
+      setSiteAccent,
+      reduceMotion,
+      toast,
+      copyColorValue,
+      copyPlainText,
+      savedPacks,
+      savePack,
+      renameSavedPack,
+      deleteSavedPack,
+    ],
+  );
+
+  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
+}
+
+AppProvider.propTypes = {
+  children: PropTypes.node.isRequired,
+};
