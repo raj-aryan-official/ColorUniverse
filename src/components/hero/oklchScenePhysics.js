@@ -13,6 +13,7 @@ export function updateSphereInstances({
   dummy,
   activeGroup,
   hoveredIdx,
+  radialScale = 1,
   reduceMotion,
   elapsedSec,
   dt,
@@ -54,9 +55,9 @@ export function updateSphereInstances({
 
     const bob = reduceMotion ? 0 : Math.sin(elapsedSec * 0.95 + base.phase) * 0.12;
     dummy.position.set(
-      base.x * introEase + pushX[i],
+      base.x * introEase * radialScale + pushX[i],
       base.y * introEase + bob + pushY[i],
-      base.z * introEase + pushZ[i],
+      base.z * introEase * radialScale + pushZ[i],
     );
 
     const targetScale = !inGroup ? 0.2 : hoveredIdx === i ? 1.7 : 1;

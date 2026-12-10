@@ -32,7 +32,7 @@ StaticColorCluster.propTypes = {
   activeGroup: PropTypes.string.isRequired,
 };
 
-export default function ColorSpaceCanvas({ families, activeGroup, onSelectFamily }) {
+export default function ColorSpaceCanvas({ families, activeGroup, storyState, onSelectFamily }) {
   const containerRef = useRef(null);
   const sceneApiRef = useRef(null);
   const [hovered, setHovered] = useState(null);
@@ -65,7 +65,7 @@ export default function ColorSpaceCanvas({ families, activeGroup, onSelectFamily
       api.dispose();
       sceneApiRef.current = null;
     };
-    // Intentionally recreate only on family array / reduced-motion change; theme & group update live.
+    // Intentionally recreate only on family array / reduced-motion change; theme, group, story update live.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [families, reduceMotion, webglFailed]);
 
@@ -76,6 +76,12 @@ export default function ColorSpaceCanvas({ families, activeGroup, onSelectFamily
   useEffect(() => {
     sceneApiRef.current?.updateGroup(activeGroup);
   }, [activeGroup]);
+
+  useEffect(() => {
+    if (storyState) {
+      sceneApiRef.current?.updateStory(storyState);
+    }
+  }, [storyState]);
 
   return (
     <div
@@ -111,5 +117,6 @@ export default function ColorSpaceCanvas({ families, activeGroup, onSelectFamily
 ColorSpaceCanvas.propTypes = {
   families: PropTypes.array.isRequired,
   activeGroup: PropTypes.string.isRequired,
+  storyState: PropTypes.object,
   onSelectFamily: PropTypes.func.isRequired,
 };

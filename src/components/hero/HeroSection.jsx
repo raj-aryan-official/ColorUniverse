@@ -1,10 +1,9 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import familiesData from '../../data/families.json';
 import { useAppStore } from '../../store/useAppStore';
-
-const ColorSpaceCanvas = lazy(() => import('./ColorSpaceCanvas'));
 
 const GROUPS = [
   'All',
@@ -29,10 +28,8 @@ const HEADLINE_WORDS = [
   { text: 'place.', accent: false },
 ];
 
-export function HeroSection() {
-  const navigate = useNavigate();
+export function HeroSection({ activeGroup, onSelectGroup }) {
   const { reduceMotion } = useAppStore();
-  const [activeGroup, setActiveGroup] = useState('All');
   const [colorIdx, setColorIdx] = useState(0);
   const [spotlight, setSpotlight] = useState({ x: 50, y: 45, active: false });
 
@@ -66,20 +63,8 @@ export function HeroSection() {
     <section
       onMouseMove={handleHeroPointerMove}
       onMouseLeave={() => setSpotlight((s) => ({ ...s, active: false }))}
-      className="relative min-h-[82vh] overflow-hidden border-b border-line bg-bg"
+      className="relative min-h-[84vh]"
     >
-      {/* Interactive 3D OKLCH Color Space Canvas */}
-      <div className="absolute inset-0">
-        <Suspense fallback={null}>
-          <ColorSpaceCanvas
-            families={familiesData.families}
-            activeGroup={activeGroup}
-            onSelectFamily={(fam) => navigate(`/colors/${fam.slug}`)}
-          />
-        </Suspense>
-      </div>
-
-      {/* Faint pointer spotlight (11% accent) */}
       {!reduceMotion && (
         <div
           aria-hidden="true"
@@ -105,8 +90,7 @@ export function HeroSection() {
         />
       </div>
 
-      {/* Centered Editorial Copy Layer (pointer-events-none wrapper so spheres behind remain draggable/clickable) */}
-      <div className="pointer-events-none relative z-10 mx-auto flex min-h-[78vh] w-full max-w-[1360px] flex-col items-center justify-center px-4 py-16 text-center sm:px-6 lg:px-8">
+      <div className="pointer-events-none relative z-10 mx-auto flex min-h-[80vh] w-full max-w-[1360px] flex-col items-center justify-center px-4 py-14 text-center sm:px-6 lg:px-8">
         <h1
           className="font-display font-bold text-ink"
           style={{
@@ -166,7 +150,6 @@ export function HeroSection() {
           </Link>
         </div>
 
-        {/* Group highlight filter chips */}
         <div
           className="pointer-events-auto mt-10 flex max-w-4xl flex-wrap items-center justify-center gap-1.5"
           role="group"
@@ -180,7 +163,7 @@ export function HeroSection() {
               <button
                 key={group}
                 type="button"
-                onClick={() => setActiveGroup(group)}
+                onClick={() => onSelectGroup(group)}
                 aria-pressed={active}
                 className={`btn-motion rounded-chip border px-2.5 py-1 text-xs font-medium focus-ring ${
                   active
@@ -209,3 +192,8 @@ export function HeroSection() {
     </section>
   );
 }
+
+HeroSection.propTypes = {
+  activeGroup: PropTypes.string.isRequired,
+  onSelectGroup: PropTypes.func.isRequired,
+};

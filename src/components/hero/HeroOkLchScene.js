@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { createDepthBackdrop, createSceneGuidesAndDust, getBasePositions } from './oklchSceneGuides';
+import { setupSceneInput } from './oklchSceneInput';
 import { updateSphereInstances } from './oklchScenePhysics';
 
 const IDLE_DELAY_MS = 4000;
@@ -24,7 +25,7 @@ export function createOkLchScene({
     });
   } catch (err) {
     onWebGlError?.(err);
-    return { updateTheme: () => {}, updateGroup: () => {}, dispose: () => {} };
+    return { updateTheme: () => {}, updateGroup: () => {}, updateStory: () => {}, dispose: () => {} };
   }
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -40,12 +41,11 @@ export function createOkLchScene({
   const cluster = new THREE.Group();
   scene.add(cluster);
 
-  const hemiLight = new THREE.HemisphereLight(0xffffff, 0x262630, 1.1);
   const keyLight = new THREE.DirectionalLight(0xffffff, 1.55);
   keyLight.position.set(14, 18, 16);
   const rimLight = new THREE.DirectionalLight(0xdbe4ff, 0.75);
   rimLight.position.set(-16, -6, -14);
-  scene.add(hemiLight, keyLight, rimLight);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x262630, 1.1), keyLight, rimLight);
 
   const guides = createSceneGuidesAndDust(cluster, families, initialTheme);
 
@@ -68,24 +68,32 @@ export function createOkLchScene({
   const currentColors = baseColors.map((c) => c.clone());
   const mutedTarget = new THREE.Color();
 
+  const inputState = {
+    hoveredIdx: -1,
+    pointerParallax: { x: 0, y: 0 },
+    yaw: 0,
+    pitch: 0.08,
+    velY: 0,
+    velX: 0,
+    lastInputMs: performance.now(),
+  };
+
+  const input = setupSceneInput({
+    dom: renderer.domElement,
+    camera,
+    mesh,
+    families,
+    onHover,
+    onSelect,
+    state: inputState,
+  });
+
   let activeGroup = initialGroup;
-  let hoveredIdx = -1;
-  const pointerNdc = new THREE.Vector2(99, 99);
-  let pointerScreen = { x: 0, y: 0 };
-  let pointerParallax = { x: 0, y: 0 };
-  let isDragging = false;
-  let dragStart = { x: 0, y: 0 };
-  let prevDrag = { x: 0, y: 0 };
-  let yaw = 0;
-  let pitch = 0.08;
-  let velY = 0;
-  let velX = 0;
+  let storyState = { mode: 'idle', radialTarget: 1, clusterOffsetX: 0, camPullZ: 0 };
+  let radialCurrent = 1;
   let baseCamZ = 25;
-  let scrollBackZ = 0;
   let isVisible = true;
   let rafId = null;
-  let needsRaycast = false;
-  let lastInputMs = performance.now();
 
   const setSize = () => {
     const w = container.clientWidth || 1;
@@ -96,74 +104,7 @@ export function createOkLchScene({
     renderer.setSize(w, h, false);
   };
   setSize();
-
-  const onResize = () => setSize();
-  window.addEventListener('resize', onResize, { passive: true });
-
-  const updateScroll = () => {
-    const rect = container.getBoundingClientRect();
-    const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height)));
-    scrollBackZ = progress * 14;
-  };
-  window.addEventListener('scroll', updateScroll, { passive: true });
-
-  const dom = renderer.domElement;
-  const raycaster = new THREE.Raycaster();
-  const dummy = new THREE.Object3D();
-
-  const onPointerMove = (e) => {
-    lastInputMs = performance.now();
-    const rect = dom.getBoundingClientRect();
-    pointerScreen = { x: e.clientX - rect.left, y: e.clientY - rect.top };
-    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const ny = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-    pointerNdc.set(nx, ny);
-    pointerParallax = { x: nx * 0.25, y: ny * 0.1 };
-    needsRaycast = true;
-
-    if (hoveredIdx >= 0 && !isDragging) {
-      onHover?.({ family: families[hoveredIdx], x: pointerScreen.x, y: pointerScreen.y });
-    }
-
-    if (isDragging) {
-      const dx = e.clientX - prevDrag.x;
-      const dy = e.clientY - prevDrag.y;
-      prevDrag = { x: e.clientX, y: e.clientY };
-      velY = dx * 0.0045;
-      velX = dy * 0.0028;
-      yaw += velY;
-      pitch = Math.max(-0.55, Math.min(0.55, pitch + velX));
-    }
-  };
-
-  const onPointerDown = (e) => {
-    lastInputMs = performance.now();
-    isDragging = true;
-    dragStart = { x: e.clientX, y: e.clientY };
-    prevDrag = { x: e.clientX, y: e.clientY };
-  };
-
-  const onPointerUp = (e) => {
-    if (!isDragging) return;
-    isDragging = false;
-    if (Math.hypot(e.clientX - dragStart.x, e.clientY - dragStart.y) < 6 && hoveredIdx >= 0) {
-      onSelect?.(families[hoveredIdx]);
-    }
-  };
-
-  const onPointerLeave = () => {
-    isDragging = false;
-    hoveredIdx = -1;
-    pointerNdc.set(99, 99);
-    dom.style.cursor = 'grab';
-    onHover?.(null);
-  };
-
-  dom.style.cursor = 'grab';
-  dom.addEventListener('pointermove', onPointerMove);
-  dom.addEventListener('pointerdown', onPointerDown);
-  window.addEventListener('pointerup', onPointerUp);
-  dom.addEventListener('pointerleave', onPointerLeave);
+  window.addEventListener('resize', setSize, { passive: true });
 
   const io = new IntersectionObserver(
     (entries) => {
@@ -178,6 +119,7 @@ export function createOkLchScene({
   };
   document.addEventListener('visibilitychange', onVisChange);
 
+  const dummy = new THREE.Object3D();
   const startMs = performance.now();
   let lastMs = startMs;
 
@@ -188,38 +130,46 @@ export function createOkLchScene({
       return;
     }
     const tickStart = performance.now();
-
     const dt = Math.min(0.05, (now - lastMs) / 1000);
     lastMs = now;
     const elapsedSec = (now - startMs) / 1000;
-    const isIdle = !isDragging && now - lastInputMs >= IDLE_DELAY_MS;
+    const dragging = input.isDragging();
+    const isIdle = !dragging && now - inputState.lastInputMs >= IDLE_DELAY_MS;
 
-    if (!isDragging) {
-      if (!reduceMotion) {
-        yaw += (isIdle ? IDLE_ORBIT_RAD_PER_SEC : 0.07) * dt;
-      }
-      yaw += velY;
-      pitch = Math.max(-0.55, Math.min(0.55, pitch + velX));
-      velY *= 0.92;
-      velX *= 0.92;
+    if (!dragging && !reduceMotion) {
+      inputState.yaw += (isIdle && storyState.mode === 'idle' ? IDLE_ORBIT_RAD_PER_SEC : 0.07) * dt;
+      inputState.yaw += inputState.velY;
+      inputState.pitch = Math.max(-0.55, Math.min(0.65, inputState.pitch + inputState.velX));
+      inputState.velY *= 0.92;
+      inputState.velX *= 0.92;
     }
 
-    const targetYaw = yaw + (reduceMotion ? 0 : pointerParallax.x);
-    const targetPitch = pitch + (reduceMotion ? 0 : pointerParallax.y);
+    const storyPitch =
+      storyState.mode === 'hue'
+        ? 1.18
+        : storyState.mode === 'chroma'
+          ? 0.48
+          : storyState.mode === 'lightness'
+            ? 0.03
+            : inputState.pitch + (reduceMotion ? 0 : inputState.pointerParallax.y);
+
+    const targetYaw = inputState.yaw + (reduceMotion ? 0 : inputState.pointerParallax.x);
     cluster.rotation.y += (targetYaw - cluster.rotation.y) * 0.12;
-    cluster.rotation.x += (targetPitch - cluster.rotation.x) * 0.12;
+    cluster.rotation.x += (storyPitch - cluster.rotation.x) * 0.1;
+    cluster.position.x += (storyState.clusterOffsetX - cluster.position.x) * 0.1;
+    radialCurrent += ((reduceMotion ? 1 : storyState.radialTarget) - radialCurrent) * 0.1;
 
     if (!reduceMotion) {
       guides.dustPoints.rotation.y += 0.015 * dt;
-      depthLayer.bgGroup.rotation.y = cluster.rotation.y * 0.28 + pointerParallax.x * 0.15;
-      depthLayer.bgGroup.position.x = -pointerParallax.x * 2.4;
-      depthLayer.bgGroup.position.y = -pointerParallax.y * 1.4;
+      depthLayer.bgGroup.rotation.y = cluster.rotation.y * 0.28 + inputState.pointerParallax.x * 0.15;
+      depthLayer.bgGroup.position.x = -inputState.pointerParallax.x * 2.4;
+      depthLayer.bgGroup.position.y = -inputState.pointerParallax.y * 1.4;
     }
+    guides.applyHighlight(storyState.mode);
 
-    // Camera starts 20% closer on mount and eases back over ~1.9s
     const camEase = reduceMotion ? 1 : 1 - Math.pow(1 - Math.min(1, elapsedSec / 1.9), 3);
     const introCamZ = baseCamZ * (0.8 + 0.2 * camEase);
-    camera.position.z += (introCamZ + scrollBackZ - camera.position.z) * 0.18;
+    camera.position.z += (introCamZ + storyState.camPullZ - camera.position.z) * 0.16;
 
     updateSphereInstances({
       mesh,
@@ -235,29 +185,16 @@ export function createOkLchScene({
       pushZ,
       dummy,
       activeGroup,
-      hoveredIdx,
+      hoveredIdx: inputState.hoveredIdx,
+      radialScale: radialCurrent,
       reduceMotion,
       elapsedSec,
       dt,
     });
 
-    if (needsRaycast && !isDragging) {
-      needsRaycast = false;
-      raycaster.setFromCamera(pointerNdc, camera);
-      const hits = raycaster.intersectObject(mesh, false);
-      const hitId = hits[0]?.instanceId ?? -1;
-      if (hitId !== hoveredIdx) {
-        hoveredIdx = hitId;
-        dom.style.cursor = hoveredIdx >= 0 ? 'pointer' : 'grab';
-        onHover?.(
-          hoveredIdx >= 0
-            ? { family: families[hoveredIdx], x: pointerScreen.x, y: pointerScreen.y }
-            : null,
-        );
-      }
-    }
-
+    input.runRaycast();
     renderer.render(scene, camera);
+
     const frameWorkMs = performance.now() - tickStart;
     if (typeof window !== 'undefined') {
       if (!window.__heroFrameSamples) window.__heroFrameSamples = [];
@@ -272,27 +209,26 @@ export function createOkLchScene({
     updateTheme(nextTheme) {
       const dark = nextTheme === 'dark';
       bgColor.set(dark ? '#0B0B0F' : '#F6F4EE');
-      guides.guideMat.color.set(dark ? 0xedeae2 : 0x14130f);
+      guides.setThemeColors(dark);
     },
     updateGroup(nextGroup) {
       activeGroup = nextGroup || 'All';
+    },
+    updateStory(next) {
+      storyState = { ...storyState, ...next };
     },
     dispose() {
       cancelAnimationFrame(rafId);
       io.disconnect();
       document.removeEventListener('visibilitychange', onVisChange);
-      window.removeEventListener('resize', onResize);
-      window.removeEventListener('scroll', updateScroll);
-      window.removeEventListener('pointerup', onPointerUp);
-      dom.removeEventListener('pointermove', onPointerMove);
-      dom.removeEventListener('pointerdown', onPointerDown);
-      dom.removeEventListener('pointerleave', onPointerLeave);
+      window.removeEventListener('resize', setSize);
+      input.dispose();
       sphereGeo.dispose();
       sphereMat.dispose();
       depthLayer.dispose();
       guides.dispose();
       renderer.dispose();
-      if (dom.parentNode === container) container.removeChild(dom);
+      if (renderer.domElement.parentNode === container) container.removeChild(renderer.domElement);
     },
   };
 }

@@ -23,9 +23,7 @@ export function getBasePositions(families) {
     const { l = 0.5, c = 0, h = 0 } = fam.oklch ?? {};
     const angle = (h * Math.PI) / 180;
     const isGrey = fam.group === 'Neutrals' || c < 0.032;
-    const radius = isGrey
-      ? 0.28 + ((idx * 37) % 100) / 140
-      : Math.min(13.2, c * 40);
+    const radius = isGrey ? 0.28 + ((idx * 37) % 100) / 140 : Math.min(13.2, c * 40);
     const jitterAngle = isGrey ? ((idx * 137.5) * Math.PI) / 180 : angle;
     return {
       x: Math.cos(jitterAngle) * radius,
@@ -40,11 +38,7 @@ export function createDepthBackdrop(scene, families) {
   const bgGroup = new THREE.Group();
   const count = 34;
   const geo = new THREE.SphereGeometry(1.9, 14, 10);
-  const mat = new THREE.MeshBasicMaterial({
-    transparent: true,
-    opacity: 0.13,
-    depthWrite: false,
-  });
+  const mat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.13, depthWrite: false });
   const bgMesh = new THREE.InstancedMesh(geo, mat, count);
   bgMesh.frustumCulled = false;
 
@@ -54,11 +48,8 @@ export function createDepthBackdrop(scene, families) {
     const fam = families[(i * 4) % families.length];
     const angle = ((i * 137.5) % 360) * (Math.PI / 180);
     const spread = 12 + (i % 7) * 2.8;
-    const x = Math.cos(angle) * spread;
-    const y = (((i * 47) % 100) / 50 - 1) * 11;
-    const z = -15 - (i % 5) * 3.4;
     const scale = 0.8 + (i % 4) * 0.45;
-    dummy.position.set(x, y, z);
+    dummy.position.set(Math.cos(angle) * spread, (((i * 47) % 100) / 50 - 1) * 11, -15 - (i % 5) * 3.4);
     dummy.scale.set(scale, scale, scale);
     dummy.updateMatrix();
     bgMesh.setMatrixAt(i, dummy.matrix);
@@ -80,16 +71,18 @@ export function createDepthBackdrop(scene, families) {
 }
 
 export function createSceneGuidesAndDust(cluster, families, initialTheme) {
-  const guideMat = new THREE.LineBasicMaterial({
-    color: initialTheme === 'dark' ? 0xedeae2 : 0x14130f,
-    transparent: true,
-    opacity: 0.14,
-  });
+  const baseHex = initialTheme === 'dark' ? 0xedeae2 : 0x14130f;
+  const accentHex = initialTheme === 'dark' ? 0x8c9bff : 0x2f45d9;
+
+  const axisMat = new THREE.LineBasicMaterial({ color: baseHex, transparent: true, opacity: 0.14 });
+  const innerRingMat = new THREE.LineBasicMaterial({ color: baseHex, transparent: true, opacity: 0.14 });
+  const outerRingMat = new THREE.LineBasicMaterial({ color: baseHex, transparent: true, opacity: 0.14 });
+
   const axisGeo = new THREE.BufferGeometry().setFromPoints([
     new THREE.Vector3(0, -8.2, 0),
     new THREE.Vector3(0, 8.2, 0),
   ]);
-  cluster.add(new THREE.Line(axisGeo, guideMat));
+  cluster.add(new THREE.Line(axisGeo, axisMat));
 
   const ringGeos = [];
   for (const r of [4, 8, 12]) {
@@ -100,10 +93,10 @@ export function createSceneGuidesAndDust(cluster, families, initialTheme) {
     }
     const geo = new THREE.BufferGeometry().setFromPoints(pts);
     ringGeos.push(geo);
-    cluster.add(new THREE.Line(geo, guideMat));
+    cluster.add(new THREE.Line(geo, r === 12 ? outerRingMat : innerRingMat));
   }
 
-  const dustCount = 1100;
+  const dustCount = 960;
   const dustPos = new Float32Array(dustCount * 3);
   const dustCol = new Float32Array(dustCount * 3);
   const tmpColor = new THREE.Color();
@@ -137,13 +130,29 @@ export function createSceneGuidesAndDust(cluster, families, initialTheme) {
   const dustPoints = new THREE.Points(dustGeo, dustMat);
   cluster.add(dustPoints);
 
+  let themeNeutral = baseHex;
+  let themeAccent = accentHex;
+
   return {
-    guideMat,
     dustPoints,
+    setThemeColors(dark) {
+      themeNeutral = dark ? 0xedeae2 : 0x14130f;
+      themeAccent = dark ? 0x8c9bff : 0x2f45d9;
+    },
+    applyHighlight(mode) {
+      axisMat.opacity += ((mode === 'lightness' ? 0.92 : mode === 'idle' ? 0.14 : 0.07) - axisMat.opacity) * 0.14;
+      innerRingMat.opacity += ((mode === 'chroma' ? 0.85 : mode === 'idle' ? 0.14 : 0.07) - innerRingMat.opacity) * 0.14;
+      outerRingMat.opacity += ((mode === 'hue' || mode === 'chroma' ? 0.88 : 0.14) - outerRingMat.opacity) * 0.14;
+      axisMat.color.setHex(mode === 'lightness' ? themeAccent : themeNeutral);
+      innerRingMat.color.setHex(mode === 'chroma' ? themeAccent : themeNeutral);
+      outerRingMat.color.setHex(mode === 'hue' || mode === 'chroma' ? themeAccent : themeNeutral);
+    },
     dispose() {
       axisGeo.dispose();
       ringGeos.forEach((g) => g.dispose());
-      guideMat.dispose();
+      axisMat.dispose();
+      innerRingMat.dispose();
+      outerRingMat.dispose();
       dustGeo.dispose();
       dustMat.dispose();
       dustTexture.dispose();

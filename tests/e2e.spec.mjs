@@ -25,7 +25,22 @@ test.describe('Color Universe 3D Redesign Suite', () => {
     await expect(themeSwitch).toHaveAttribute('aria-checked', 'true');
     await page.reload();
     await expect(themeSwitch).toHaveAttribute('aria-checked', 'true');
+
+    // Phase B Scroll Story: single sticky canvas + active Hue -> Lightness chapters on native scroll
+    await expect(page.locator('canvas')).toHaveCount(1);
+    const lightnessCard = page.locator('[data-story-axis="lightness"]');
+    await lightnessCard.scrollIntoViewIfNeeded();
+    await expect(lightnessCard).toHaveAttribute('data-active', 'true');
     expect(errors).toEqual([]);
+  });
+
+  test('Scroll story respects prefers-reduced-motion with static diagram layout', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await expect(page.locator('[data-story-axis="hue"]')).toBeVisible();
+    await expect(page.locator('[data-story-axis="chroma"]')).toBeVisible();
+    await expect(page.locator('[data-story-axis="lightness"]')).toBeVisible();
+    await expect(page.locator('[data-story-axis="lightness"]')).toHaveAttribute('data-active', 'false');
   });
 
   test('Colors, Family, and Packs navigate, deduplicate (134/177), and copy in chosen format', async ({
