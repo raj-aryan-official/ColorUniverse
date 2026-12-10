@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useMemo } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import familiesData from '../data/familiesCatalog';
 import { anchoredScale, readableOn } from '../lib/color';
 import { familyTransitionName, navigateWithViewTransition } from '../lib/viewTransitions';
+import { prefetchRoute } from '../lib/routePrefetch';
 import { TiltCard } from '../components/MotionPrimitives';
 import { useAppStore } from '../store/useAppStore';
 
@@ -25,10 +26,18 @@ const STRIP_INDEXES = [0, 2, 5, 7, 9];
 
 export default function ColorsPage() {
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { reduceMotion } = useAppStore();
-  const [query, setQuery] = useState('');
-  const [group, setGroup] = useState('All');
-  const [sortBy, setSortBy] = useState('hue');
+  const query = searchParams.get('q') ?? '';
+  const group = searchParams.get('group') ?? 'All';
+  const sortBy = searchParams.get('sort') ?? 'hue';
+
+  const updateParam = (key, val, fallback) => {
+    const next = new URLSearchParams(searchParams);
+    if (!val || val === fallback) next.delete(key);
+    else next.set(key, val);
+    setSearchParams(next, { replace: true });
+  };
 
   const groupCounts = useMemo(() => {
     const counts = { All: familiesData.uniqueCount };
@@ -74,7 +83,7 @@ export default function ColorsPage() {
           <input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => updateParam('q', e.target.value, '')}
             placeholder="Search name or #HEX..."
             aria-label="Search color families"
             className="h-10 w-60 rounded-control border border-line bg-surface px-3 text-sm text-ink focus-ring"
@@ -84,7 +93,7 @@ export default function ColorsPage() {
             <span>Sort</span>
             <select
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
+              onChange={(e) => updateParam('sort', e.target.value, 'hue')}
               aria-label="Sort families"
               className="bg-transparent text-sm font-medium text-ink focus:outline-none"
             >
@@ -105,7 +114,7 @@ export default function ColorsPage() {
             <button
               key={g}
               type="button"
-              onClick={() => setGroup(g)}
+              onClick={() => updateParam('group', g, 'All')}
               aria-pressed={active}
               className={`btn-motion rounded-chip border px-3 py-1.5 text-xs font-medium focus-ring ${
                 active
@@ -126,10 +135,7 @@ export default function ColorsPage() {
           </p>
           <button
             type="button"
-            onClick={() => {
-              setQuery('');
-              setGroup('All');
-            }}
+            onClick={() => setSearchParams({}, { replace: true })}
             className="btn-motion mt-4 rounded-control border border-line bg-surface px-4 py-2 text-sm font-medium text-ink focus-ring"
           >
             Reset filters
@@ -154,15 +160,17 @@ export default function ColorsPage() {
                   <TiltCard className="rounded-card">
                     <Link
                       to={`/colors/${fam.slug}`}
+                      onMouseEnter={() => prefetchRoute(`/colors/${fam.slug}`)}
+                      onFocus={() => prefetchRoute(`/colors/${fam.slug}`)}
                       onClick={(e) => {
                         e.preventDefault();
+                        e.currentTarget.style.viewTransitionName = familyTransitionName(fam.slug);
                         navigateWithViewTransition(navigate, `/colors/${fam.slug}`, reduceMotion);
                       }}
                       className="flex flex-col justify-between overflow-hidden rounded-card border border-line transition-shadow hover:shadow-md focus-ring"
                       style={{
                         backgroundColor: fam.hex,
                         color: textInk,
-                        viewTransitionName: familyTransitionName(fam.slug),
                       }}
                     >
                       <div className="space-y-1 p-5 pb-10">

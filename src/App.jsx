@@ -1,8 +1,10 @@
 import { Suspense, lazy } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
 import { AppProvider } from './store/AppProvider';
 import { Layout } from './components/Layout';
 import { PageTransition } from './components/MotionPrimitives';
+import { ScrollManager } from './components/ScrollManager';
 import HomePage from './pages/HomePage';
 
 const ColorsPage = lazy(() => import('./pages/ColorsPage'));
@@ -10,24 +12,43 @@ const FamilyPage = lazy(() => import('./pages/FamilyPage'));
 const PacksPage = lazy(() => import('./pages/PacksPage'));
 const StudioPage = lazy(() => import('./pages/StudioPage'));
 const SavedPage = lazy(() => import('./pages/SavedPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+
+function PageSkeleton() {
+  return (
+    <div className="mx-auto w-full max-w-[1360px] space-y-6 px-4 py-12 sm:px-6 lg:px-8" aria-busy="true">
+      <div className="h-10 w-64 rounded-control bg-surface-2" />
+      <div className="h-4 w-96 max-w-full rounded bg-surface-2" />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="h-44 rounded-card bg-surface-2" />
+        <div className="h-44 rounded-card bg-surface-2" />
+        <div className="h-44 rounded-card bg-surface-2" />
+        <div className="h-44 rounded-card bg-surface-2" />
+      </div>
+    </div>
+  );
+}
 
 function AppRoutes() {
   const location = useLocation();
   return (
     <Layout>
-      <PageTransition key={location.pathname}>
-        <Suspense fallback={<div className="mx-auto max-w-[1360px] px-4 py-16 text-sm text-ink-muted">Loading view...</div>}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/colors" element={<ColorsPage />} />
-            <Route path="/colors/:slug" element={<FamilyPage />} />
-            <Route path="/packs" element={<PacksPage />} />
-            <Route path="/studio" element={<StudioPage />} />
-            <Route path="/saved" element={<SavedPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </Suspense>
-      </PageTransition>
+      <ScrollManager />
+      <AnimatePresence mode="wait" initial={false}>
+        <PageTransition key={location.pathname}>
+          <Suspense fallback={<PageSkeleton />}>
+            <Routes location={location}>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/colors" element={<ColorsPage />} />
+              <Route path="/colors/:slug" element={<FamilyPage />} />
+              <Route path="/packs" element={<PacksPage />} />
+              <Route path="/studio" element={<StudioPage />} />
+              <Route path="/saved" element={<SavedPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Suspense>
+        </PageTransition>
+      </AnimatePresence>
     </Layout>
   );
 }

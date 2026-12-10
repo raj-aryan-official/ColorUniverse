@@ -99,13 +99,13 @@ export function StudioRoleRows({ roles, locks, onToggleLock, onSelectPrimary }) 
                         style={{ backgroundColor: item.hex, color: fg }}
                       >
                         <span className="sr-only">{cfg.label} </span>
-                        <span className="font-mono text-[10px] font-bold">{item.step}</span>
+                        <span className="font-mono text-xs font-bold">{item.step}</span>
                         {isPrimaryCell ? (
-                          <span className="truncate font-mono text-[9px] font-bold uppercase">
+                          <span className="truncate font-mono text-xs font-bold uppercase">
                             Primary
                           </span>
                         ) : (
-                          <span className="hidden truncate font-mono text-[9px] xl:inline">
+                          <span className="hidden truncate font-mono text-xs xl:inline">
                             {item.hex}
                           </span>
                         )}
@@ -115,7 +115,7 @@ export function StudioRoleRows({ roles, locks, onToggleLock, onSelectPrimary }) 
                         type="button"
                         onClick={(e) => handleCopyCell(e, item.hex, `${cfg.label} ${item.step}`, cellKey)}
                         aria-label={`Copy ${cfg.label} ${item.step} (${item.hex})`}
-                        className="absolute bottom-1 right-1 rounded bg-bg/90 px-1 py-0.5 font-mono text-[9px] font-semibold text-ink opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 focus-ring"
+                        className="absolute bottom-1 right-1 rounded bg-bg/90 px-1 py-0.5 font-mono text-xs font-semibold text-ink opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 focus-ring"
                       >
                         {copiedKey === cellKey ? 'Copied' : 'Copy'}
                       </button>

@@ -60,7 +60,7 @@ export default function SavedPage() {
                         type="button"
                         onClick={() => copyColorValue({ hex, label: pack.name })}
                         aria-label={`Copy ${hex} from ${pack.name}`}
-                        className="flex items-end p-1.5 font-mono text-[10px] font-semibold focus-ring"
+                        className="flex items-end p-1.5 font-mono text-xs font-semibold focus-ring"
                         style={{ backgroundColor: hex, color: readableOn(hex) }}
                       >
                         {hex}

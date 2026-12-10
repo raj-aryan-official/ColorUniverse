@@ -28,17 +28,40 @@
     --cu-accent-ink-rgb: 11 11 15;
   }
 
+  @font-face {
+    font-family: 'Instrument Sans Fallback';
+    src: local('Arial'), local('Helvetica Neue');
+    size-adjust: 99%;
+    ascent-override: 96%;
+    descent-override: 24%;
+  }
+
+  @font-face {
+    font-family: 'Fraunces Fallback';
+    src: local('Georgia'), local('Times New Roman');
+    size-adjust: 103%;
+    ascent-override: 94%;
+    descent-override: 24%;
+  }
+
   html {
     background-color: rgb(var(--bg-rgb));
     color: rgb(var(--ink-rgb));
-    font-family: 'Instrument Sans Variable', system-ui, sans-serif;
+    font-family: 'Instrument Sans Variable', 'Instrument Sans Fallback', system-ui, sans-serif;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, .font-display {
-    font-family: 'Fraunces Variable', Georgia, serif;
+    font-family: 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif;
     font-optical-sizing: auto;
+    font-weight: 490;
+  }
+
+  .dark h1, .dark h2, .dark h3, .dark .font-display {
+    font-weight: 470;
+    letter-spacing: 0.005em;
   }
 
   code, pre, .font-mono {

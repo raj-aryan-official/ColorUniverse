@@ -44,7 +44,7 @@ export function FeaturedPacksSection() {
                       style={{ backgroundColor: pack.primary }}
                     />
                     <span
-                      className="rounded-chip px-2 py-0.5 text-[10px] font-semibold"
+                      className="rounded-chip px-2 py-0.5 text-xs font-semibold"
                       style={{ backgroundColor: pack.accent, color: readableOn(pack.accent) }}
                     >
                       Action

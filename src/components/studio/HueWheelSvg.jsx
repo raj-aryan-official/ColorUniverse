@@ -93,7 +93,7 @@ export function HueWheelSvg({ primaryHue, secondaryHue, accentHue, onChangeHue }
         <circle cx={primaryPos.x} cy={primaryPos.y} r="6.2" fill="none" stroke="#14130F" strokeWidth="1.2" />
       </svg>
 
-      <div className="space-y-1 text-[11px] text-ink-muted">
+      <div className="space-y-1 text-xs text-ink-muted">
         <p className="font-semibold text-ink">Hue wheel ({Math.round(primaryHue)}°)</p>
         <p className="font-mono">Sec: {Math.round(secondaryHue)}°</p>
         <p className="font-mono">Acc: {Math.round(accentHue)}°</p>

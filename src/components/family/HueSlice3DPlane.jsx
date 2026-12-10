@@ -64,7 +64,7 @@ export function HueSlice3DPlane({ familyName, hue, shadeMatrix, copiedKey, onCop
                     onClick={() => onCopyCell(cell.hex, `${familyName} slice`, key)}
                     aria-label={`${familyName} 3D slice ${cell.hex}, click to copy`}
                     title={`${cell.hex} · L ${Math.round(cell.l * 100)}% · C ${cell.c.toFixed(2)}`}
-                    className="relative flex h-6 w-full items-center justify-center rounded-[4px] border border-black/15 font-mono text-[8px] font-bold transition-transform duration-150 hover:scale-125 focus-ring"
+                    className="relative flex h-7 w-full items-center justify-center rounded-[4px] border border-black/15 font-mono text-xs font-bold transition-transform duration-150 hover:scale-125 focus-ring"
                     style={{
                       backgroundColor: cell.hex,
                       color: readableOn(cell.hex),

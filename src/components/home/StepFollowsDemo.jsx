@@ -46,13 +46,13 @@ export function StepFollowsDemo() {
                   key={stepObj.step}
                   type="button"
                   onClick={() => setSeedHex(stepObj.hex)}
-                  aria-label={`Set primary to step ${stepObj.step}, hex ${stepObj.hex}`}
                   aria-pressed={active}
                   className={`flex flex-col items-center justify-between rounded-chip border px-2 py-2.5 text-left transition-transform hover:-translate-y-0.5 focus-ring lg:flex-row lg:px-3 lg:py-2 ${
                     active ? 'ring-2 ring-ink ring-offset-2 ring-offset-surface' : 'border-line'
                   }`}
                   style={{ backgroundColor: stepObj.hex, color: readableOn(stepObj.hex) }}
                 >
+                  <span className="sr-only">Set primary to step </span>
                   <span className="font-mono text-xs font-bold">{stepObj.step}</span>
                   <span className="hidden font-mono text-xs lg:inline">{stepObj.hex}</span>
                 </button>
@@ -124,7 +124,7 @@ export function StepFollowsDemo() {
                   >
                     <div className="mb-2 h-8 rounded-[4px]" style={{ backgroundColor: hex }} />
                     <p className="text-xs font-semibold text-[#14130F]">{label}</p>
-                    <p className="font-mono text-[11px] text-[#57534A]">{hex}</p>
+                    <p className="font-mono text-xs text-[#57534A]">{hex}</p>
                   </div>
                 ))}
               </div>

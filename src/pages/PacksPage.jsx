@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useMemo } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import uiPacks from '../data/packsCatalog';
 import { readableOn } from '../lib/color';
@@ -7,9 +7,17 @@ import { TiltCard } from '../components/MotionPrimitives';
 import { useAppStore } from '../store/useAppStore';
 
 export default function PacksPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const { reduceMotion } = useAppStore();
-  const [query, setQuery] = useState('');
-  const [group, setGroup] = useState('All');
+  const query = searchParams.get('q') ?? '';
+  const group = searchParams.get('group') ?? 'All';
+
+  const updateParam = (key, val, fallback) => {
+    const next = new URLSearchParams(searchParams);
+    if (!val || val === fallback) next.delete(key);
+    else next.set(key, val);
+    setSearchParams(next, { replace: true });
+  };
 
   const groups = useMemo(() => {
     const map = new Map();
@@ -50,7 +58,7 @@ export default function PacksPage() {
         <input
           type="search"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => updateParam('q', e.target.value, '')}
           placeholder="Search pack name or #HEX..."
           aria-label="Search UI packs"
           className="h-10 w-64 rounded-control border border-line bg-surface px-3 text-sm text-ink focus-ring"
@@ -64,7 +72,7 @@ export default function PacksPage() {
             <button
               key={item.name}
               type="button"
-              onClick={() => setGroup(item.name)}
+              onClick={() => updateParam('group', item.name, 'All')}
               aria-pressed={active}
               className={`btn-motion rounded-chip border px-3 py-1.5 text-xs font-medium focus-ring ${
                 active
@@ -104,7 +112,7 @@ export default function PacksPage() {
                         style={{ backgroundColor: pack.primary }}
                       />
                       <span
-                        className="rounded-chip px-2 py-0.5 text-[10px] font-semibold"
+                        className="rounded-chip px-2 py-0.5 text-xs font-semibold"
                         style={{ backgroundColor: pack.accent, color: readableOn(pack.accent) }}
                       >
                         Badge

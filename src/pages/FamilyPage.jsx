@@ -139,7 +139,7 @@ export default function FamilyPage() {
                   style={{ borderColor: 'currentColor' }}
                 >
                   <span className="sr-only">{family.name}, click to copy </span>
-                  <span className="block text-[10px] uppercase">{fmt}</span>
+                  <span className="block text-xs uppercase">{fmt}</span>
                   <span>{copiedKey === key ? 'Copied' : labelText}</span>
                 </button>
               );
@@ -182,7 +182,7 @@ export default function FamilyPage() {
                     <span className="w-7 font-mono text-xs font-bold">{item.step}</span>
                     <span className="text-xs">{item.useFor}</span>
                     {item.isAnchor && (
-                      <span className="rounded-[4px] border border-current px-1.5 py-0.5 font-mono text-[10px] font-bold">
+                      <span className="rounded-[4px] border border-current px-1.5 py-0.5 font-mono text-xs font-bold">
                         Base
                       </span>
                     )}
@@ -214,7 +214,7 @@ export default function FamilyPage() {
                         type="button"
                         onClick={() => handleCopy(cell.hex, `${family.name} shade`, key)}
                         aria-label={`${family.name}, hex ${cell.hex.slice(1)}, click to copy`}
-                        className="flex h-11 flex-col items-start justify-end rounded-[6px] border border-black/10 p-1.5 font-mono text-[10px] font-semibold transition-transform hover:-translate-y-0.5 focus-ring"
+                        className="flex h-11 flex-col items-start justify-end rounded-[6px] border border-black/10 p-1.5 font-mono text-xs font-semibold transition-transform hover:-translate-y-0.5 focus-ring"
                         style={{ backgroundColor: cell.hex, color: readableOn(cell.hex) }}
                       >
                         {copiedKey === key ? 'Copied' : cell.hex}

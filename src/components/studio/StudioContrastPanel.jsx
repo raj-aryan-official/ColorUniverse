@@ -72,7 +72,7 @@ export function StudioContrastPanel({ roles, onFixRole }) {
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-ink">{item.label}</span>
                   <span
-                    className={`rounded-chip px-2 py-0.5 font-mono text-[10px] font-bold ${
+                    className={`rounded-chip px-2 py-0.5 font-mono text-xs font-bold ${
                       failing ? 'bg-red-600 text-white' : 'bg-ink text-bg'
                     }`}
                   >
@@ -97,7 +97,7 @@ export function StudioContrastPanel({ roles, onFixRole }) {
                   Fix it
                 </button>
               ) : (
-                <p className="font-mono text-[11px] text-ink-muted">
+                <p className="font-mono text-xs text-ink-muted">
                   Passes {level} ({item.ratio.toFixed(2)}:1)
                 </p>
               )}

@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { Logo } from './Logo';
 import { ThemeSwitch } from './ThemeSwitch';
 import { useAppStore } from '../store/useAppStore';
+import { prefetchRoute } from '../lib/routePrefetch';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home', end: true },
@@ -44,6 +45,8 @@ export function Layout({ children }) {
                   key={item.to}
                   to={item.to}
                   end={item.end}
+                  onMouseEnter={() => prefetchRoute(item.to)}
+                  onFocus={() => prefetchRoute(item.to)}
                   className={({ isActive }) =>
                     `nav-link-line text-sm transition-colors focus-ring rounded ${
                       isActive ? 'font-semibold text-ink' : 'font-medium text-ink-muted hover:text-ink'
@@ -87,15 +90,21 @@ export function Layout({ children }) {
           <div className="space-y-1">
             <Logo showWordmark />
             <p>
-              OKLCH color space reference: 134 unique families deduplicated from 219 source entries, plus 177 normalized UI packs.
+              OKLCH color space reference: 634 unique families, plus 477 contrast-checked UI packs.
             </p>
           </div>
           <nav aria-label="Footer links" className="flex flex-wrap gap-5 text-ink">
-            <Link to="/" className="hover:underline focus-ring rounded">Home</Link>
-            <Link to="/colors" className="hover:underline focus-ring rounded">Colors</Link>
-            <Link to="/packs" className="hover:underline focus-ring rounded">Packs</Link>
-            <Link to="/studio" className="hover:underline focus-ring rounded">Studio</Link>
-            <Link to="/saved" className="hover:underline focus-ring rounded">Saved</Link>
+            {NAV_LINKS.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                onMouseEnter={() => prefetchRoute(item.to)}
+                onFocus={() => prefetchRoute(item.to)}
+                className="hover:underline focus-ring rounded"
+              >
+                {item.label}
+              </Link>
+            ))}
           </nav>
         </div>
       </footer>

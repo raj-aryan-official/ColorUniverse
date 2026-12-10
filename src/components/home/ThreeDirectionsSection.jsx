@@ -114,7 +114,7 @@ export const ThreeDirectionsSection = forwardRef(function ThreeDirectionsSection
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="font-display text-xl font-semibold text-ink">{ch.title}</h3>
                     {isActive && (
-                      <span className="rounded-chip bg-ink px-2 py-0.5 font-mono text-[10px] font-semibold text-bg">
+                      <span className="rounded-chip bg-ink px-2 py-0.5 font-mono text-xs font-semibold text-bg">
                         Active
                       </span>
                     )}
