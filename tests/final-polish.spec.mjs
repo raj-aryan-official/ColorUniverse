@@ -12,7 +12,8 @@ test.describe('Final Polish Click-Through & Quality Gates', () => {
     const navLinks = page.locator('header nav[aria-label="Primary navigation"] a');
     await expect(navLinks).toHaveCount(4);
     await expect(page.getByRole('button', { name: 'Start with a color' })).toBeVisible();
-    await expect(page.locator('footer')).toContainText('© Color Universe');
+    await expect(page.locator('footer nav[aria-label="Footer navigation"] a')).toHaveCount(4);
+    await expect(page.locator('footer')).not.toContainText('© Color Universe');
     await expect(page.locator('footer')).not.toContainText('Raj Aryan');
 
     // Wordmark spans ("Color" at z-20 above strip, "Universe" at z-0 below band) have clear vertical separation

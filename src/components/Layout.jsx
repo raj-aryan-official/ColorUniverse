@@ -150,13 +150,8 @@ export function Layout({ children }) {
       </main>
 
       <footer className="mt-8 overflow-hidden border-t border-line bg-surface lg:mt-12">
-        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-4 px-4 pt-8 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center gap-4">
-            <Logo showWordmark />
-            <span>© Color Universe</span>
-          </div>
-
-          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-5">
+        <div className="mx-auto flex w-full max-w-[1440px] items-center justify-center px-4 pt-8 text-xs text-ink-muted sm:px-6 lg:px-8">
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-6">
             {PRIMARY_LINKS.map((item) => (
               <Link key={item.to} to={item.to} className="hover:text-ink hover:underline focus-ring rounded">
                 {item.label}
