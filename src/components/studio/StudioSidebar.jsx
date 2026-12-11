@@ -2,6 +2,7 @@ import { Suspense, lazy } from 'react';
 import PropTypes from 'prop-types';
 import { hexToOklch, isValidHex, oklchToHex } from '../../lib/color';
 import { HueWheelSvg } from './HueWheelSvg';
+import { Oklch3DPicker } from './Oklch3DPicker';
 
 const StudioOrbCanvas = lazy(() => import('./StudioOrbCanvas'));
 
@@ -118,6 +119,8 @@ export function StudioSidebar({
             className="w-full accent-accent"
           />
         </label>
+
+        <Oklch3DPicker hex={roles.primary} onChangeHex={applyPrimary} />
       </div>
 
       <div className="flex flex-wrap gap-2 border-t border-line pt-4">

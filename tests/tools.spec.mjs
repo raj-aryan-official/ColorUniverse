@@ -50,4 +50,30 @@ test.describe('Part 2 Core Tools (Cmd+K, Generate, Contrast, Convert, Compare)',
     await expect(page).toHaveURL(/c=663399/);
     await expect(page.getByRole('heading', { name: 'Nearest families' })).toBeVisible();
   });
+
+  test('Space 3D explorer switches OKLCH/RGB/HSL layouts and Studio switches 3D materials', async ({
+    page,
+  }) => {
+    await page.goto('/space');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('3D Space explorer');
+    await expect(page.locator('canvas')).toHaveCount(1);
+    await expect(page.getByLabel('Top view mini-map')).toBeVisible();
+
+    await page.getByRole('button', { name: 'RGB cube' }).click();
+    await expect(page.getByRole('button', { name: 'RGB cube' })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: 'HSL double cone' }).click();
+    await expect(page.getByRole('button', { name: 'HSL double cone' })).toHaveAttribute('aria-pressed', 'true');
+
+    await page.getByRole('button', { name: 'Next color' }).click();
+    await expect(page.getByText('2 / 634')).toBeVisible();
+
+    await page.goto('/studio?p=2F45D9');
+    await expect(page.locator('canvas')).toHaveCount(1);
+    await page.getByRole('button', { name: 'glass' }).click();
+    await expect(page.getByRole('button', { name: 'glass' })).toHaveAttribute('aria-pressed', 'true');
+    const picker = page.getByRole('slider', { name: '3D OKLCH cylinder picker' });
+    await picker.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByLabel('Primary HEX input')).not.toHaveValue('#2F45D9');
+  });
 });

@@ -1,6 +1,7 @@
 const ROUTE_IMPORTERS = {
   '/': () => import('../pages/HomePage'),
   '/colors': () => import('../pages/ColorsPage'),
+  '/space': () => import('../pages/SpacePage'),
   '/packs': () => import('../pages/PacksPage'),
   '/studio': () => import('../pages/StudioPage'),
   '/generate': () => import('../pages/GeneratePage'),

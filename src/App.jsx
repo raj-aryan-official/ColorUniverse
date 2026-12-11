@@ -8,6 +8,7 @@ import { ScrollManager } from './components/ScrollManager';
 import HomePage from './pages/HomePage';
 
 const ColorsPage = lazy(() => import('./pages/ColorsPage'));
+const SpacePage = lazy(() => import('./pages/SpacePage'));
 const FamilyPage = lazy(() => import('./pages/FamilyPage'));
 const PacksPage = lazy(() => import('./pages/PacksPage'));
 const StudioPage = lazy(() => import('./pages/StudioPage'));
@@ -43,6 +44,7 @@ function AppRoutes() {
             <Routes location={location}>
               <Route path="/" element={<HomePage />} />
               <Route path="/colors" element={<ColorsPage />} />
+              <Route path="/space" element={<SpacePage />} />
               <Route path="/colors/:slug" element={<FamilyPage />} />
               <Route path="/packs" element={<PacksPage />} />
               <Route path="/studio" element={<StudioPage />} />

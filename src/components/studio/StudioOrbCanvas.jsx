@@ -21,9 +21,19 @@ StaticOrbFallback.propTypes = {
   roles: PropTypes.object.isRequired,
 };
 
+const MATERIAL_PRESETS = {
+  matte: { roughness: 0.88, metalness: 0.02, clearcoat: 0, transmission: 0, ior: 1.45 },
+  satin: { roughness: 0.36, metalness: 0.08, clearcoat: 0.25, transmission: 0, ior: 1.45 },
+  glossy: { roughness: 0.1, metalness: 0.06, clearcoat: 1, transmission: 0, ior: 1.5 },
+  glass: { roughness: 0.06, metalness: 0, clearcoat: 1, transmission: 0.78, ior: 1.5 },
+  metal: { roughness: 0.2, metalness: 0.9, clearcoat: 0.2, transmission: 0, ior: 1.5 },
+};
+
 export default function StudioOrbCanvas({ roles }) {
   const containerRef = useRef(null);
   const tweenRef = useRef({ from: roles, to: roles, startedAt: performance.now() });
+  const matRef = useRef(null);
+  const [materialMode, setMaterialMode] = useState('satin');
   const [webglFailed, setWebglFailed] = useState(false);
   const { reduceMotion } = useAppStore();
 
@@ -69,8 +79,12 @@ export default function StudioOrbCanvas({ roles }) {
     key.position.set(6, 8, 8);
     scene.add(new THREE.HemisphereLight(0xffffff, 0x262630, 1.15), key);
 
-    const knotGeo = new THREE.TorusKnotGeometry(1.05, 0.32, 84, 16);
-    const knotMat = new THREE.MeshStandardMaterial({ color: tweenRef.current.to.primary, roughness: 0.26, metalness: 0.08 });
+    const knotGeo = new THREE.TorusKnotGeometry(1.0, 0.3, 84, 16);
+    const knotMat = new THREE.MeshPhysicalMaterial({
+      color: tweenRef.current.to.primary,
+      ...MATERIAL_PRESETS.satin,
+    });
+    matRef.current = knotMat;
     const knot = new THREE.Mesh(knotGeo, knotMat);
 
     const sphGeo = new THREE.SphereGeometry(0.32, 20, 16);
@@ -79,12 +93,12 @@ export default function StudioOrbCanvas({ roles }) {
     const secOrb = new THREE.Mesh(sphGeo, secMat);
     const accOrb = new THREE.Mesh(sphGeo, accMat);
 
-    const ringGeo = new THREE.TorusGeometry(2.1, 0.032, 12, 64);
-    const ringMat = new THREE.MeshStandardMaterial({ color: tweenRef.current.to.neutral, roughness: 0.45 });
-    const ring = new THREE.Mesh(ringGeo, ringMat);
-    ring.rotation.x = Math.PI * 0.38;
+    const discGeo = new THREE.CylinderGeometry(2.2, 2.2, 0.06, 48);
+    const ringMat = new THREE.MeshStandardMaterial({ color: tweenRef.current.to.neutral, roughness: 0.65 });
+    const floorDisc = new THREE.Mesh(discGeo, ringMat);
+    floorDisc.position.y = -1.65;
 
-    group.add(knot, secOrb, accOrb, ring);
+    group.add(knot, secOrb, accOrb, floorDisc);
 
     const resize = () => {
       const w = el.clientWidth || 1;
@@ -161,15 +175,45 @@ export default function StudioOrbCanvas({ roles }) {
       sphGeo.dispose();
       secMat.dispose();
       accMat.dispose();
-      ringGeo.dispose();
+      discGeo.dispose();
       ringMat.dispose();
+      matRef.current = null;
       renderer.dispose();
       if (renderer.domElement.parentNode === el) el.removeChild(renderer.domElement);
     };
   }, [reduceMotion, webglFailed]);
 
+  useEffect(() => {
+    const m = matRef.current;
+    if (!m) return;
+    const preset = MATERIAL_PRESETS[materialMode] ?? MATERIAL_PRESETS.satin;
+    Object.assign(m, preset);
+    m.needsUpdate = true;
+  }, [materialMode]);
+
   if (webglFailed) return <StaticOrbFallback roles={roles} />;
-  return <div ref={containerRef} aria-hidden="true" className="h-44 w-full rounded-control border border-line bg-surface-2" />;
+  return (
+    <div className="space-y-2">
+      <div ref={containerRef} aria-hidden="true" className="h-44 w-full rounded-control border border-line bg-surface-2" />
+      <div className="flex flex-wrap gap-1" role="group" aria-label="3D material finish">
+        {Object.keys(MATERIAL_PRESETS).map((keyName) => (
+          <button
+            key={keyName}
+            type="button"
+            onClick={() => setMaterialMode(keyName)}
+            aria-pressed={materialMode === keyName}
+            className={`rounded-chip border px-2 py-0.5 text-xs font-medium capitalize focus-ring ${
+              materialMode === keyName
+                ? 'border-ink bg-ink text-bg'
+                : 'border-line bg-surface text-ink-muted hover:text-ink'
+            }`}
+          >
+            {keyName}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 StudioOrbCanvas.propTypes = {

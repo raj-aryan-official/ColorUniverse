@@ -10,6 +10,7 @@ import { prefetchRoute } from '../lib/routePrefetch';
 const NAV_LINKS = [
   { to: '/', label: 'Home', end: true },
   { to: '/colors', label: 'Colors' },
+  { to: '/space', label: 'Space' },
   { to: '/packs', label: 'Packs' },
   { to: '/studio', label: 'Studio' },
   { to: '/generate', label: 'Generate' },

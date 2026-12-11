@@ -6,6 +6,7 @@ const scrollPositions = new Map();
 const ROUTE_META = [
   { match: /^\/$/, title: 'Color Universe — Every color has a place', desc: 'Interactive 3D OKLCH color space, 634 color families, 477 UI packs, and live studio.' },
   { match: /^\/colors$/, title: 'Color Families — Color Universe', desc: 'Browse 634 unique OKLCH color families deduplicated and grouped by hue.' },
+  { match: /^\/space$/, title: '3D Space Explorer — Color Universe', desc: 'Explore 634 color families in 3D OKLCH cylinder, RGB cube, and HSL double cone.' },
   { match: /^\/colors\//, title: 'Color Family — Color Universe', desc: 'Inspect 11-step anchored OKLCH scale, 3D hue slice, and copyable formats.' },
   { match: /^\/packs$/, title: 'UI Packs — Color Universe', desc: 'Explore 477 contrast-checked UI palette packs across 12 product archetypes.' },
   { match: /^\/studio/, title: 'Palette Studio — Color Universe', desc: 'Live OKLCH semantic role studio with hue wheel, contrast checker, and 3D preview.' },

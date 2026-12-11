@@ -4,6 +4,7 @@ import familiesData from '../data/familiesCatalog';
 import { formatColor, hexToOklch, oklchToHex, oklabDistance, readableOn } from '../lib/color';
 import { buildTintsShadesTones, parseAnyColor } from '../lib/colorTools';
 import { HueWheelSvg } from '../components/studio/HueWheelSvg';
+import { Oklch3DPicker } from '../components/studio/Oklch3DPicker';
 import { useAppStore } from '../store/useAppStore';
 
 export default function ConvertPage() {
@@ -120,6 +121,8 @@ export default function ConvertPage() {
               </button>
             </div>
           </div>
+
+          <Oklch3DPicker hex={hex} onChangeHex={commitHex} />
         </section>
 
         <section className="space-y-6 rounded-card border border-line bg-surface p-5 lg:col-span-7">
