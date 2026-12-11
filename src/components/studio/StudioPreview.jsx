@@ -2,6 +2,16 @@ import { useEffect, useId, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { anchoredScale, lerpOklchHex, readableOn } from '../../lib/color';
 import { useAppStore } from '../../store/useAppStore';
+import { StudioTemplateSwitchView } from './StudioTemplates';
+
+const TEMPLATES = [
+  ['landing', 'Landing'],
+  ['dashboard', 'Dashboard'],
+  ['blog', 'Blog'],
+  ['shop', 'Shop'],
+  ['docs', 'Docs'],
+  ['mobile', 'Mobile'],
+];
 
 const CHART_HEIGHTS = [38, 62, 48, 84, 70, 92];
 
@@ -56,6 +66,7 @@ export function StudioPreview({ roles }) {
   const { reduceMotion } = useAppStore();
   const display = useOklchTweenRoles(roles, reduceMotion);
   const [darkPreview, setDarkPreview] = useState(false);
+  const [template, setTemplate] = useState('landing');
   const [cvd, setCvd] = useState('normal');
   const [emailInput, setEmailInput] = useState('design@studio.dev');
   const [badInput, setBadInput] = useState('invalid-email');
@@ -136,6 +147,22 @@ export function StudioPreview({ roles }) {
         </div>
       </div>
 
+      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Preview template">
+        {TEMPLATES.map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            onClick={() => setTemplate(key)}
+            aria-pressed={template === key}
+            className={`rounded-chip border px-2.5 py-1 text-xs font-medium focus-ring ${
+              template === key ? 'border-ink bg-ink text-bg' : 'border-line bg-surface text-ink-muted hover:text-ink'
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
       <div
         data-testid="studio-preview"
         className="overflow-hidden rounded-card border"
@@ -165,6 +192,11 @@ export function StudioPreview({ roles }) {
           </button>
         </div>
 
+        {template !== 'landing' ? (
+          <div className="p-5">
+            <StudioTemplateSwitchView template={template} display={display} />
+          </div>
+        ) : (
         <div className="grid grid-cols-1 gap-6 p-5 md:grid-cols-12">
           <div className="space-y-5 md:col-span-7">
             <div className="flex flex-wrap gap-1.5">
@@ -273,6 +305,7 @@ export function StudioPreview({ roles }) {
             </div>
           </div>
         </div>
+        )}
       </div>
     </section>
   );

@@ -10,12 +10,12 @@ test.describe('Color Universe 3D Redesign Suite', () => {
     page.on('pageerror', (err) => errors.push(err.message));
 
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Every color has a place.');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Find the color. Build the palette. Ship it.');
     await expect(page.locator('canvas').first()).toBeVisible({ timeout: 10000 });
-    await expect(page.getByRole('link', { name: 'Browse as list' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Browse as a list' })).toBeVisible();
 
     // Group chip filter highlight
-    const redsChip = page.getByRole('button', { name: /Reds \(/ });
+    const redsChip = page.getByRole('group', { name: 'Filter 3D space by color group' }).getByRole('button', { name: /Reds/ });
     await redsChip.click();
     await expect(redsChip).toHaveAttribute('aria-pressed', 'true');
 
@@ -26,21 +26,20 @@ test.describe('Color Universe 3D Redesign Suite', () => {
     await page.reload();
     await expect(themeSwitch).toHaveAttribute('aria-checked', 'true');
 
-    // Phase B Scroll Story: single sticky canvas + active Hue -> Lightness chapters on native scroll
+    // Single 3D canvas + Read the space diagrams
     await expect(page.locator('canvas')).toHaveCount(1);
-    const lightnessCard = page.locator('[data-story-axis="lightness"]');
-    await lightnessCard.scrollIntoViewIfNeeded();
-    await expect(lightnessCard).toHaveAttribute('data-active', 'true');
+    await expect(page.getByRole('region', { name: 'Live studio preview' })).toBeVisible();
     expect(errors).toEqual([]);
   });
 
-  test('Scroll story respects prefers-reduced-motion with static diagram layout', async ({ page }) => {
+  test('Home respects prefers-reduced-motion without console errors', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    await expect(page.locator('[data-story-axis="hue"]')).toBeVisible();
-    await expect(page.locator('[data-story-axis="chroma"]')).toBeVisible();
-    await expect(page.locator('[data-story-axis="lightness"]')).toBeVisible();
-    await expect(page.locator('[data-story-axis="lightness"]')).toHaveAttribute('data-active', 'false');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Interactive 3D color space' })).toBeVisible();
+    expect(errors).toEqual([]);
   });
 
   test('Colors, Family, and Packs navigate, deduplicate (634/477), and copy in chosen format', async ({

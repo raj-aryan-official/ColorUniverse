@@ -7,6 +7,7 @@ import { familyTransitionName, navigateWithViewTransition } from '../lib/viewTra
 import { HueSlice3DPlane } from '../components/family/HueSlice3DPlane';
 import { useAppStore } from '../store/useAppStore';
 import { useCopiedState } from '../hooks/useCopiedState';
+import { setAmbientDom } from '../store/themePersistence';
 
 const FORMAT_BUTTONS = ['hex', 'rgb', 'hsl', 'oklch'];
 
@@ -23,6 +24,11 @@ export default function FamilyPage() {
     [slug],
   );
   const family = famIndex >= 0 ? familiesData.families[famIndex] : null;
+
+  useEffect(() => {
+    setAmbientDom(family?.hex ?? null);
+    return () => setAmbientDom(null);
+  }, [family?.hex]);
   const prevFamily =
     famIndex > 0 ? familiesData.families[famIndex - 1] : familiesData.families[familiesData.families.length - 1];
   const nextFamily =

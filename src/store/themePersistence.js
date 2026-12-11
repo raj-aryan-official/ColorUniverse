@@ -33,6 +33,17 @@ export function readSavedPacks() {
   }
 }
 
+export function isStorageBlocked() {
+  try {
+    const k = '__cu_probe__';
+    window.localStorage.setItem(k, '1');
+    window.localStorage.removeItem(k);
+    return false;
+  } catch {
+    return true;
+  }
+}
+
 export function writeSavedPacks(list) {
   try {
     window.localStorage.setItem(SAVED_PACKS_KEY, JSON.stringify(list));
@@ -51,12 +62,19 @@ export function applyThemeDom(mode) {
   if (meta) meta.setAttribute('content', isDark ? '#0B0B0F' : '#F6F4EE');
 }
 
+export function setAmbientDom(hex) {
+  if (typeof document === 'undefined') return;
+  const root = document.documentElement;
+  if (!hex) root.style.removeProperty('--ambient');
+  else root.style.setProperty('--ambient', normalizeHex(hex));
+}
+
 export function applyAccentDom(hex, enabled, themeMode) {
   const root = document.documentElement;
   if (!enabled || !hex) {
-    root.style.setProperty('--cu-accent', themeMode === 'dark' ? '#8C9BFF' : '#2F45D9');
-    root.style.setProperty('--cu-accent-rgb', themeMode === 'dark' ? '140 155 255' : '47 69 217');
-    root.style.setProperty('--cu-accent-ink-rgb', themeMode === 'dark' ? '11 11 15' : '255 255 255');
+    root.style.setProperty('--cu-accent', themeMode === 'dark' ? '#93A2FF' : '#2F45D9');
+    root.style.setProperty('--cu-accent-rgb', themeMode === 'dark' ? '147 162 255' : '47 69 217');
+    root.style.setProperty('--cu-accent-ink-rgb', themeMode === 'dark' ? '12 12 16' : '255 255 255');
     return;
   }
   const clean = normalizeHex(hex);

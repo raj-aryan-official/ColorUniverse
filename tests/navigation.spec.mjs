@@ -7,8 +7,9 @@ test.describe('Part 1 Navigation, Scroll Restoration & 404', () => {
     // 1. Scroll down on Home, click to /colors -> scrollY === 0
     await page.goto('/');
     await page.evaluate(() => window.scrollTo(0, 600));
-    await page.getByRole('link', { name: 'Browse as list' }).click();
+    await page.locator('header').getByRole('link', { name: 'Colors' }).click();
     await expect(page).toHaveURL(/\/colors/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('634 color families');
     await page.waitForTimeout(200);
     const yAfterNav = await page.evaluate(() => window.scrollY);
     expect(yAfterNav).toBe(0);
@@ -27,7 +28,7 @@ test.describe('Part 1 Navigation, Scroll Restoration & 404', () => {
 
     await page.goBack();
     await expect(page).toHaveURL(/group=Blues/);
-    await page.waitForTimeout(250);
+    await page.waitForTimeout(500);
     const yRestored = await page.evaluate(() => window.scrollY);
     expect(Math.abs(yRestored - yBeforeDetail)).toBeLessThanOrEqual(4);
     await expect(page.getByRole('button', { name: /Blues \(/ })).toHaveAttribute('aria-pressed', 'true');

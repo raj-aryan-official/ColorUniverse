@@ -61,7 +61,7 @@ export function updateSphereInstances({
       base.z * introEase * radialScale + pushZ[i],
     );
 
-    const targetScale = !inGroup ? 0.2 : hoveredIdx === i ? 1.7 : 1;
+    const targetScale = !inGroup ? 0.35 : hoveredIdx === i ? 1.5 : 1;
     currentScales[i] += (targetScale - currentScales[i]) * (reduceMotion ? 1 : 0.16);
     const s = currentScales[i] * introEase;
     dummy.scale.set(s, s, s);
@@ -71,7 +71,7 @@ export function updateSphereInstances({
     if (inGroup) {
       currentColors[i].lerp(baseColors[i], reduceMotion ? 1 : 0.14);
     } else {
-      mutedTarget.copy(baseColors[i]).lerp(bgColor, 0.84);
+      mutedTarget.copy(baseColors[i]).lerp(bgColor, 0.45);
       currentColors[i].lerp(mutedTarget, reduceMotion ? 1 : 0.14);
     }
     mesh.setColorAt(i, currentColors[i]);

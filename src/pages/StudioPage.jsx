@@ -3,11 +3,13 @@ import { Link, useSearchParams } from 'react-router-dom';
 import uiPacks from '../data/packsCatalog';
 import { deriveRoles, isValidHex, normalizeHex } from '../lib/color';
 import { useAppStore } from '../store/useAppStore';
+import { setAmbientDom } from '../store/themePersistence';
 import { useCopiedState } from '../hooks/useCopiedState';
 import { StudioSidebar } from '../components/studio/StudioSidebar';
 import { StudioRoleRows } from '../components/studio/StudioRoleRows';
 import { StudioContrastPanel } from '../components/studio/StudioContrastPanel';
 import { StudioPreview } from '../components/studio/StudioPreview';
+import { StudioUsageAndSimilar } from '../components/studio/StudioUsageAndSimilar';
 import { StudioExportPanel } from '../components/studio/StudioExportPanel';
 
 function getInitialRoles(searchParams) {
@@ -60,6 +62,8 @@ export default function StudioPage() {
     if (applySiteAccent) {
       setSiteAccent(roles.primary, true);
     }
+    setAmbientDom(roles.primary);
+    return () => setAmbientDom(null);
   }, [applySiteAccent, roles.primary, searchParams, setSearchParams, setSiteAccent]);
 
   const applyPrimary = (nextHex) => {
@@ -170,6 +174,15 @@ export default function StudioPage() {
           />
           <StudioContrastPanel roles={roles} onFixRole={handleFixRole} />
           <StudioPreview roles={roles} />
+          <StudioUsageAndSimilar
+            roles={roles}
+            onMixPack={(pack) => {
+              const updated = { ...roles, secondary: pack.secondary, accent: pack.accent };
+              const nextHistory = [...history.slice(0, cursor + 1), updated].slice(-25);
+              setHistory(nextHistory);
+              setCursor(nextHistory.length - 1);
+            }}
+          />
           <StudioExportPanel roles={roles} />
         </div>
       </div>
