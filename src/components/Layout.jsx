@@ -2,6 +2,8 @@ import { Link, NavLink } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { Logo } from './Logo';
 import { ThemeSwitch } from './ThemeSwitch';
+import { CommandPalette } from './CommandPalette';
+import { CompareTray } from './CompareTray';
 import { useAppStore } from '../store/useAppStore';
 import { prefetchRoute } from '../lib/routePrefetch';
 
@@ -10,6 +12,9 @@ const NAV_LINKS = [
   { to: '/colors', label: 'Colors' },
   { to: '/packs', label: 'Packs' },
   { to: '/studio', label: 'Studio' },
+  { to: '/generate', label: 'Generate' },
+  { to: '/contrast', label: 'Contrast' },
+  { to: '/convert', label: 'Convert' },
   { to: '/saved', label: 'Saved' },
 ];
 
@@ -21,7 +26,7 @@ const COPY_FORMATS = [
 ];
 
 export function Layout({ children }) {
-  const { theme, toggleTheme, copyFormat, setCopyFormat, toast } = useAppStore();
+  const { theme, toggleTheme, copyFormat, setCopyFormat, toast, setCmdOpen } = useAppStore();
 
   return (
     <div className="flex min-h-screen flex-col bg-bg text-ink">
@@ -59,7 +64,16 @@ export function Layout({ children }) {
             </nav>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setCmdOpen(true)}
+              data-testid="cmd-k-trigger"
+              className="inline-flex h-9 items-center gap-2 rounded-control border border-line bg-surface px-3 text-xs font-medium text-ink-muted hover:text-ink focus-ring"
+            >
+              <span>Search</span>
+              <kbd aria-hidden="true" className="font-mono text-xs text-ink">⌘K</kbd>
+            </button>
             <label className="inline-flex h-9 items-center gap-1.5 rounded-control border border-line bg-surface px-2.5 text-xs text-ink-muted">
               <span>Format</span>
               <select
@@ -109,6 +123,9 @@ export function Layout({ children }) {
         </div>
       </footer>
 
+      <CommandPalette />
+      <CompareTray />
+
       {toast && (
         <div
           role="status"
@@ -120,8 +137,17 @@ export function Layout({ children }) {
             className="h-3.5 w-3.5 rounded-[4px] border border-line"
             style={{ backgroundColor: toast.hex }}
           />
-          <span className="font-medium">Copied</span>
+          <span className="font-medium">{toast.onUndo ? toast.label : 'Copied'}</span>
           <span className="font-mono text-ink-muted">{toast.text}</span>
+          {toast.onUndo && (
+            <button
+              type="button"
+              onClick={toast.onUndo}
+              className="ml-1 rounded border border-line bg-surface-2 px-2 py-0.5 font-semibold text-ink hover:underline focus-ring"
+            >
+              Undo
+            </button>
+          )}
         </div>
       )}
     </div>

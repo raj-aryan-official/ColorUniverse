@@ -9,6 +9,9 @@ const ROUTE_META = [
   { match: /^\/colors\//, title: 'Color Family — Color Universe', desc: 'Inspect 11-step anchored OKLCH scale, 3D hue slice, and copyable formats.' },
   { match: /^\/packs$/, title: 'UI Packs — Color Universe', desc: 'Explore 477 contrast-checked UI palette packs across 12 product archetypes.' },
   { match: /^\/studio/, title: 'Palette Studio — Color Universe', desc: 'Live OKLCH semantic role studio with hue wheel, contrast checker, and 3D preview.' },
+  { match: /^\/generate/, title: 'Palette Generator — Color Universe', desc: 'Generate harmony-aware 5-color palettes with locks, undo/redo, and URL sharing.' },
+  { match: /^\/contrast/, title: 'Contrast Checker — Color Universe', desc: 'Check WCAG 2.1 and APCA contrast ratios with one-click lightness fixes.' },
+  { match: /^\/convert/, title: 'Color Converter — Color Universe', desc: 'Convert HEX, RGB, HSL, OKLCH, and CSS names with tints, shades, and tones.' },
   { match: /^\/saved$/, title: 'Saved Palettes — Color Universe', desc: 'Manage saved custom palettes stored locally in your browser.' },
 ];
 

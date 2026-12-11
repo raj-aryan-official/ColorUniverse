@@ -27,7 +27,7 @@ const STRIP_INDEXES = [0, 2, 5, 7, 9];
 export default function ColorsPage() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const { reduceMotion } = useAppStore();
+  const { reduceMotion, compareList, toggleCompareColor } = useAppStore();
   const query = searchParams.get('q') ?? '';
   const group = searchParams.get('group') ?? 'All';
   const sortBy = searchParams.get('sort') ?? 'hue';
@@ -157,7 +157,20 @@ export default function ColorsPage() {
                   exit={reduceMotion ? undefined : { opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}
                 >
-                  <TiltCard className="rounded-card">
+                  <TiltCard className="group relative rounded-card">
+                    <button
+                      type="button"
+                      onClick={() => toggleCompareColor({ hex: fam.hex, name: fam.name })}
+                      aria-pressed={compareList.some((c) => c.hex === fam.hex)}
+                      aria-label={`Compare ${fam.name}`}
+                      className={`absolute right-2.5 top-2.5 z-10 rounded-chip border border-line px-2 py-0.5 font-mono text-xs font-semibold transition-opacity focus-ring ${
+                        compareList.some((c) => c.hex === fam.hex)
+                          ? 'bg-ink text-bg opacity-100'
+                          : 'bg-surface/95 text-ink opacity-0 group-focus-within:opacity-100 group-hover:opacity-100'
+                      }`}
+                    >
+                      {compareList.some((c) => c.hex === fam.hex) ? 'Comparing' : '+ Compare'}
+                    </button>
                     <Link
                       to={`/colors/${fam.slug}`}
                       onMouseEnter={() => prefetchRoute(`/colors/${fam.slug}`)}

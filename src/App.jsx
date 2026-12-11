@@ -11,6 +11,9 @@ const ColorsPage = lazy(() => import('./pages/ColorsPage'));
 const FamilyPage = lazy(() => import('./pages/FamilyPage'));
 const PacksPage = lazy(() => import('./pages/PacksPage'));
 const StudioPage = lazy(() => import('./pages/StudioPage'));
+const GeneratePage = lazy(() => import('./pages/GeneratePage'));
+const ContrastPage = lazy(() => import('./pages/ContrastPage'));
+const ConvertPage = lazy(() => import('./pages/ConvertPage'));
 const SavedPage = lazy(() => import('./pages/SavedPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
@@ -43,6 +46,9 @@ function AppRoutes() {
               <Route path="/colors/:slug" element={<FamilyPage />} />
               <Route path="/packs" element={<PacksPage />} />
               <Route path="/studio" element={<StudioPage />} />
+              <Route path="/generate" element={<GeneratePage />} />
+              <Route path="/contrast" element={<ContrastPage />} />
+              <Route path="/convert" element={<ConvertPage />} />
               <Route path="/saved" element={<SavedPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>

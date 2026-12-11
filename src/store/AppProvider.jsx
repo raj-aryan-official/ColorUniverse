@@ -10,11 +10,10 @@ import {
   THEME_KEY,
   applyAccentDom,
   applyThemeDom,
-  readSavedPacks,
   readStorage,
-  writeSavedPacks,
   writeStorage,
 } from './themePersistence';
+import { useSavedCollections } from './useSavedCollections';
 
 export function AppProvider({ children }) {
   const [theme, setThemeState] = useState(() => {
@@ -36,8 +35,6 @@ export function AppProvider({ children }) {
   const [applySiteAccent, setApplySiteAccentState] = useState(
     () => readStorage(APPLY_SITE_KEY, '0') === '1',
   );
-  const [savedPacks, setSavedPacks] = useState(() => readSavedPacks());
-
   const [reduceMotion, setReduceMotion] = useState(() => {
     try {
       return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
@@ -48,6 +45,8 @@ export function AppProvider({ children }) {
 
   const [toast, setToast] = useState(null);
   const toastTimerRef = useRef(null);
+  const [compareList, setCompareList] = useState([]);
+  const [cmdOpen, setCmdOpen] = useState(false);
 
   useEffect(() => {
     applyThemeDom(theme);
@@ -83,32 +82,22 @@ export function AppProvider({ children }) {
     (event) => {
       const nextMode = theme === 'dark' ? 'light' : 'dark';
       writeStorage(THEME_KEY, nextMode);
-
       const canTransition =
-        typeof document !== 'undefined' &&
-        typeof document.startViewTransition === 'function' &&
-        !reduceMotion;
-
+        typeof document !== 'undefined' && typeof document.startViewTransition === 'function' && !reduceMotion;
       if (!canTransition) {
         setThemeState(nextMode);
         return;
       }
-
       const rect = event?.currentTarget?.getBoundingClientRect?.();
       const x = rect ? rect.left + rect.width / 2 : window.innerWidth - 48;
       const y = rect ? rect.top + rect.height / 2 : 32;
-      const maxRadius = Math.hypot(
-        Math.max(x, window.innerWidth - x),
-        Math.max(y, window.innerHeight - y),
-      );
-
+      const maxRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
       const transition = document.startViewTransition(() => {
         flushSync(() => {
           applyThemeDom(nextMode);
           setThemeState(nextMode);
         });
       });
-
       transition.ready
         .then(() => {
           document.documentElement.animate(
@@ -121,11 +110,18 @@ export function AppProvider({ children }) {
     [reduceMotion, theme],
   );
 
-  const showToast = useCallback((payload) => {
+  const showToast = useCallback((payload, durationMs = 1800) => {
     clearTimeout(toastTimerRef.current);
     setToast(payload);
-    toastTimerRef.current = setTimeout(() => setToast(null), 1800);
+    toastTimerRef.current = setTimeout(() => setToast(null), durationMs);
   }, []);
+
+  const dismissToast = useCallback(() => {
+    clearTimeout(toastTimerRef.current);
+    setToast(null);
+  }, []);
+
+  const collections = useSavedCollections({ showToast, dismissToast });
 
   const copyColorValue = useCallback(
     async ({ hex, label, formatOverride }) => {
@@ -133,7 +129,7 @@ export function AppProvider({ children }) {
       try {
         await navigator.clipboard.writeText(text);
       } catch {
-        // Fallback silently; UI indicator still updates
+        // Fallback silently
       }
       showToast({ hex: normalizeHex(hex), text, label: label || normalizeHex(hex) });
       return text;
@@ -146,7 +142,7 @@ export function AppProvider({ children }) {
       try {
         await navigator.clipboard.writeText(text);
       } catch {
-        // Ignore clipboard errors in headless environments
+        // Ignore clipboard error
       }
       showToast({ hex: hex || '#2F45D9', text: label || 'Copied', label: label || 'Copied' });
       return true;
@@ -154,39 +150,21 @@ export function AppProvider({ children }) {
     [showToast],
   );
 
-  const savePack = useCallback((packData) => {
-    const entry = {
-      id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-      name: String(packData.name || `Studio ${packData.primary}`).trim(),
-      primary: normalizeHex(packData.primary),
-      roles: packData.roles,
-      savedAt: Date.now(),
-    };
-    setSavedPacks((prev) => {
-      const next = [entry, ...prev].slice(0, 40);
-      writeSavedPacks(next);
-      return next;
-    });
-    return entry;
-  }, []);
-
-  const renameSavedPack = useCallback((id, name) => {
-    const trimmed = String(name ?? '').trim();
-    if (!trimmed) return;
-    setSavedPacks((prev) => {
-      const next = prev.map((p) => (p.id === id ? { ...p, name: trimmed } : p));
-      writeSavedPacks(next);
-      return next;
+  const toggleCompareColor = useCallback((item) => {
+    const clean = normalizeHex(item.hex);
+    setCompareList((prev) => {
+      if (prev.some((c) => c.hex === clean)) return prev.filter((c) => c.hex !== clean);
+      if (prev.length >= 4) return prev;
+      return [...prev, { hex: clean, name: item.name || clean }];
     });
   }, []);
 
-  const deleteSavedPack = useCallback((id) => {
-    setSavedPacks((prev) => {
-      const next = prev.filter((p) => p.id !== id);
-      writeSavedPacks(next);
-      return next;
-    });
+  const removeCompareColor = useCallback((hex) => {
+    const clean = normalizeHex(hex);
+    setCompareList((prev) => prev.filter((c) => c.hex !== clean));
   }, []);
+
+  const clearCompare = useCallback(() => setCompareList([]), []);
 
   const value = useMemo(
     () => ({
@@ -199,12 +177,16 @@ export function AppProvider({ children }) {
       setSiteAccent,
       reduceMotion,
       toast,
+      dismissToast,
       copyColorValue,
       copyPlainText,
-      savedPacks,
-      savePack,
-      renameSavedPack,
-      deleteSavedPack,
+      ...collections,
+      compareList,
+      toggleCompareColor,
+      removeCompareColor,
+      clearCompare,
+      cmdOpen,
+      setCmdOpen,
     }),
     [
       theme,
@@ -216,12 +198,15 @@ export function AppProvider({ children }) {
       setSiteAccent,
       reduceMotion,
       toast,
+      dismissToast,
       copyColorValue,
       copyPlainText,
-      savedPacks,
-      savePack,
-      renameSavedPack,
-      deleteSavedPack,
+      collections,
+      compareList,
+      toggleCompareColor,
+      removeCompareColor,
+      clearCompare,
+      cmdOpen,
     ],
   );
 

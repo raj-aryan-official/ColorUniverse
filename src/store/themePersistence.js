@@ -33,6 +33,17 @@ export function readSavedPacks() {
   }
 }
 
+export function isStorageBlocked() {
+  try {
+    const k = '__cu_probe__';
+    window.localStorage.setItem(k, '1');
+    window.localStorage.removeItem(k);
+    return false;
+  } catch {
+    return true;
+  }
+}
+
 export function writeSavedPacks(list) {
   try {
     window.localStorage.setItem(SAVED_PACKS_KEY, JSON.stringify(list));

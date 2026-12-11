@@ -1,0 +1,53 @@
+import { expect, test } from '@playwright/test';
+
+test.describe('Part 2 Core Tools (Cmd+K, Generate, Contrast, Convert, Compare)', () => {
+  test('Command palette opens with Ctrl/Cmd+K, searches families, and navigates', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page.getByTestId('cmd-k-trigger').click();
+    const dialog = page.getByRole('dialog', { name: 'Command palette' });
+    await expect(dialog).toBeVisible();
+
+    await page.getByLabel('Command palette search').fill('Red');
+    await dialog.getByRole('button', { name: /Red/ }).first().click();
+    await expect(page).toHaveURL(/\/colors\/red/);
+  });
+
+  test('Generator builds harmony palettes in URL, supports Undo and Compare tray', async ({
+    page,
+  }) => {
+    await page.goto('/generate');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Palette generator');
+    await page.getByRole('button', { name: 'Generate (Space)' }).click();
+    await expect(page).toHaveURL(/\/generate\?c=[0-9A-F-]+/i);
+
+    const urlAfterGen = page.url();
+    await page.getByRole('button', { name: 'Undo' }).click();
+    expect(page.url()).not.toBe(urlAfterGen);
+
+    await page.getByRole('button', { name: 'Compare' }).first().click();
+    await expect(page.getByRole('complementary', { name: 'Compare colors tray' })).toBeVisible();
+  });
+
+  test('Contrast checker computes WCAG + APCA and Fix it makes failing pair pass', async ({
+    page,
+  }) => {
+    await page.goto('/contrast?fg=EF4444&bg=F8FAFC');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Contrast checker');
+    const fixBtn = page.getByRole('button', { name: 'Fix it' });
+    await expect(fixBtn).toBeVisible();
+    await fixBtn.click();
+    await expect(fixBtn).toHaveCount(0);
+    await expect(page.getByText('Normal text AA (4.5:1)')).toBeVisible();
+  });
+
+  test('Converter parses CSS color names and shows nearest families + scales', async ({ page }) => {
+    await page.goto('/convert');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Color converter');
+    const input = page.getByLabel('Color input');
+    await input.fill('rebeccapurple');
+    await expect(page).toHaveURL(/c=663399/);
+    await expect(page.getByRole('heading', { name: 'Nearest families' })).toBeVisible();
+  });
+});

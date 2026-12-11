@@ -3,6 +3,9 @@ const ROUTE_IMPORTERS = {
   '/colors': () => import('../pages/ColorsPage'),
   '/packs': () => import('../pages/PacksPage'),
   '/studio': () => import('../pages/StudioPage'),
+  '/generate': () => import('../pages/GeneratePage'),
+  '/contrast': () => import('../pages/ContrastPage'),
+  '/convert': () => import('../pages/ConvertPage'),
   '/saved': () => import('../pages/SavedPage'),
 };
 
