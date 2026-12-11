@@ -2,44 +2,24 @@ import { Suspense, lazy } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { prefetchRoute } from '../lib/routePrefetch';
 
-const GeneratePage = lazy(() => import('./GeneratePage'));
-const ImagePalettePage = lazy(() => import('./ImagePalettePage'));
-const GradientPage = lazy(() => import('./GradientPage'));
 const ContrastPage = lazy(() => import('./ContrastPage'));
+const ImagePalettePage = lazy(() => import('./ImagePalettePage'));
+const GeneratePage = lazy(() => import('./GeneratePage'));
+const GradientPage = lazy(() => import('./GradientPage'));
+const CvdToolPage = lazy(() => import('./CvdToolPage'));
+const ShadesToolPage = lazy(() => import('./ShadesToolPage'));
 const ConvertPage = lazy(() => import('./ConvertPage'));
-const DoctorPage = lazy(() => import('./DoctorPage'));
+const CompareToolPage = lazy(() => import('./CompareToolPage'));
 
 const TABS = [
-  {
-    id: 'generate',
-    label: 'Generate',
-    why: 'Harmony modes lock perceptual lightness and chroma in OKLCH so generated roles stay balanced instead of clashing.',
-  },
-  {
-    id: 'image',
-    label: 'Image',
-    why: 'K-means clustering in a browser worker extracts dominant colors locally without uploading your photo.',
-  },
-  {
-    id: 'gradient',
-    label: 'Gradient',
-    why: 'Interpolating stops in OKLCH avoids the grey dead zone that sRGB gradients produce between complementary hues.',
-  },
-  {
-    id: 'contrast',
-    label: 'Contrast',
-    why: 'WCAG ratio measures luminance ratio while APCA Lc predicts perceived readability across font weights and sizes.',
-  },
-  {
-    id: 'convert',
-    label: 'Convert',
-    why: 'OKLCH separates hue (H), chroma (C), and lightness (L) so adjusting brightness does not shift perceived hue.',
-  },
-  {
-    id: 'doctor',
-    label: 'Doctor',
-    why: 'Auditing OKLab distance flags near-duplicate swatches and pairs that fail text contrast before shipping.',
-  },
+  { id: 'contrast', label: 'Contrast', why: 'WCAG ratio measures luminance ratio while APCA Lc predicts readability across font weights.' },
+  { id: 'image', label: 'Image', why: 'K-means clustering in a browser worker extracts dominant colors locally without uploading your photo.' },
+  { id: 'generate', label: 'Generate', why: 'Harmony modes lock perceptual lightness and chroma in OKLCH so generated roles stay balanced.' },
+  { id: 'gradient', label: 'Gradient', why: 'Interpolating stops in OKLCH avoids the grey dead zone that sRGB gradients produce between complementary hues.' },
+  { id: 'cvd', label: 'Color blindness', why: 'Simulate protanopia, deuteranopia, tritanopia, and achromatopsia side by side before shipping.' },
+  { id: 'shades', label: 'Shades & tints', why: 'Generate an 11-step UI scale from 50 to 950 anchored to your exact brand hex.' },
+  { id: 'convert', label: 'Convert', why: 'Convert between HEX, RGB, HSL, OKLCH, CMYK, and LAB with nearest named and catalog colors.' },
+  { id: 'compare', label: 'Compare', why: 'Measure perceptual OKLab deltaE, contrast ratio, and hue separation between two colors.' },
 ];
 
 function ToolFallback() {
@@ -55,15 +35,15 @@ function ToolFallback() {
 
 export default function ToolsPage() {
   const { tab } = useParams();
-  const activeTab = tab || 'generate';
+  const activeTab = tab || 'contrast';
   const current = TABS.find((item) => item.id === activeTab);
 
   if (!current) {
-    return <Navigate to="/tools/generate" replace />;
+    return <Navigate to="/tools/contrast" replace />;
   }
 
   return (
-    <div className="mx-auto w-full max-w-[1440px] space-y-3 px-3 py-3 sm:px-5">
+    <div className="mx-auto w-full max-w-[1440px] space-y-4 px-4 py-6 sm:px-6 lg:px-8">
       <header className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-surface px-4 py-3">
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="font-display text-2xl font-medium tracking-tight text-ink">Tools</h1>
@@ -89,7 +69,7 @@ export default function ToolsPage() {
           </nav>
         </div>
 
-        <details className="group text-xs text-ink-muted">
+        <details className="text-xs text-ink-muted">
           <summary className="inline-flex min-h-10 cursor-pointer list-none items-center rounded-control border border-line bg-surface-2 px-3 font-mono text-xs font-medium text-ink focus-ring">
             Why?
           </summary>
@@ -100,12 +80,14 @@ export default function ToolsPage() {
       </header>
 
       <Suspense fallback={<ToolFallback />}>
-        {activeTab === 'generate' && <GeneratePage embedded />}
-        {activeTab === 'image' && <ImagePalettePage embedded />}
-        {activeTab === 'gradient' && <GradientPage embedded />}
         {activeTab === 'contrast' && <ContrastPage embedded />}
+        {activeTab === 'image' && <ImagePalettePage embedded />}
+        {activeTab === 'generate' && <GeneratePage embedded />}
+        {activeTab === 'gradient' && <GradientPage embedded />}
+        {activeTab === 'cvd' && <CvdToolPage embedded />}
+        {activeTab === 'shades' && <ShadesToolPage embedded />}
         {activeTab === 'convert' && <ConvertPage embedded />}
-        {activeTab === 'doctor' && <DoctorPage embedded />}
+        {activeTab === 'compare' && <CompareToolPage embedded />}
       </Suspense>
     </div>
   );

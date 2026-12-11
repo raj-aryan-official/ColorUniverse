@@ -7,11 +7,13 @@ import {
   encodePaletteParam,
   findSimilarCvdPairs,
   generateHarmonyPalette,
+  hexToCmyk,
+  hexToLab,
   parseAnyColor,
   simulateCvdHex,
 } from '../src/lib/colorTools.js';
 import { formatExportCode } from '../src/lib/styleGuideExport.js';
-import { deriveRoles } from '../src/lib/color.js';
+import { contrastRatio, deriveRoles, oklabDistance } from '../src/lib/color.js';
 import { FESTIVE_PACKS, enrichPack, getPackOfTheWeek } from '../src/lib/packMetadata.js';
 
 describe('Color Tools Engine (Part 2)', () => {
@@ -65,5 +67,15 @@ describe('Color Tools Engine (Part 2)', () => {
     expect(typeof enriched.passesAA).toBe('boolean');
     expect(FESTIVE_PACKS.length).toBeGreaterThanOrEqual(6);
     expect(getPackOfTheWeek(FESTIVE_PACKS)).toBeTruthy();
+  });
+
+  it('computes accurate contrast, CMYK, LAB, and OKLab deltaE against known reference values', () => {
+    expect(contrastRatio('#000000', '#FFFFFF')).toBeCloseTo(21, 1);
+    expect(hexToCmyk('#FF0000')).toEqual({ c: 0, m: 100, y: 100, k: 0 });
+    expect(hexToCmyk('#000000')).toEqual({ c: 0, m: 0, y: 0, k: 100 });
+    const whiteLab = hexToLab('#FFFFFF');
+    expect(whiteLab.l).toBeCloseTo(100, 0);
+    expect(oklabDistance('#FFFFFF', '#FFFFFF')).toBe(0);
+    expect(oklabDistance('#000000', '#FFFFFF')).toBeCloseTo(1, 1);
   });
 });

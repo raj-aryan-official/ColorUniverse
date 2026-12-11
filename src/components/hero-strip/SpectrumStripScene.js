@@ -81,26 +81,25 @@ export function createSpectrumStripScene({
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-  camera.position.set(0, 0, isMobile ? 27.5 : 18.5);
+  camera.position.set(0, 0, isMobile ? 28.5 : 19.5);
 
   const group = new THREE.Group();
   scene.add(group);
 
-  const bgHex = initialTheme === 'dark' ? '#0B0B0F' : '#F6F4EE';
-  const borderColor = new THREE.Color(initialTheme === 'dark' ? '#EDEAE2' : '#14130F');
-  const { texture: atlasTex, uvOffsets } = buildStripAtlas(
+  let { texture: atlasTex, uvOffsets } = buildStripAtlas(
     THREE,
     items,
-    bgHex,
+    initialTheme,
     renderer.capabilities.getMaxAnisotropy(),
   );
 
   const loopCount = items.length;
   const tailCount = 5;
   const totalCount = loopCount + tailCount;
-  const lut = buildLemniscateLUT(512, isMobile ? 8.2 : 10.6, 1.6);
+  const lut = buildLemniscateLUT(512, isMobile ? 9.2 : 11.8, 1.65);
 
   // Thin strip base ribbon connecting frames
+  const borderColor = new THREE.Color(initialTheme === 'dark' ? '#EDEAE2' : '#14130F');
   const ribbonPts = [];
   for (let i = 0; i <= 180; i += 1) {
     const s = lut.sampleAtArc(i / 180);
@@ -111,7 +110,7 @@ export function createSpectrumStripScene({
   const ribbonLine = new THREE.LineLoop(ribbonGeo, ribbonMat);
   group.add(ribbonLine);
 
-  const frameGeo = new THREE.PlaneGeometry(isMobile ? 1.55 : 1.42, isMobile ? 2.06 : 1.89);
+  const frameGeo = new THREE.PlaneGeometry(isMobile ? 1.48 : 1.32, isMobile ? 1.97 : 1.76);
   const uvAttr = new Float32Array(totalCount * 4);
   const opAttr = new Float32Array(totalCount);
 
@@ -188,7 +187,7 @@ export function createSpectrumStripScene({
 
   const raycaster = new THREE.Raycaster();
   const tmpProj = new THREE.Vector3();
-  const singleGeo = new THREE.PlaneGeometry(isMobile ? 1.55 : 1.42, isMobile ? 2.06 : 1.89);
+  const singleGeo = new THREE.PlaneGeometry(isMobile ? 1.48 : 1.32, isMobile ? 1.97 : 1.76);
   const probeMesh = new THREE.Mesh(singleGeo);
 
   const findHoveredInstance = () => {
@@ -221,6 +220,11 @@ export function createSpectrumStripScene({
 
   const dom = renderer.domElement;
   const onPointerDown = (e) => {
+    const rect = dom.getBoundingClientRect();
+    lastMouseNDC.set(
+      ((e.clientX - rect.left) / rect.width) * 2 - 1,
+      -((e.clientY - rect.top) / rect.height) * 2 + 1,
+    );
     dragging = true;
     dragMoved = false;
     lastPointerX = e.clientX;
@@ -247,9 +251,17 @@ export function createSpectrumStripScene({
     }
     lastPointerX = e.clientX;
   };
-  const onPointerUp = () => {
-    if (dragging && !dragMoved && hoveredIdx >= 0) {
-      onSelect?.(items[hoveredIdx % loopCount]);
+  const onPointerUp = (e) => {
+    if (dragging && !dragMoved) {
+      const rect = dom.getBoundingClientRect();
+      lastMouseNDC.set(
+        ((e.clientX - rect.left) / rect.width) * 2 - 1,
+        -((e.clientY - rect.top) / rect.height) * 2 + 1,
+      );
+      const hitIdx = hoveredIdx >= 0 ? hoveredIdx : findHoveredInstance();
+      if (hitIdx >= 0) {
+        onSelect?.(items[hitIdx % loopCount]);
+      }
     }
     dragging = false;
   };
@@ -366,6 +378,10 @@ export function createSpectrumStripScene({
       borderColor.set(dark ? '#EDEAE2' : '#14130F');
       ribbonMat.color.copy(borderColor);
       frameMat.uniforms.uBorderColor.value.copy(borderColor);
+      const next = buildStripAtlas(THREE, items, nextTheme, renderer.capabilities.getMaxAnisotropy());
+      atlasTex.dispose();
+      atlasTex = next.texture;
+      frameMat.uniforms.uAtlas.value = atlasTex;
     },
     scrub(delta) {
       arcOffset += delta;

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import familiesData from '../data/familiesCatalog';
 import { formatColor, hexToOklch, oklchToHex, oklabDistance, readableOn } from '../lib/color';
-import { buildTintsShadesTones, parseAnyColor } from '../lib/colorTools';
+import { buildTintsShadesTones, hexToCmyk, hexToLab, parseAnyColor } from '../lib/colorTools';
 import { HueWheelSvg } from '../components/studio/HueWheelSvg';
 import { Oklch3DPicker } from '../components/studio/Oklch3DPicker';
 import { useAppStore } from '../store/useAppStore';
@@ -82,13 +82,22 @@ export default function ConvertPage({ embedded = false }) {
           </div>
 
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {['hex', 'rgb', 'hsl', 'oklch'].map((fmt) => {
-              const val = formatColor(hex, fmt);
+            {['hex', 'rgb', 'hsl', 'oklch', 'cmyk', 'lab'].map((fmt) => {
+              let val = '';
+              if (fmt === 'cmyk') {
+                const { c, m, y, k } = hexToCmyk(hex);
+                val = `cmyk(${c}% ${m}% ${y}% ${k}%)`;
+              } else if (fmt === 'lab') {
+                const { l, a, b } = hexToLab(hex);
+                val = `lab(${l} ${a} ${b})`;
+              } else {
+                val = formatColor(hex, fmt);
+              }
               return (
                 <button
                   key={fmt}
                   type="button"
-                  onClick={() => copyColorValue({ hex, label: fmt.toUpperCase(), formatOverride: fmt })}
+                  onClick={() => copyColorValue({ hex, label: fmt.toUpperCase(), formatOverride: fmt === 'cmyk' || fmt === 'lab' ? undefined : fmt })}
                   className="btn-motion rounded-control border border-line bg-surface-2 px-3 py-2 text-left focus-ring"
                 >
                   <span className="block font-mono text-xs uppercase text-ink-muted">{fmt}</span>

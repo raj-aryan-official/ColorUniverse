@@ -11,6 +11,7 @@ const ColorsPage = lazy(() => import('./pages/ColorsPage'));
 const SpacePage = lazy(() => import('./pages/SpacePage'));
 const FamilyPage = lazy(() => import('./pages/FamilyPage'));
 const PacksPage = lazy(() => import('./pages/PacksPage'));
+const PackDetailPage = lazy(() => import('./pages/PackDetailPage'));
 const StudioPage = lazy(() => import('./pages/StudioPage'));
 const ToolsPage = lazy(() => import('./pages/ToolsPage'));
 const SavedPage = lazy(() => import('./pages/SavedPage'));
@@ -51,6 +52,7 @@ function AppRoutes() {
               <Route path="/space" element={<SpacePage />} />
               <Route path="/colors/:slug" element={<FamilyPage />} />
               <Route path="/packs" element={<PacksPage />} />
+              <Route path="/packs/:slug" element={<PackDetailPage />} />
               <Route path="/studio" element={<StudioPage />} />
               <Route path="/tools" element={<ToolsPage />} />
               <Route path="/tools/:tab" element={<ToolsPage />} />

@@ -9,6 +9,7 @@ const ROUTE_META = [
   { match: /^\/space$/, title: '3D Space Explorer — Color Universe', desc: 'Explore 634 color families in 3D OKLCH cylinder, RGB cube, and HSL double cone.' },
   { match: /^\/colors\//, title: 'Color Family — Color Universe', desc: 'Inspect 11-step anchored OKLCH scale, 3D hue slice, and copyable formats.' },
   { match: /^\/packs$/, title: 'UI Packs — Color Universe', desc: 'Explore 477 contrast-checked UI palette packs across 12 product archetypes.' },
+  { match: /^\/packs\//, title: 'Pack Detail — Color Universe', desc: 'Inspect UI pack roles, 11-step scales, live preview, accessibility, and token exports.' },
   { match: /^\/studio/, title: 'Palette Studio — Color Universe', desc: 'Live OKLCH semantic role studio with hue wheel, contrast checker, and 3D preview.' },
   { match: /^\/tools/, title: 'Tools — Color Universe', desc: 'Generate palettes, extract colors from images, build OKLCH gradients, check contrast, convert formats, and audit palettes.' },
   { match: /^\/saved$/, title: 'Saved Palettes — Color Universe', desc: 'Manage saved custom palettes stored locally in your browser.' },

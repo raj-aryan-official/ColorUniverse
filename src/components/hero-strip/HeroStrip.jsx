@@ -19,19 +19,18 @@ export function HeroStrip({ onSelectPrimary }) {
 
   const items = useMemo(() => {
     const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-    return buildStripItems(isMobile ? 24 : 40);
+    return buildStripItems(isMobile ? 18 : 28);
   }, []);
 
   useEffect(() => {
     let active = true;
-    let instance = null;
     const el = mountRef.current;
     if (!el) return undefined;
 
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     import('./SpectrumStripScene').then(({ createSpectrumStripScene }) => {
       if (!active || !el) return;
-      instance = createSpectrumStripScene({
+      sceneRef.current = createSpectrumStripScene({
         container: el,
         items,
         initialTheme: theme,
@@ -42,7 +41,6 @@ export function HeroStrip({ onSelectPrimary }) {
         },
         onWebGlError: () => setWebglFailed(true),
       });
-      sceneRef.current = instance;
     }).catch(() => setWebglFailed(true));
 
     return () => {
@@ -67,16 +65,18 @@ export function HeroStrip({ onSelectPrimary }) {
       }}
       className="relative flex min-h-[min(100svh,760px)] flex-col justify-between overflow-hidden bg-bg focus-ring"
     >
-      {/* Background Wordmark (real DOM text behind 3D strip) */}
-      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-3 text-center">
-        <h1
-          className="py-3 font-display font-medium tracking-[-0.03em] text-ink"
-          style={{ fontSize: 'clamp(4rem, 15.5vw, 15.5rem)', lineHeight: 1.16 }}
-        >
-          <span className="block md:inline">Color </span>
-          <span className="block md:inline">Universe</span>
-        </h1>
-      </div>
+      {/* Two-line Wordmark with a clear horizontal band between "Color" (z-20 above strip) and "Universe" (z-0 behind strip) */}
+      <h1
+        className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-3 text-center font-display font-medium tracking-[-0.03em] text-ink"
+        style={{
+          fontSize: 'clamp(3.6rem, 13.5vw, 11.5rem)',
+          lineHeight: 1.06,
+          gap: 'clamp(130px, 24vh, 220px)',
+        }}
+      >
+        <span className="relative z-20 block py-1">Color</span>
+        <span className="relative z-0 block py-1">Universe</span>
+      </h1>
 
       {/* 3D Canvas or Static Fallback */}
       {webglFailed ? (
@@ -98,11 +98,10 @@ export function HeroStrip({ onSelectPrimary }) {
           ref={mountRef}
           role="img"
           aria-label="Interactive 3D figure-8 spectrum strip of colors and UI packs. Drag horizontally to scrub or use left and right arrow keys."
-          className="relative z-10 flex-1 min-h-[420px] w-full"
+          className="relative z-10 flex-1 min-h-[440px] w-full"
         />
       )}
 
-      {/* Visually hidden accessible frame links */}
       <nav aria-label="Spectrum strip frames" className="sr-only">
         {items.map((item, idx) => (
           <Link key={`${item.slug}-${idx}`} to={item.to}>
@@ -111,7 +110,6 @@ export function HeroStrip({ onSelectPrimary }) {
         ))}
       </nav>
 
-      {/* Bottom 120px fade into next section + tagline + hovered frame primary control */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[120px]"

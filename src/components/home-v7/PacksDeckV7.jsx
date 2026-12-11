@@ -130,7 +130,7 @@ export function PacksDeckV7() {
               key={pack.slug}
               className="rounded-[16px] border border-line bg-surface p-3.5 transition-shadow hover:shadow-sm"
             >
-              <Link to={`/studio?pack=${encodeURIComponent(pack.slug)}`} className="block space-y-3 focus-ring rounded">
+              <Link to={`/packs/${encodeURIComponent(pack.slug)}`} className="block space-y-3 focus-ring rounded">
                 <div className="tile-flip-stage">
                   <div className="tile-flip-inner h-44">
                     <div className="tile-flip-face absolute inset-0">
@@ -204,7 +204,7 @@ export function PacksDeckV7() {
                   opacity: 1 - offset * 0.12,
                 }}
               >
-                <Link to={`/studio?pack=${encodeURIComponent(pack.slug)}`} className="block space-y-2.5 focus-ring rounded">
+                <Link to={`/packs/${encodeURIComponent(pack.slug)}`} className="block space-y-2.5 focus-ring rounded">
                   <DashboardScreen
                     bg={r.bg}
                     surface={r.surface}

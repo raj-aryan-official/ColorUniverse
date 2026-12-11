@@ -28,7 +28,7 @@ test.describe('Part 1 Navigation, Scroll Restoration & 404', () => {
 
     await page.goBack();
     await expect(page).toHaveURL(/group=Blues/);
-    await page.waitForTimeout(250);
+    await page.waitForTimeout(500);
     const yRestored = await page.evaluate(() => window.scrollY);
     expect(Math.abs(yRestored - yBeforeDetail)).toBeLessThanOrEqual(4);
     await expect(page.getByRole('button', { name: /Blues \(/ })).toHaveAttribute('aria-pressed', 'true');

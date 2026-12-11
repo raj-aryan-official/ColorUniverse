@@ -1,6 +1,7 @@
 import { Suspense, lazy } from 'react';
 import PropTypes from 'prop-types';
 import { hexToOklch, isValidHex, oklchToHex } from '../../lib/color';
+import { useAppStore } from '../../store/useAppStore';
 import { HueWheelSvg } from './HueWheelSvg';
 import { Oklch3DPicker } from './Oklch3DPicker';
 
@@ -20,6 +21,7 @@ export function StudioSidebar({
   applySiteAccent,
   onToggleSiteAccent,
 }) {
+  const { copyFormat, setCopyFormat } = useAppStore();
   const oklch = hexToOklch(roles.primary);
   const secondaryHue = hexToOklch(roles.secondary).h;
   const accentHue = hexToOklch(roles.accent).h;
@@ -38,6 +40,25 @@ export function StudioSidebar({
       <Suspense fallback={<div className="h-44 w-full rounded-control border border-line bg-surface-2" />}>
         <StudioOrbCanvas roles={roles} />
       </Suspense>
+
+      <div className="space-y-1.5">
+        <span className="block font-mono text-xs text-ink-muted">Copy format</span>
+        <div role="group" aria-label="Studio copy format" className="grid grid-cols-4 gap-1 rounded-control border border-line bg-surface-2 p-1">
+          {['hex', 'rgb', 'hsl', 'oklch'].map((fmt) => (
+            <button
+              key={fmt}
+              type="button"
+              aria-pressed={copyFormat === fmt}
+              onClick={() => setCopyFormat(fmt)}
+              className={`min-h-9 rounded-[6px] font-mono text-xs font-medium focus-ring ${
+                copyFormat === fmt ? 'bg-ink text-bg' : 'text-ink-muted hover:text-ink'
+              }`}
+            >
+              {fmt.toUpperCase()}
+            </button>
+          ))}
+        </div>
+      </div>
 
       <label className="block space-y-1.5 text-xs">
         <span className="font-semibold text-ink">Primary HEX (3 or 6 digits)</span>

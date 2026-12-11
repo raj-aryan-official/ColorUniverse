@@ -7,7 +7,7 @@ const CELL_H = 340;
 const COLS = 8;
 const ATLAS_SIZE = 2048;
 
-export function buildStripItems(count = 40) {
+export function buildStripItems(count = 28) {
   const chromatic = familiesCatalog.families
     .filter((f) => f.group !== 'Neutrals')
     .map((f) => ({ ...f, hue: hexToOklch(f.hex).h || 0 }))
@@ -36,7 +36,7 @@ export function buildStripItems(count = 40) {
         name: pack.displayName || pack.name || pack.slug,
         hex: pack.primary,
         pack,
-        to: `/studio?pack=${encodeURIComponent(pack.slug)}`,
+        to: `/packs/${encodeURIComponent(pack.slug)}`,
       });
     }
   }
@@ -54,39 +54,52 @@ function drawNotches(ctx, x, y, bgHex) {
   }
 }
 
-function drawColorFrame(ctx, x, y, item, bgHex) {
+function drawColorFrame(ctx, x, y, item, bgHex, isDark) {
   ctx.fillStyle = item.hex;
   ctx.fillRect(x, y, CELL_W, CELL_H);
+
+  if (isDark) {
+    ctx.strokeStyle = 'rgba(237, 234, 226, 0.45)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(x + 3, y + 3, CELL_W - 6, CELL_H - 6);
+  }
 
   drawNotches(ctx, x, y, bgHex);
 
   const fg = readableOn(item.hex);
   ctx.fillStyle = fg;
-  ctx.font = '500 26px Georgia, serif';
+  ctx.font = '500 28px Georgia, serif';
   ctx.textBaseline = 'bottom';
   ctx.fillText(item.name.slice(0, 14), x + 18, y + CELL_H - 76);
 
-  ctx.font = '600 18px monospace';
-  ctx.fillText(item.hex, x + 18, y + CELL_H - 48);
+  ctx.font = '600 20px monospace';
+  ctx.fillText(item.hex, x + 18, y + CELL_H - 46);
 
   const scale = anchoredScale(item.hex);
   const steps = [scale[1], scale[3], scale[5], scale[7], scale[9]];
   const stepW = (CELL_W - 36) / 5;
   steps.forEach((s, idx) => {
     ctx.fillStyle = s.hex;
-    ctx.fillRect(x + 18 + idx * stepW, y + CELL_H - 36, stepW - 2, 12);
+    ctx.fillRect(x + 18 + idx * stepW, y + CELL_H - 34, stepW - 2, 12);
   });
 }
 
-function drawPackFrame(ctx, x, y, item, bgHex) {
+function drawPackFrame(ctx, x, y, item, bgHex, isDark) {
   const r = item.pack.bg && item.pack.surface ? item.pack : deriveRoles(item.hex);
-  ctx.fillStyle = r.bg;
+  const baseBg = r.bg || (isDark ? '#1A1A22' : '#FFFFFF');
+  ctx.fillStyle = baseBg;
   ctx.fillRect(x, y, CELL_W, CELL_H);
+
+  if (isDark) {
+    ctx.strokeStyle = 'rgba(237, 234, 226, 0.55)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(x + 3, y + 3, CELL_W - 6, CELL_H - 6);
+  }
 
   drawNotches(ctx, x, y, bgHex);
 
-  ctx.fillStyle = r.surface;
-  ctx.fillRect(x + 18, y + 34, CELL_W - 36, 170);
+  ctx.fillStyle = r.surface || '#F6F4EE';
+  ctx.fillRect(x + 18, y + 34, CELL_W - 36, 168);
 
   ctx.fillStyle = r.primary;
   ctx.fillRect(x + 30, y + 48, 72, 14);
@@ -96,19 +109,22 @@ function drawPackFrame(ctx, x, y, item, bgHex) {
   const bars = [44, 78, 58, 92, 68];
   bars.forEach((h, i) => {
     ctx.fillStyle = i === 3 ? r.accent : r.primary;
-    ctx.fillRect(x + 30 + i * 38, y + 178 - h, 24, h);
+    ctx.fillRect(x + 30 + i * 38, y + 176 - h, 24, h);
   });
 
-  ctx.fillStyle = r.text;
-  ctx.font = '500 22px Georgia, serif';
+  const labelInk = readableOn(baseBg);
+  ctx.fillStyle = labelInk;
+  ctx.font = '500 24px Georgia, serif';
   ctx.textBaseline = 'bottom';
   ctx.fillText(item.name.slice(0, 15), x + 18, y + CELL_H - 64);
 
-  ctx.font = '600 16px monospace';
-  ctx.fillText(r.primary, x + 18, y + CELL_H - 36);
+  ctx.font = '600 18px monospace';
+  ctx.fillText(r.primary, x + 18, y + CELL_H - 34);
 }
 
-export function buildStripAtlas(THREE, items, bgHex = '#F6F4EE', maxAniso = 4) {
+export function buildStripAtlas(THREE, items, theme = 'light', maxAniso = 4) {
+  const isDark = theme === 'dark';
+  const bgHex = isDark ? '#0B0B0F' : '#F6F4EE';
   const canvas = document.createElement('canvas');
   canvas.width = ATLAS_SIZE;
   canvas.height = ATLAS_SIZE;
@@ -122,8 +138,8 @@ export function buildStripAtlas(THREE, items, bgHex = '#F6F4EE', maxAniso = 4) {
     const row = Math.floor(idx / COLS);
     const x = col * CELL_W;
     const y = row * CELL_H;
-    if (item.kind === 'color') drawColorFrame(ctx, x, y, item, bgHex);
-    else drawPackFrame(ctx, x, y, item, bgHex);
+    if (item.kind === 'color') drawColorFrame(ctx, x, y, item, bgHex, isDark);
+    else drawPackFrame(ctx, x, y, item, bgHex, isDark);
 
     const u0 = x / ATLAS_SIZE;
     const v0 = 1 - (y + CELL_H) / ATLAS_SIZE;

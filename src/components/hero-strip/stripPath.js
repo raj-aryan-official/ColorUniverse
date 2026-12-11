@@ -1,4 +1,4 @@
-export function buildLemniscateLUT(samples = 512, a = 10.5, d = 1.55) {
+export function buildLemniscateLUT(samples = 512, a = 11.8, d = 1.65) {
   const pts = [];
   const cumLen = [0];
   let total = 0;
@@ -8,7 +8,8 @@ export function buildLemniscateLUT(samples = 512, a = 10.5, d = 1.55) {
     const c = Math.cos(t);
     const denom = 1 + s * s;
     const x = (a * c) / denom;
-    const y = (a * 0.52 * s * c) / denom;
+    // Keep vertical spread compact so the strip flows cleanly inside the horizontal band between "Color" and "Universe"
+    const y = (a * 0.25 * s * c) / denom;
     const z = d * Math.sin(2 * t);
     return [x, y, z];
   };
@@ -65,13 +66,12 @@ export function buildLemniscateLUT(samples = 512, a = 10.5, d = 1.55) {
   };
 
   const sampleTail = (idx) => {
-    // 5 frames forming a loose, twisted tail at the lower right
     const step = idx + 1;
     return {
-      pos: [a * 0.62 + step * 1.15, -a * 0.24 - step * 0.42, -0.8 - step * 0.35],
-      tangent: [0.85, -0.35, -0.25],
+      pos: [a * 0.62 + step * 1.15, -a * 0.14 - step * 0.32, -0.8 - step * 0.35],
+      tangent: [0.85, -0.28, -0.25],
       roll: 0.45 + step * 0.28,
-      scale: 0.88 - step * 0.04,
+      scale: 0.86 - step * 0.04,
       opacity: Math.max(0.7, 0.94 - step * 0.05),
     };
   };

@@ -1,8 +1,9 @@
-import { clampChroma, formatHex, oklch, parse } from 'culori';
+import { clampChroma, converter, formatHex, oklch, parse } from 'culori';
 import {
   contrastRatio,
   findNearestPassingLightness,
   hexToOklch,
+  hexToRgb,
   lerpOklchHex,
   normalizeHex,
   oklabDistance,
@@ -205,6 +206,28 @@ export function computeFixSuggestion(fgHex, bgHex, targetRatio = 4.5) {
     afterRatio: contrastRatio(fixedFg, bgHex),
     fixedFg,
     readable: readableOn(bgHex),
+  };
+}
+
+export function hexToCmyk(hex) {
+  const { r, g, b } = hexToRgb(hex);
+  const rn = r / 255;
+  const gn = g / 255;
+  const bn = b / 255;
+  const k = 1 - Math.max(rn, gn, bn);
+  if (k >= 1 - 1e-6) return { c: 0, m: 0, y: 0, k: 100 };
+  const c = Math.round(((1 - rn - k) / (1 - k)) * 100);
+  const m = Math.round(((1 - gn - k) / (1 - k)) * 100);
+  const y = Math.round(((1 - bn - k) / (1 - k)) * 100);
+  return { c, m, y, k: Math.round(k * 100) };
+}
+
+export function hexToLab(hex) {
+  const lab = converter('lab')(hex) || { l: 0, a: 0, b: 0 };
+  return {
+    l: Number(lab.l.toFixed(1)),
+    a: Number(lab.a.toFixed(1)),
+    b: Number(lab.b.toFixed(1)),
   };
 }
 

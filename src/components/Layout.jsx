@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { Logo } from './Logo';
 import { ThemeSwitch } from './ThemeSwitch';
@@ -8,19 +8,36 @@ import { CompareTray } from './CompareTray';
 import { ShortcutSheet } from './ShortcutSheet';
 import { useAppStore } from '../store/useAppStore';
 import { prefetchRoute } from '../lib/routePrefetch';
+import familiesCatalog from '../data/familiesCatalog';
 
 const PRIMARY_LINKS = [
   { to: '/colors', label: 'Colors' },
   { to: '/packs', label: 'Packs' },
+  { to: '/tools', label: 'Tools' },
   { to: '/studio', label: 'Studio' },
 ];
 
-const FORMATS = ['hex', 'rgb', 'hsl', 'oklch'];
+const VIVID_HEXES = familiesCatalog.families.filter((f) => f.group !== 'Neutrals').map((f) => f.hex);
 
 export function Layout({ children }) {
-  const { theme, toggleTheme, toast, copyFormat, setCopyFormat } = useAppStore();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { theme, toggleTheme, toast } = useAppStore();
   const [offline, setOffline] = useState(() => (typeof navigator !== 'undefined' ? !navigator.onLine : false));
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
 
   useEffect(() => {
     const onOffline = () => setOffline(true);
@@ -32,6 +49,12 @@ export function Layout({ children }) {
       window.removeEventListener('online', onOnline);
     };
   }, []);
+
+  const handleStartWithColor = () => {
+    const pick = VIVID_HEXES[Math.floor(Math.random() * VIVID_HEXES.length)] || '#2F45D9';
+    setMenuOpen(false);
+    navigate(`/studio?p=${encodeURIComponent(pick.replace('#', ''))}`);
+  };
 
   return (
     <div className="flex min-h-screen flex-col bg-bg text-ink">
@@ -58,8 +81,8 @@ export function Layout({ children }) {
                   onMouseEnter={() => prefetchRoute(item.to)}
                   onFocus={() => prefetchRoute(item.to)}
                   className={({ isActive }) =>
-                    `nav-link-line rounded text-sm transition-colors focus-ring ${
-                      isActive ? 'font-semibold text-ink' : 'font-medium text-ink-muted hover:text-ink'
+                    `rounded text-sm transition-colors focus-ring ${
+                      isActive ? 'font-semibold text-ink underline underline-offset-8 decoration-2' : 'font-medium text-ink-muted hover:text-ink'
                     }`
                   }
                 >
@@ -69,37 +92,15 @@ export function Layout({ children }) {
             </nav>
 
             <div className="flex items-center gap-2">
-              <div
-                role="group"
-                aria-label="Copy format"
-                className="hidden items-center rounded-chip border border-line bg-surface-2 p-0.5 lg:inline-flex"
-              >
-                {FORMATS.map((fmt) => {
-                  const active = copyFormat === fmt;
-                  return (
-                    <button
-                      key={fmt}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setCopyFormat(fmt)}
-                      className={`rounded-chip px-2 py-1 font-mono text-xs font-medium transition-colors focus-ring ${
-                        active ? 'bg-ink text-bg' : 'text-ink-muted hover:text-ink'
-                      }`}
-                    >
-                      {fmt.toUpperCase()}
-                    </button>
-                  );
-                })}
-              </div>
-
               <ThemeSwitch theme={theme} onToggle={toggleTheme} />
 
-              <Link
-                to="/studio"
+              <button
+                type="button"
+                onClick={handleStartWithColor}
                 className="hidden min-h-10 items-center rounded-full bg-ink px-4 text-xs font-semibold text-bg focus-ring md:inline-flex"
               >
-                Open studio
-              </Link>
+                Start with a color
+              </button>
 
               <button
                 type="button"
@@ -116,7 +117,7 @@ export function Layout({ children }) {
           {menuOpen && (
             <div className="rounded-b-[20px] border-t border-line bg-surface px-4 py-4 md:hidden">
               <nav aria-label="Mobile navigation" className="grid grid-cols-2 gap-2">
-                {[...PRIMARY_LINKS, { to: '/tools', label: 'Tools' }, { to: '/space', label: 'Space' }, { to: '/saved', label: 'Saved' }].map((item) => (
+                {PRIMARY_LINKS.map((item) => (
                   <Link
                     key={item.to}
                     to={item.to}
@@ -127,24 +128,13 @@ export function Layout({ children }) {
                   </Link>
                 ))}
               </nav>
-              <div role="group" aria-label="Copy format mobile" className="mt-3 grid grid-cols-4 gap-2">
-                {FORMATS.map((fmt) => {
-                  const active = copyFormat === fmt;
-                  return (
-                    <button
-                      key={fmt}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setCopyFormat(fmt)}
-                      className={`min-h-11 rounded-control border font-mono text-xs font-semibold focus-ring ${
-                        active ? 'border-ink bg-ink text-bg' : 'border-line bg-surface-2 text-ink'
-                      }`}
-                    >
-                      {fmt.toUpperCase()}
-                    </button>
-                  );
-                })}
-              </div>
+              <button
+                type="button"
+                onClick={handleStartWithColor}
+                className="mt-3 min-h-11 w-full rounded-full bg-ink px-4 text-xs font-semibold text-bg focus-ring"
+              >
+                Start with a color
+              </button>
             </div>
           )}
         </header>
@@ -160,47 +150,22 @@ export function Layout({ children }) {
       </main>
 
       <footer className="mt-8 overflow-hidden border-t border-line bg-surface lg:mt-12">
-        <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-8 px-4 pt-10 text-xs text-ink-muted sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
-          <div className="space-y-2">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-4 px-4 pt-8 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center gap-4">
             <Logo showWordmark />
-            <p>634 unique colors, de-duplicated from 719 source entries.</p>
+            <span>© Color Universe</span>
           </div>
-          <div className="space-y-2">
-            <p className="font-semibold text-ink">Explore</p>
-            <ul className="space-y-1.5">
-              <li><Link to="/colors" className="hover:underline focus-ring rounded">Colors</Link></li>
-              <li><Link to="/packs" className="hover:underline focus-ring rounded">Packs</Link></li>
-              <li><Link to="/space" className="hover:underline focus-ring rounded">Space</Link></li>
-            </ul>
-          </div>
-          <div className="space-y-2">
-            <p className="font-semibold text-ink">Tools</p>
-            <ul className="space-y-1.5">
-              <li><Link to="/studio" className="hover:underline focus-ring rounded">Studio</Link></li>
-              <li><Link to="/tools/generate" className="hover:underline focus-ring rounded">Generate</Link></li>
-              <li><Link to="/tools/contrast" className="hover:underline focus-ring rounded">Contrast</Link></li>
-              <li><Link to="/tools/doctor" className="hover:underline focus-ring rounded">Doctor</Link></li>
-            </ul>
-          </div>
-          <div className="space-y-2">
-            <p className="font-semibold text-ink">About</p>
-            <ul className="space-y-1.5">
-              <li><Link to="/saved" className="hover:underline focus-ring rounded">Saved</Link></li>
-              <li>
-                <a
-                  href="https://github.com/raj-aryan-official/ColorUniverse"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="underline hover:text-ink focus-ring rounded"
-                >
-                  Made by Raj Aryan
-                </a>
-              </li>
-            </ul>
-          </div>
+
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-5">
+            {PRIMARY_LINKS.map((item) => (
+              <Link key={item.to} to={item.to} className="hover:text-ink hover:underline focus-ring rounded">
+                {item.label}
+              </Link>
+            ))}
+          </nav>
         </div>
 
-        <div aria-hidden="true" className="mt-8 w-full overflow-hidden px-2">
+        <div aria-hidden="true" className="mt-6 w-full overflow-hidden px-2">
           <p
             className="wordmark-bleed select-none whitespace-nowrap text-center font-display font-medium leading-[0.82] tracking-[-0.04em] text-transparent"
             style={{

@@ -166,7 +166,7 @@ export default function PacksPage() {
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         {packOfWeek && (
           <Link
-            to={`/studio?pack=${packOfWeek.slug}`}
+            to={`/packs/${packOfWeek.slug}`}
             className="flex flex-col justify-between rounded-card border border-line p-5 lg:col-span-4 focus-ring"
             style={{ backgroundColor: packOfWeek.primary, color: readableOn(packOfWeek.primary) }}
           >
@@ -232,7 +232,7 @@ export default function PacksPage() {
                   <div className="flex flex-1 flex-col justify-between gap-3 p-4">
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <Link to={`/studio?pack=${pack.slug}`} className="font-display text-xl font-bold text-ink hover:underline focus-ring rounded">
+                        <Link to={`/packs/${pack.slug}`} className="font-display text-xl font-bold text-ink hover:underline focus-ring rounded">
                           {pack.name}
                         </Link>
                         <div className="flex items-center gap-1 font-mono text-xs">
