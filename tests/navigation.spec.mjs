@@ -9,6 +9,7 @@ test.describe('Part 1 Navigation, Scroll Restoration & 404', () => {
     await page.evaluate(() => window.scrollTo(0, 600));
     await page.getByRole('link', { name: 'Browse as list' }).click();
     await expect(page).toHaveURL(/\/colors/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('634 color families');
     await page.waitForTimeout(200);
     const yAfterNav = await page.evaluate(() => window.scrollY);
     expect(yAfterNav).toBe(0);

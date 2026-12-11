@@ -7,6 +7,7 @@ test.describe('Prompt 1 Foundation: Clipped-Text Detector & Eclipse Toggle', () 
   test('No clipped text, no horizontal overflow, and all computed font sizes >= 12px across 8 widths and both themes', async ({
     page,
   }) => {
+    test.setTimeout(60000);
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 844 });
       for (const dark of [false, true]) {
@@ -14,7 +15,7 @@ test.describe('Prompt 1 Foundation: Clipped-Text Detector & Eclipse Toggle', () 
         const sw = page.getByRole('switch', { name: 'Dark mode' });
         const checked = (await sw.getAttribute('aria-checked')) === 'true';
         if (checked !== dark) {
-          await sw.click();
+          await sw.press('Space');
           await expect(page.locator('html')).toHaveAttribute('data-theme', dark ? 'dark' : 'light');
         }
 

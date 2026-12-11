@@ -63,7 +63,7 @@ export function ColorOfTheDay() {
           ))}
         </div>
 
-        <div className="grid grid-cols-11 gap-1" aria-label="Color of the day 11-step scale">
+        <div className="grid grid-cols-6 gap-1 sm:grid-cols-11" aria-label="Color of the day 11-step scale">
           {scale.map((step) => (
             <button
               key={step.step}

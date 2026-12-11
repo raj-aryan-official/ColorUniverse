@@ -93,7 +93,7 @@ export default function PacksPage() {
             onChange={(e) => updateParam('q', e.target.value, '')}
             placeholder="Search name, tag, #HEX..."
             aria-label="Search UI packs"
-            className="h-10 w-56 rounded-control border border-line bg-surface px-3 text-sm text-ink focus-ring"
+            className="h-10 w-full rounded-control border border-line bg-surface px-3 text-sm text-ink focus-ring sm:w-56"
           />
           <select
             value={useCase}
@@ -181,7 +181,7 @@ export default function PacksPage() {
           <p className="font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted">
             Festive &amp; seasonal packs
           </p>
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
             {FESTIVE_PACKS.map((fp) => (
               <Link
                 key={fp.slug}

@@ -28,7 +28,8 @@ export function createOkLchScene({
     return { updateTheme: () => {}, updateGroup: () => {}, updateStory: () => {}, dispose: () => {} };
   }
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const maxDpr = window.innerWidth < 768 ? 1.5 : 2;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
   renderer.setClearColor(0x000000, 0);
   renderer.domElement.style.display = 'block';
   renderer.domElement.style.width = '100%';

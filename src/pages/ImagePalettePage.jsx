@@ -108,6 +108,10 @@ export default function ImagePalettePage() {
             <span>Choose image</span>
             <input type="file" accept="image/*" onChange={(e) => handleFile(e.target.files?.[0])} className="sr-only" />
           </label>
+          <label className="btn-motion cursor-pointer rounded-control border border-line bg-surface px-3.5 py-2 text-xs font-semibold text-ink focus-within:ring-2 sm:hidden">
+            <span>Camera</span>
+            <input type="file" accept="image/*" capture="environment" onChange={(e) => handleFile(e.target.files?.[0])} className="sr-only" />
+          </label>
           <button
             type="button"
             onClick={drawSample}

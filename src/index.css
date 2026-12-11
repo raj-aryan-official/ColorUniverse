@@ -107,11 +107,17 @@
     line-gap-override: 0%;
   }
 
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   html {
     background-color: color-mix(in oklab, var(--ambient) 6%, var(--bg));
     color: var(--ink);
     font-family: 'Instrument Sans Variable', 'Instrument Sans Fallback', system-ui, sans-serif;
     line-height: 1.5;
+    overflow-x: clip;
     scrollbar-color: color-mix(in oklab, var(--ambient) 40%, var(--line-strong)) transparent;
     transition: background-color 400ms var(--ease-editorial);
     -webkit-font-smoothing: antialiased;

@@ -48,6 +48,13 @@ export function AppProvider({ children }) {
   const [compareList, setCompareList] = useState([]);
   const [recentCopies, setRecentCopies] = useState([]);
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [haptics, setHaptics] = useState(true);
+  const [density, setDensityState] = useState('comfortable');
+
+  const setDensity = useCallback((d) => {
+    setDensityState(d);
+    if (typeof document !== 'undefined') document.documentElement.dataset.density = d;
+  }, []);
 
   useEffect(() => {
     applyThemeDom(theme);
@@ -134,10 +141,13 @@ export function AppProvider({ children }) {
         // Fallback silently
       }
       setRecentCopies((prev) => [{ hex: clean, text }, ...prev.filter((c) => c.hex !== clean)].slice(0, 6));
+      if (haptics && typeof navigator !== 'undefined' && navigator.vibrate) {
+        navigator.vibrate(8);
+      }
       showToast({ hex: clean, text, label: label || clean });
       return text;
     },
-    [copyFormat, showToast],
+    [copyFormat, haptics, showToast],
   );
 
   const copyPlainText = useCallback(
@@ -191,6 +201,10 @@ export function AppProvider({ children }) {
       clearCompare,
       cmdOpen,
       setCmdOpen,
+      haptics,
+      setHaptics,
+      density,
+      setDensity,
     }),
     [
       theme,
@@ -212,6 +226,9 @@ export function AppProvider({ children }) {
       removeCompareColor,
       clearCompare,
       cmdOpen,
+      haptics,
+      density,
+      setDensity,
     ],
   );
 

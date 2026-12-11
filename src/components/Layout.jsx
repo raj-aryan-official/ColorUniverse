@@ -6,6 +6,8 @@ import { ThemeSwitch } from './ThemeSwitch';
 import { CommandPalette } from './CommandPalette';
 import { CompareTray } from './CompareTray';
 import { ShortcutSheet } from './ShortcutSheet';
+import { MobileTabBar } from './MobileTabBar';
+import { SettingsSheet } from './SettingsSheet';
 import { useAppStore } from '../store/useAppStore';
 import { prefetchRoute } from '../lib/routePrefetch';
 
@@ -35,6 +37,7 @@ const COPY_FORMATS = [
 export function Layout({ children }) {
   const { theme, toggleTheme, copyFormat, setCopyFormat, toast, setCmdOpen } = useAppStore();
   const [offline, setOffline] = useState(() => (typeof navigator !== 'undefined' ? !navigator.onLine : false));
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   useEffect(() => {
     const onOffline = () => setOffline(true);
@@ -93,6 +96,13 @@ export function Layout({ children }) {
               <span>Search</span>
               <kbd aria-hidden="true" className="font-mono text-xs text-ink">⌘K</kbd>
             </button>
+            <button
+              type="button"
+              onClick={() => setSettingsOpen(true)}
+              className="inline-flex h-9 items-center rounded-control border border-line bg-surface px-3 text-xs font-medium text-ink-muted hover:text-ink focus-ring"
+            >
+              Settings
+            </button>
             <label className="inline-flex h-9 items-center gap-1.5 rounded-control border border-line bg-surface px-2.5 text-xs text-ink-muted">
               <span>Format</span>
               <select
@@ -114,7 +124,7 @@ export function Layout({ children }) {
         </div>
       </header>
 
-      <main id="main" className="flex-1">
+      <main id="main" className="flex-1 overflow-x-clip pb-20 md:pb-0">
         {offline && (
           <div role="status" className="border-b border-line bg-surface-2 px-4 py-2 text-center text-xs font-medium text-ink">
             You are offline. Browsing still works.
@@ -158,6 +168,8 @@ export function Layout({ children }) {
       <CommandPalette />
       <CompareTray />
       <ShortcutSheet />
+      <MobileTabBar />
+      <SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} />
 
       {toast && (
         <div

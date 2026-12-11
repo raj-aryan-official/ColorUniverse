@@ -50,12 +50,16 @@ export function ScrollManager() {
       const raf = requestAnimationFrame(() => {
         window.scrollTo({ top: saved.y, left: saved.x, behavior: 'instant' });
       });
-      const timer = setTimeout(() => {
+      const timer1 = setTimeout(() => {
         window.scrollTo({ top: saved.y, left: saved.x, behavior: 'instant' });
       }, 150);
+      const timer2 = setTimeout(() => {
+        window.scrollTo({ top: saved.y, left: saved.x, behavior: 'instant' });
+      }, 320);
       return () => {
         cancelAnimationFrame(raf);
-        clearTimeout(timer);
+        clearTimeout(timer1);
+        clearTimeout(timer2);
       };
     }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
