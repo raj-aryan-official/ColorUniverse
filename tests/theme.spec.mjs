@@ -20,11 +20,11 @@ test.describe('Part 4 Light & Dark Mode Design Audit', () => {
       };
     });
     expect(lightTokens).toEqual({
-      bg: '#F6F4EE',
+      bg: '#F7F5EF',
       surface1: '#FFFFFF',
-      ink: '#14130F',
+      ink: '#16140F',
       accent: '#2F45D9',
-      meta: '#F6F4EE',
+      meta: '#F7F5EF',
       icon: '/favicon.svg',
     });
 
@@ -44,11 +44,11 @@ test.describe('Part 4 Light & Dark Mode Design Audit', () => {
     });
     expect(darkTokens).toEqual({
       theme: 'dark',
-      bg: '#0B0B0F',
-      surface1: '#121217',
-      ink: '#EDEAE2',
-      accent: '#8C9BFF',
-      meta: '#0B0B0F',
+      bg: '#0C0C10',
+      surface1: '#15151B',
+      ink: '#EEEBE3',
+      accent: '#93A2FF',
+      meta: '#0C0C10',
       icon: '/favicon-dark.svg',
     });
   });

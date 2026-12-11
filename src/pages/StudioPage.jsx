@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import uiPacks from '../data/packsCatalog';
 import { deriveRoles, isValidHex, normalizeHex } from '../lib/color';
 import { useAppStore } from '../store/useAppStore';
+import { setAmbientDom } from '../store/themePersistence';
 import { useCopiedState } from '../hooks/useCopiedState';
 import { StudioSidebar } from '../components/studio/StudioSidebar';
 import { StudioRoleRows } from '../components/studio/StudioRoleRows';
@@ -60,6 +61,8 @@ export default function StudioPage() {
     if (applySiteAccent) {
       setSiteAccent(roles.primary, true);
     }
+    setAmbientDom(roles.primary);
+    return () => setAmbientDom(null);
   }, [applySiteAccent, roles.primary, searchParams, setSearchParams, setSiteAccent]);
 
   const applyPrimary = (nextHex) => {

@@ -8,6 +8,8 @@ const ALLOWED_FONTS = new Set([
   'Instrument Sans Variable',
   'Instrument Sans Fallback',
   'JetBrains Mono Variable',
+  'Noto Sans Devanagari',
+  'Noto Serif Devanagari',
 ]);
 
 function walkSrc(dir, out = []) {

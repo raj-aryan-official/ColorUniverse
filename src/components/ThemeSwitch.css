@@ -1,145 +1,83 @@
-.ts-b {
-  position: relative;
-  display: inline-flex;
-  padding: 0;
-  border: 0;
+.eclipse-btn {
+  color: var(--ink);
   background: transparent;
+  border: 0;
   cursor: pointer;
 }
 
-.ts-t {
-  position: relative;
-  display: block;
-  width: 72px;
-  height: 36px;
+.eclipse-svg {
+  transition: transform 500ms cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+.eclipse-svg.is-dark {
+  transform: rotate(40deg);
+}
+
+.eclipse-disc,
+.eclipse-mask-circle {
+  transition:
+    cx 500ms cubic-bezier(0.65, 0, 0.25, 1),
+    cy 500ms cubic-bezier(0.65, 0, 0.25, 1),
+    r 500ms cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+.eclipse-ray {
+  transition:
+    transform 320ms cubic-bezier(0.65, 0, 0.25, 1),
+    opacity 320ms cubic-bezier(0.65, 0, 0.25, 1);
+  transform: scale(1);
+  opacity: 1;
+}
+
+.eclipse-svg.is-dark .eclipse-ray {
+  transform: scale(0);
+  opacity: 0;
+}
+
+.eclipse-star {
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 380ms ease 180ms, transform 380ms ease 180ms;
+}
+
+.eclipse-svg.is-dark .eclipse-star {
+  opacity: 0.9;
+  transform: scale(1);
+}
+
+.eclipse-ring {
+  position: absolute;
+  inset: 4px;
   border-radius: 9999px;
-  overflow: hidden;
-  border: 1px solid rgba(20, 19, 15, 0.14);
-}
-
-.ts-d,
-.ts-n {
-  position: absolute;
-  inset: 0;
-  transition: opacity 550ms cubic-bezier(.2, .8, .2, 1);
-}
-
-.ts-d {
-  background: linear-gradient(180deg, #58B4F5 0%, #8FD1FC 65%, #CBEAFF 100%);
-  opacity: 1;
-}
-
-.ts-n {
-  background: linear-gradient(180deg, #0D152C 0%, #1B2950 65%, #2B3E6E 100%);
+  border: 1px solid var(--line-strong);
   opacity: 0;
-}
-
-.ts-t[data-theme='dark'] .ts-d {
-  opacity: 0;
-}
-
-.ts-t[data-theme='dark'] .ts-n {
-  opacity: 1;
-}
-
-.ts-svg {
-  position: absolute;
-  inset: 0;
-  width: 72px;
-  height: 36px;
   pointer-events: none;
 }
 
-.ts-cd,
-.ts-cn {
-  transition: opacity 480ms cubic-bezier(.2, .8, .2, 1), transform 550ms cubic-bezier(.2, .8, .2, 1);
+.eclipse-ring-active {
+  animation: eclipse-pulse 450ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
 
-.ts-cn {
-  opacity: 0;
-  transform: translateY(4px);
-}
-
-.ts-t[data-theme='dark'] .ts-cd {
-  opacity: 0;
-  transform: translateY(4px);
-}
-
-.ts-t[data-theme='dark'] .ts-cn {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.ts-st {
-  opacity: 0;
-  transition: opacity 260ms ease;
-}
-
-.ts-t[data-theme='dark'] .ts-st {
-  opacity: 1;
-}
-
-.ts-t[data-theme='dark'] .ts-s1 { transition-delay: 70ms; }
-.ts-t[data-theme='dark'] .ts-s2 { transition-delay: 140ms; }
-.ts-t[data-theme='dark'] .ts-s3 { transition-delay: 210ms; }
-.ts-t[data-theme='dark'] .ts-s4 { transition-delay: 280ms; }
-.ts-t[data-theme='dark'] .ts-s5 { transition-delay: 350ms; }
-.ts-t[data-theme='dark'] .ts-s6 { transition-delay: 420ms; }
-.ts-t[data-theme='dark'] .ts-s7 { transition-delay: 490ms; }
-
-.ts-k {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 30px;
-  height: 30px;
-  transform: translateX(0);
-  transition: transform 600ms cubic-bezier(.68, -0.15, .27, 1.15);
-}
-
-.ts-t[data-theme='dark'] .ts-k {
-  transform: translateX(36px);
-}
-
-.ts-su,
-.ts-mo {
-  position: absolute;
-  inset: 0;
-  width: 30px;
-  height: 30px;
-  transition: opacity 420ms ease, transform 560ms cubic-bezier(.2, .8, .2, 1);
-}
-
-.ts-su {
-  opacity: 1;
-  transform: rotate(0deg);
-}
-
-.ts-mo {
-  opacity: 0;
-  transform: rotate(-90deg);
-}
-
-.ts-t[data-theme='dark'] .ts-su {
-  opacity: 0;
-  transform: rotate(90deg);
-}
-
-.ts-t[data-theme='dark'] .ts-mo {
-  opacity: 1;
-  transform: rotate(0deg);
+@keyframes eclipse-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ts-d,
-  .ts-n,
-  .ts-cd,
-  .ts-cn,
-  .ts-st,
-  .ts-k,
-  .ts-su,
-  .ts-mo {
-    transition-duration: 0ms !important;
-    transition-delay: 0ms !important;
+  .eclipse-svg,
+  .eclipse-disc,
+  .eclipse-mask-circle,
+  .eclipse-ray,
+  .eclipse-star {
+    transition-duration: 0.01ms !important;
+  }
+  .eclipse-ring-active {
+    animation: none !important;
   }
 }

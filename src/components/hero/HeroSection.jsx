@@ -94,16 +94,22 @@ export function HeroSection({ activeGroup, onSelectGroup }) {
         <h1
           className="font-display font-bold text-ink"
           style={{
-            fontSize: 'clamp(2.75rem, 10.5vw, 9.6rem)',
-            lineHeight: 0.93,
-            letterSpacing: '-0.045em',
+            fontSize: 'clamp(3.25rem, 9.5vw, 9.25rem)',
+            lineHeight: 1.04,
+            letterSpacing: '-0.025em',
           }}
         >
           {HEADLINE_WORDS.map((word, idx) => (
             <span key={word.text}>
               <span
-                className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom"
-                style={{ marginRight: idx === HEADLINE_WORDS.length - 1 ? 0 : '0.22em' }}
+                className="inline-block align-bottom"
+                style={{
+                  overflow: 'clip',
+                  overflowClipMargin: '0.2em',
+                  paddingBlock: '0.18em',
+                  marginBlock: '-0.18em',
+                  marginRight: idx === HEADLINE_WORDS.length - 1 ? 0 : '0.22em',
+                }}
               >
                 <motion.span
                   initial={reduceMotion ? false : { y: '108%', opacity: 0 }}
@@ -113,7 +119,7 @@ export function HeroSection({ activeGroup, onSelectGroup }) {
                     delay: reduceMotion ? 0 : idx * 0.09,
                     ease: [0.2, 0.8, 0.2, 1],
                   }}
-                  className={`inline-block ${word.accent ? 'italic' : ''}`}
+                  className={`inline-block ${word.accent ? 'italic px-[0.04em]' : ''}`}
                   style={
                     word.accent
                       ? {
@@ -138,13 +144,13 @@ export function HeroSection({ activeGroup, onSelectGroup }) {
         <div className="pointer-events-auto mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
             to="/colors"
-            className="btn-motion inline-flex h-11 items-center rounded-control bg-ink px-6 text-sm font-semibold text-bg focus-ring"
+            className="btn-motion inline-flex min-h-11 items-center rounded-control bg-ink px-6 py-2.5 text-sm font-semibold text-bg focus-ring"
           >
             Explore colors
           </Link>
           <Link
             to="/studio"
-            className="btn-motion inline-flex h-11 items-center rounded-control border border-line bg-surface px-6 text-sm font-semibold text-ink focus-ring"
+            className="btn-motion inline-flex min-h-11 items-center rounded-control border border-line bg-surface px-6 py-2.5 text-sm font-semibold text-ink focus-ring"
           >
             Open the studio
           </Link>

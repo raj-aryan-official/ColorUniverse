@@ -7,6 +7,7 @@ import { familyTransitionName, navigateWithViewTransition } from '../lib/viewTra
 import { prefetchRoute } from '../lib/routePrefetch';
 import { TiltCard } from '../components/MotionPrimitives';
 import { useAppStore } from '../store/useAppStore';
+import { setAmbientDom } from '../store/themePersistence';
 
 const GROUPS = [
   'All',
@@ -158,6 +159,12 @@ export default function ColorsPage() {
                   transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}
                 >
                   <TiltCard className="group relative rounded-card">
+                    <div
+                      onMouseEnter={() => setAmbientDom(fam.hex)}
+                      onMouseLeave={() => setAmbientDom(null)}
+                      onFocus={() => setAmbientDom(fam.hex)}
+                      onBlur={() => setAmbientDom(null)}
+                    >
                     <button
                       type="button"
                       onClick={() => toggleCompareColor({ hex: fam.hex, name: fam.name })}
@@ -200,6 +207,7 @@ export default function ColorsPage() {
                         ))}
                       </div>
                     </Link>
+                    </div>
                   </TiltCard>
                 </motion.div>
               );

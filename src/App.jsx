@@ -19,6 +19,7 @@ const ContrastPage = lazy(() => import('./pages/ContrastPage'));
 const ConvertPage = lazy(() => import('./pages/ConvertPage'));
 const LearnPage = lazy(() => import('./pages/LearnPage'));
 const SavedPage = lazy(() => import('./pages/SavedPage'));
+const DevTogglesPage = lazy(() => import('./pages/DevTogglesPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 function PageSkeleton() {
@@ -59,6 +60,7 @@ function AppRoutes() {
               <Route path="/learn" element={<LearnPage />} />
               <Route path="/learn/:topic" element={<LearnPage />} />
               <Route path="/saved" element={<SavedPage />} />
+              <Route path="/dev/toggles" element={<DevTogglesPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>
