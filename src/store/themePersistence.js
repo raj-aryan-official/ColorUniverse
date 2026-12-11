@@ -60,8 +60,6 @@ export function applyThemeDom(mode) {
   root.style.colorScheme = mode;
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', isDark ? '#0C0C10' : '#F7F5EF');
-  const icon = document.querySelector('link[rel="icon"]');
-  if (icon) icon.setAttribute('href', isDark ? '/favicon-dark.svg' : '/favicon.svg');
 }
 
 export function setAmbientDom(hex) {

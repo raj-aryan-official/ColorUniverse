@@ -49,7 +49,7 @@ test.describe('Part 4 Light & Dark Mode Design Audit', () => {
       ink: '#EEEBE3',
       accent: '#93A2FF',
       meta: '#0C0C10',
-      icon: '/favicon-dark.svg',
+      icon: '/favicon.svg',
     });
   });
 
