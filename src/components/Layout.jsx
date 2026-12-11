@@ -42,9 +42,9 @@ export function Layout({ children }) {
         Skip to main content
       </a>
 
-      <header className="sticky top-0 z-30 border-b border-line bg-bg">
-        <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-7">
+      <div className="sticky top-3 z-30 mx-auto w-full max-w-[1440px] px-3">
+        <header className="rounded-full border border-line bg-surface">
+          <div className="flex h-14 items-center justify-between gap-3 px-4 sm:px-5">
             <Link to="/" aria-label="Color Universe home" className="shrink-0 rounded-control focus-ring">
               <Logo showWordmark={false} className="min-[360px]:hidden" />
               <Logo showWordmark className="hidden min-[360px]:inline-flex" />
@@ -67,81 +67,88 @@ export function Layout({ children }) {
                 </NavLink>
               ))}
             </nav>
-          </div>
 
-          <div className="flex items-center gap-2.5">
-            <div
-              role="group"
-              aria-label="Copy format"
-              className="hidden items-center rounded-chip border border-line bg-surface p-0.5 md:inline-flex"
-            >
-              {FORMATS.map((fmt) => {
-                const active = copyFormat === fmt;
-                return (
-                  <button
-                    key={fmt}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setCopyFormat(fmt)}
-                    className={`rounded-chip px-2.5 py-1 font-mono text-xs font-medium transition-colors focus-ring ${
-                      active ? 'bg-ink text-bg' : 'text-ink-muted hover:text-ink'
-                    }`}
-                  >
-                    {fmt.toUpperCase()}
-                  </button>
-                );
-              })}
-            </div>
+            <div className="flex items-center gap-2">
+              <div
+                role="group"
+                aria-label="Copy format"
+                className="hidden items-center rounded-chip border border-line bg-surface-2 p-0.5 lg:inline-flex"
+              >
+                {FORMATS.map((fmt) => {
+                  const active = copyFormat === fmt;
+                  return (
+                    <button
+                      key={fmt}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setCopyFormat(fmt)}
+                      className={`rounded-chip px-2 py-1 font-mono text-xs font-medium transition-colors focus-ring ${
+                        active ? 'bg-ink text-bg' : 'text-ink-muted hover:text-ink'
+                      }`}
+                    >
+                      {fmt.toUpperCase()}
+                    </button>
+                  );
+                })}
+              </div>
 
-            <ThemeSwitch theme={theme} onToggle={toggleTheme} />
+              <ThemeSwitch theme={theme} onToggle={toggleTheme} />
 
-            <button
-              type="button"
-              aria-expanded={menuOpen}
-              aria-label="Open menu"
-              onClick={() => setMenuOpen((o) => !o)}
-              className="inline-flex h-11 min-w-11 items-center justify-center rounded-chip border border-line bg-surface px-3 font-mono text-xs font-medium text-ink focus-ring md:hidden"
-            >
-              {menuOpen ? 'Close' : 'Menu'}
-            </button>
-          </div>
-        </div>
+              <Link
+                to="/studio"
+                className="hidden min-h-10 items-center rounded-full bg-ink px-4 text-xs font-semibold text-bg focus-ring md:inline-flex"
+              >
+                Open studio
+              </Link>
 
-        {menuOpen && (
-          <div className="border-t border-line bg-surface px-4 py-4 md:hidden">
-            <nav aria-label="Mobile navigation" className="grid grid-cols-2 gap-2">
-              {[...PRIMARY_LINKS, { to: '/tools', label: 'Tools' }, { to: '/space', label: 'Space' }, { to: '/saved', label: 'Saved' }].map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  onClick={() => setMenuOpen(false)}
-                  className="flex min-h-11 items-center rounded-control border border-line bg-surface-2 px-3 text-sm font-medium text-ink focus-ring"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-            <div role="group" aria-label="Copy format mobile" className="mt-3 grid grid-cols-4 gap-2">
-              {FORMATS.map((fmt) => {
-                const active = copyFormat === fmt;
-                return (
-                  <button
-                    key={fmt}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setCopyFormat(fmt)}
-                    className={`min-h-11 rounded-control border font-mono text-xs font-semibold focus-ring ${
-                      active ? 'border-ink bg-ink text-bg' : 'border-line bg-surface-2 text-ink'
-                    }`}
-                  >
-                    {fmt.toUpperCase()}
-                  </button>
-                );
-              })}
+              <button
+                type="button"
+                aria-expanded={menuOpen}
+                aria-label="Open menu"
+                onClick={() => setMenuOpen((o) => !o)}
+                className="inline-flex h-11 min-w-11 items-center justify-center rounded-chip border border-line bg-surface-2 px-3 font-mono text-xs font-medium text-ink focus-ring md:hidden"
+              >
+                {menuOpen ? 'Close' : 'Menu'}
+              </button>
             </div>
           </div>
-        )}
-      </header>
+
+          {menuOpen && (
+            <div className="rounded-b-[20px] border-t border-line bg-surface px-4 py-4 md:hidden">
+              <nav aria-label="Mobile navigation" className="grid grid-cols-2 gap-2">
+                {[...PRIMARY_LINKS, { to: '/tools', label: 'Tools' }, { to: '/space', label: 'Space' }, { to: '/saved', label: 'Saved' }].map((item) => (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    onClick={() => setMenuOpen(false)}
+                    className="flex min-h-11 items-center rounded-control border border-line bg-surface-2 px-3 text-sm font-medium text-ink focus-ring"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </nav>
+              <div role="group" aria-label="Copy format mobile" className="mt-3 grid grid-cols-4 gap-2">
+                {FORMATS.map((fmt) => {
+                  const active = copyFormat === fmt;
+                  return (
+                    <button
+                      key={fmt}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setCopyFormat(fmt)}
+                      className={`min-h-11 rounded-control border font-mono text-xs font-semibold focus-ring ${
+                        active ? 'border-ink bg-ink text-bg' : 'border-line bg-surface-2 text-ink'
+                      }`}
+                    >
+                      {fmt.toUpperCase()}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </header>
+      </div>
 
       <main id="main" className="flex-1 overflow-x-clip">
         {offline && (

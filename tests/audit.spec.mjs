@@ -73,7 +73,7 @@ test.describe('Phase F Final Audit: Axe, WebGL Memory, Keyboard & 360px Mobile',
     const skipFocused = await page.evaluate(() => document.activeElement?.textContent || '');
     expect(skipFocused.toLowerCase()).toContain('skip');
 
-    const browseLink = page.getByRole('link', { name: 'Explore colors' });
+    const browseLink = page.getByRole('link', { name: /Explore all/ });
     await browseLink.focus();
     await expect(browseLink).toBeFocused();
   });

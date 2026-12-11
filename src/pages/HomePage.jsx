@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useAppStore } from '../store/useAppStore';
-import { HeroV7 } from '../components/home-v7/HeroV7';
+import { HeroStrip } from '../components/hero-strip/HeroStrip';
 import { ColorTickerV7 } from '../components/home-v7/ColorTickerV7';
 import { PacksDeckV7 } from '../components/home-v7/PacksDeckV7';
 import { SplitFlapBoardV7 } from '../components/home-v7/SplitFlapBoardV7';
@@ -26,7 +26,7 @@ export default function HomePage() {
   return (
     <div className="space-y-8 lg:space-y-12">
       <div>
-        <HeroV7 primaryHex={primaryHex} />
+        <HeroStrip onSelectPrimary={setCustomPrimary} />
         <ColorTickerV7 />
       </div>
       <PacksDeckV7 />
