@@ -99,4 +99,25 @@ test.describe('Part 2 Core Tools (Cmd+K, Generate, Contrast, Convert, Compare)',
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog', { name: 'Keyboard shortcuts' })).toHaveCount(0);
   });
+
+  test('Home Guided Start flow, Four Things, Color of the Day, and Recently Copied work', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'What are you making?' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Four things you can do' })).toBeVisible();
+
+    await page.getByRole('button', { name: /Website Editorial/i }).click();
+    await page.getByRole('button', { name: 'bold', exact: true }).click();
+    await expect(page.getByText('Recommended starting points')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Make my own' })).toHaveAttribute('href', /\/packs\?q=bold/);
+
+    // Reload should remember guided choice
+    await page.reload();
+    await expect(page.getByRole('button', { name: /Continue where you left off/i })).toBeVisible();
+
+    // Copy from Color of the Day populates Recently copied
+    await page.getByRole('button', { name: 'Copy primary' }).click();
+    await expect(page.getByText('Recently copied:')).toBeVisible();
+  });
 });

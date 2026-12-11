@@ -2,9 +2,11 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { anchoredScale, deriveRoles, readableOn } from '../../lib/color';
 import { Reveal } from '../MotionPrimitives';
+import { useAppStore } from '../../store/useAppStore';
 
 export function StepFollowsDemo() {
   const [seedHex, setSeedHex] = useState('#2F45D9');
+  const { copyColorValue } = useAppStore();
 
   const baseScale = useMemo(() => anchoredScale('#2F45D9'), []);
   const roles = useMemo(() => deriveRoles(seedHex), [seedHex]);
@@ -130,6 +132,29 @@ export function StepFollowsDemo() {
               </div>
             </div>
           </div>
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => copyColorValue({ hex: roles.primary, label: 'Demo primary' })}
+            className="btn-motion rounded-control bg-ink px-4 py-2 text-xs font-semibold text-bg focus-ring"
+          >
+            Copy primary
+          </button>
+          <Link
+            to={`/studio?p=${seedHex.slice(1)}`}
+            className="btn-motion rounded-control border border-line bg-surface px-4 py-2 text-xs font-semibold text-ink focus-ring"
+          >
+            Open in Studio
+          </Link>
+          <button
+            type="button"
+            onClick={() => setSeedHex('#2F45D9')}
+            className="btn-motion rounded-control border border-line bg-surface px-4 py-2 text-xs font-medium text-ink-muted hover:text-ink focus-ring"
+          >
+            Reset
+          </button>
         </div>
       </Reveal>
     </section>

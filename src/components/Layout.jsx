@@ -127,7 +127,15 @@ export function Layout({ children }) {
           <div className="space-y-1">
             <Logo showWordmark />
             <p>
-              OKLCH color space reference: 634 unique families, plus 477 contrast-checked UI packs.
+              OKLCH color space reference: 634 unique families, plus 477 contrast-checked UI packs. v4.0 ·{' '}
+              <a
+                href="https://github.com/raj-aryan-official/ColorUniverse"
+                target="_blank"
+                rel="noreferrer"
+                className="underline hover:text-ink focus-ring rounded"
+              >
+                Made by Raj Aryan
+              </a>
             </p>
           </div>
           <nav aria-label="Footer links" className="flex flex-wrap gap-5 text-ink">

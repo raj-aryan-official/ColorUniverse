@@ -46,6 +46,7 @@ export function AppProvider({ children }) {
   const [toast, setToast] = useState(null);
   const toastTimerRef = useRef(null);
   const [compareList, setCompareList] = useState([]);
+  const [recentCopies, setRecentCopies] = useState([]);
   const [cmdOpen, setCmdOpen] = useState(false);
 
   useEffect(() => {
@@ -125,13 +126,15 @@ export function AppProvider({ children }) {
 
   const copyColorValue = useCallback(
     async ({ hex, label, formatOverride }) => {
-      const text = formatColor(hex, formatOverride ?? copyFormat);
+      const clean = normalizeHex(hex);
+      const text = formatColor(clean, formatOverride ?? copyFormat);
       try {
         await navigator.clipboard.writeText(text);
       } catch {
         // Fallback silently
       }
-      showToast({ hex: normalizeHex(hex), text, label: label || normalizeHex(hex) });
+      setRecentCopies((prev) => [{ hex: clean, text }, ...prev.filter((c) => c.hex !== clean)].slice(0, 6));
+      showToast({ hex: clean, text, label: label || clean });
       return text;
     },
     [copyFormat, showToast],
@@ -182,6 +185,7 @@ export function AppProvider({ children }) {
       copyPlainText,
       ...collections,
       compareList,
+      recentCopies,
       toggleCompareColor,
       removeCompareColor,
       clearCompare,
@@ -203,6 +207,7 @@ export function AppProvider({ children }) {
       copyPlainText,
       collections,
       compareList,
+      recentCopies,
       toggleCompareColor,
       removeCompareColor,
       clearCompare,
