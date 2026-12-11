@@ -131,6 +131,8 @@ export function createOkLchScene({
   const dummy = new THREE.Object3D();
   const startMs = performance.now();
   let lastMs = startMs;
+  let slowFrames = 0;
+  let reducedDpr = false;
 
   const tick = (now) => {
     rafId = requestAnimationFrame(tick);
@@ -210,6 +212,15 @@ export function createOkLchScene({
     renderer.render(scene, camera);
 
     const frameWorkMs = performance.now() - tickStart;
+    if (!reducedDpr && frameWorkMs > 20) {
+      slowFrames += 1;
+      if (slowFrames >= 120) {
+        renderer.setPixelRatio(1);
+        reducedDpr = true;
+      }
+    } else if (frameWorkMs <= 20) {
+      slowFrames = 0;
+    }
     if (typeof window !== 'undefined') {
       if (!window.__heroFrameSamples) window.__heroFrameSamples = [];
       window.__heroFrameSamples.push(frameWorkMs);

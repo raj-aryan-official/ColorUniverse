@@ -10,6 +10,8 @@ import {
   parseAnyColor,
   simulateCvdHex,
 } from '../src/lib/colorTools.js';
+import { formatExportCode } from '../src/lib/styleGuideExport.js';
+import { deriveRoles } from '../src/lib/color.js';
 
 describe('Color Tools Engine (Part 2)', () => {
   it('parses hex3, hex6, rgb, hsl, oklch, and CSS names', () => {
@@ -42,5 +44,16 @@ describe('Color Tools Engine (Part 2)', () => {
     expect(tints).toHaveLength(11);
     expect(shades).toHaveLength(11);
     expect(tones).toHaveLength(11);
+  });
+
+  it('formats valid CSS, Tailwind v3, Tailwind v4, JSON, Android, SwiftUI, and Flutter exports', () => {
+    const roles = deriveRoles('#2F45D9');
+    expect(formatExportCode(roles, 'css')).toContain('--color-primary: #2F45D9;');
+    expect(formatExportCode(roles, 'tailwind4')).toContain('@theme {');
+    const parsedJson = JSON.parse(formatExportCode(roles, 'json'));
+    expect(parsedJson.primary).toBe('#2F45D9');
+    expect(formatExportCode(roles, 'android')).toContain('<resources>');
+    expect(formatExportCode(roles, 'swiftui')).toContain('import SwiftUI');
+    expect(formatExportCode(roles, 'flutter')).toContain('class AppColors');
   });
 });

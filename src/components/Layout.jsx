@@ -4,6 +4,7 @@ import { Logo } from './Logo';
 import { ThemeSwitch } from './ThemeSwitch';
 import { CommandPalette } from './CommandPalette';
 import { CompareTray } from './CompareTray';
+import { ShortcutSheet } from './ShortcutSheet';
 import { useAppStore } from '../store/useAppStore';
 import { prefetchRoute } from '../lib/routePrefetch';
 
@@ -14,8 +15,11 @@ const NAV_LINKS = [
   { to: '/packs', label: 'Packs' },
   { to: '/studio', label: 'Studio' },
   { to: '/generate', label: 'Generate' },
+  { to: '/generate/image', label: 'Image' },
+  { to: '/gradient', label: 'Gradient' },
   { to: '/contrast', label: 'Contrast' },
   { to: '/convert', label: 'Convert' },
+  { to: '/learn', label: 'Learn' },
   { to: '/saved', label: 'Saved' },
 ];
 
@@ -126,6 +130,7 @@ export function Layout({ children }) {
 
       <CommandPalette />
       <CompareTray />
+      <ShortcutSheet />
 
       {toast && (
         <div

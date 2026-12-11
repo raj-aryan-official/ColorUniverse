@@ -5,8 +5,11 @@ const ROUTE_IMPORTERS = {
   '/packs': () => import('../pages/PacksPage'),
   '/studio': () => import('../pages/StudioPage'),
   '/generate': () => import('../pages/GeneratePage'),
+  '/generate/image': () => import('../pages/ImagePalettePage'),
+  '/gradient': () => import('../pages/GradientPage'),
   '/contrast': () => import('../pages/ContrastPage'),
   '/convert': () => import('../pages/ConvertPage'),
+  '/learn': () => import('../pages/LearnPage'),
   '/saved': () => import('../pages/SavedPage'),
 };
 

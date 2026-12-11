@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import * as THREE from 'three';
 import { lerpOklchHex } from '../../lib/color';
 import { useAppStore } from '../../store/useAppStore';
+import { buildStudioSceneMeshes } from './studio3dMeshes';
 
 function StaticOrbFallback({ roles }) {
   return (
@@ -29,11 +30,20 @@ const MATERIAL_PRESETS = {
   metal: { roughness: 0.2, metalness: 0.9, clearcoat: 0.2, transmission: 0, ior: 1.5 },
 };
 
+const DAYLIGHT_PRESETS = {
+  morning: { color: 0xffe6cc, intensity: 1.45, hemi: 1.1 },
+  noon: { color: 0xffffff, intensity: 1.65, hemi: 1.3 },
+  evening: { color: 0xffb37a, intensity: 1.25, hemi: 0.85 },
+  night: { color: 0x8ca2ff, intensity: 0.85, hemi: 0.55 },
+};
+
 export default function StudioOrbCanvas({ roles }) {
   const containerRef = useRef(null);
   const tweenRef = useRef({ from: roles, to: roles, startedAt: performance.now() });
-  const matRef = useRef(null);
+  const sceneObjsRef = useRef(null);
   const [materialMode, setMaterialMode] = useState('satin');
+  const [objectMode, setObjectMode] = useState('orb');
+  const [dayTime, setDayTime] = useState('noon');
   const [webglFailed, setWebglFailed] = useState(false);
   const { reduceMotion } = useAppStore();
 
@@ -71,34 +81,27 @@ export default function StudioOrbCanvas({ roles }) {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 40);
-    camera.position.set(0, 0.2, 6.2);
+    camera.position.set(0, 0.25, 6.2);
 
     const group = new THREE.Group();
     scene.add(group);
+    const hemi = new THREE.HemisphereLight(0xffffff, 0x262630, 1.15);
     const key = new THREE.DirectionalLight(0xffffff, 1.6);
     key.position.set(6, 8, 8);
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x262630, 1.15), key);
+    scene.add(hemi, key);
 
-    const knotGeo = new THREE.TorusKnotGeometry(1.0, 0.3, 84, 16);
-    const knotMat = new THREE.MeshPhysicalMaterial({
-      color: tweenRef.current.to.primary,
-      ...MATERIAL_PRESETS.satin,
-    });
-    matRef.current = knotMat;
-    const knot = new THREE.Mesh(knotGeo, knotMat);
-
-    const sphGeo = new THREE.SphereGeometry(0.32, 20, 16);
-    const secMat = new THREE.MeshStandardMaterial({ color: tweenRef.current.to.secondary, roughness: 0.28 });
-    const accMat = new THREE.MeshStandardMaterial({ color: tweenRef.current.to.accent, roughness: 0.28 });
-    const secOrb = new THREE.Mesh(sphGeo, secMat);
-    const accOrb = new THREE.Mesh(sphGeo, accMat);
-
-    const discGeo = new THREE.CylinderGeometry(2.2, 2.2, 0.06, 48);
+    const knotMat = new THREE.MeshPhysicalMaterial({ color: tweenRef.current.to.primary, ...MATERIAL_PRESETS.satin });
+    const secMat = new THREE.MeshStandardMaterial({ color: tweenRef.current.to.secondary, roughness: 0.35 });
+    const accMat = new THREE.MeshStandardMaterial({ color: tweenRef.current.to.accent, roughness: 0.32 });
     const ringMat = new THREE.MeshStandardMaterial({ color: tweenRef.current.to.neutral, roughness: 0.65 });
-    const floorDisc = new THREE.Mesh(discGeo, ringMat);
-    floorDisc.position.y = -1.65;
 
-    group.add(knot, secOrb, accOrb, floorDisc);
+    const built = buildStudioSceneMeshes(knotMat, secMat, accMat, ringMat);
+    Object.values(built.groups).forEach((g) => {
+      g.visible = false;
+      group.add(g);
+    });
+    built.groups.orb.visible = true;
+    sceneObjsRef.current = { knotMat, hemi, key, groups: built.groups };
 
     const resize = () => {
       const w = el.clientWidth || 1;
@@ -141,7 +144,6 @@ export default function StudioOrbCanvas({ roles }) {
       const rawT = reduceMotion ? 1 : Math.min(1, (now - startedAt) / 250);
       const easeT = 1 - Math.pow(1 - rawT, 3);
 
-      // Pure OKLCH interpolation (250ms ease) rather than RGB lerp
       knotMat.color.set(lerpOklchHex(from.primary, to.primary, easeT));
       secMat.color.set(lerpOklchHex(from.secondary, to.secondary, easeT));
       accMat.color.set(lerpOklchHex(from.accent, to.accent, easeT));
@@ -149,13 +151,13 @@ export default function StudioOrbCanvas({ roles }) {
 
       const t = (now - start) / 1000;
       if (!reduceMotion) {
-        knot.rotation.y = t * 0.35;
-        knot.rotation.x = t * 0.18;
-        secOrb.position.set(Math.cos(t * 0.9) * 2.05, Math.sin(t * 0.6) * 0.4, Math.sin(t * 0.9) * 2.05);
-        accOrb.position.set(Math.cos(t * 0.9 + Math.PI) * 2.05, -Math.sin(t * 0.6) * 0.4, Math.sin(t * 0.9 + Math.PI) * 2.05);
+        built.knot.rotation.y = t * 0.35;
+        built.knot.rotation.x = t * 0.18;
+        built.secOrb.position.set(Math.cos(t * 0.9) * 2.05, Math.sin(t * 0.6) * 0.4, Math.sin(t * 0.9) * 2.05);
+        built.accOrb.position.set(Math.cos(t * 0.9 + Math.PI) * 2.05, -Math.sin(t * 0.6) * 0.4, Math.sin(t * 0.9 + Math.PI) * 2.05);
       } else {
-        secOrb.position.set(2.05, 0.25, 0);
-        accOrb.position.set(-2.05, -0.25, 0);
+        built.secOrb.position.set(2.05, 0.25, 0);
+        built.accOrb.position.set(-2.05, -0.25, 0);
       }
 
       group.rotation.y += (pointer.x - group.rotation.y) * 0.1;
@@ -170,48 +172,82 @@ export default function StudioOrbCanvas({ roles }) {
       window.removeEventListener('resize', resize);
       el.removeEventListener('pointermove', onMove);
       el.removeEventListener('pointerleave', onLeave);
-      knotGeo.dispose();
+      built.dispose();
       knotMat.dispose();
-      sphGeo.dispose();
       secMat.dispose();
       accMat.dispose();
-      discGeo.dispose();
       ringMat.dispose();
-      matRef.current = null;
+      sceneObjsRef.current = null;
       renderer.dispose();
       if (renderer.domElement.parentNode === el) el.removeChild(renderer.domElement);
     };
   }, [reduceMotion, webglFailed]);
 
   useEffect(() => {
-    const m = matRef.current;
-    if (!m) return;
-    const preset = MATERIAL_PRESETS[materialMode] ?? MATERIAL_PRESETS.satin;
-    Object.assign(m, preset);
-    m.needsUpdate = true;
-  }, [materialMode]);
+    const objs = sceneObjsRef.current;
+    if (!objs) return;
+    Object.assign(objs.knotMat, MATERIAL_PRESETS[materialMode] ?? MATERIAL_PRESETS.satin);
+    objs.knotMat.needsUpdate = true;
+    Object.entries(objs.groups).forEach(([k, g]) => {
+      g.visible = k === objectMode;
+    });
+    const light = DAYLIGHT_PRESETS[dayTime] ?? DAYLIGHT_PRESETS.noon;
+    objs.key.color.setHex(light.color);
+    objs.key.intensity = light.intensity;
+    objs.hemi.intensity = light.hemi;
+  }, [dayTime, materialMode, objectMode]);
 
   if (webglFailed) return <StaticOrbFallback roles={roles} />;
   return (
     <div className="space-y-2">
       <div ref={containerRef} aria-hidden="true" className="h-44 w-full rounded-control border border-line bg-surface-2" />
-      <div className="flex flex-wrap gap-1" role="group" aria-label="3D material finish">
-        {Object.keys(MATERIAL_PRESETS).map((keyName) => (
+      <div className="flex flex-wrap gap-1" role="group" aria-label="3D object mockup">
+        {['orb', 'phone', 'card', 'mug', 'room'].map((k) => (
           <button
-            key={keyName}
+            key={k}
             type="button"
-            onClick={() => setMaterialMode(keyName)}
-            aria-pressed={materialMode === keyName}
+            onClick={() => setObjectMode(k)}
+            aria-pressed={objectMode === k}
             className={`rounded-chip border px-2 py-0.5 text-xs font-medium capitalize focus-ring ${
-              materialMode === keyName
-                ? 'border-ink bg-ink text-bg'
-                : 'border-line bg-surface text-ink-muted hover:text-ink'
+              objectMode === k ? 'border-ink bg-ink text-bg' : 'border-line bg-surface text-ink-muted hover:text-ink'
             }`}
           >
-            {keyName}
+            {k}
           </button>
         ))}
       </div>
+      <div className="flex flex-wrap gap-1" role="group" aria-label="3D material finish">
+        {Object.keys(MATERIAL_PRESETS).map((k) => (
+          <button
+            key={k}
+            type="button"
+            onClick={() => setMaterialMode(k)}
+            aria-pressed={materialMode === k}
+            className={`rounded-chip border px-2 py-0.5 text-xs font-medium capitalize focus-ring ${
+              materialMode === k ? 'border-ink bg-ink text-bg' : 'border-line bg-surface text-ink-muted hover:text-ink'
+            }`}
+          >
+            {k}
+          </button>
+        ))}
+      </div>
+      {objectMode === 'room' && (
+        <div className="flex flex-wrap gap-1" role="group" aria-label="Room time of day">
+          {Object.keys(DAYLIGHT_PRESETS).map((d) => (
+            <button
+              key={d}
+              type="button"
+              onClick={() => setDayTime(d)}
+              aria-pressed={dayTime === d}
+              className={`rounded-chip border px-2 py-0.5 text-xs font-medium capitalize focus-ring ${
+                dayTime === d ? 'border-ink bg-ink text-bg' : 'border-line bg-surface text-ink-muted hover:text-ink'
+              }`}
+            >
+              {d}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

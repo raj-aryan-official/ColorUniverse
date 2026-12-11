@@ -13,8 +13,11 @@ const FamilyPage = lazy(() => import('./pages/FamilyPage'));
 const PacksPage = lazy(() => import('./pages/PacksPage'));
 const StudioPage = lazy(() => import('./pages/StudioPage'));
 const GeneratePage = lazy(() => import('./pages/GeneratePage'));
+const ImagePalettePage = lazy(() => import('./pages/ImagePalettePage'));
+const GradientPage = lazy(() => import('./pages/GradientPage'));
 const ContrastPage = lazy(() => import('./pages/ContrastPage'));
 const ConvertPage = lazy(() => import('./pages/ConvertPage'));
+const LearnPage = lazy(() => import('./pages/LearnPage'));
 const SavedPage = lazy(() => import('./pages/SavedPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
@@ -49,8 +52,12 @@ function AppRoutes() {
               <Route path="/packs" element={<PacksPage />} />
               <Route path="/studio" element={<StudioPage />} />
               <Route path="/generate" element={<GeneratePage />} />
+              <Route path="/generate/image" element={<ImagePalettePage />} />
+              <Route path="/gradient" element={<GradientPage />} />
               <Route path="/contrast" element={<ContrastPage />} />
               <Route path="/convert" element={<ConvertPage />} />
+              <Route path="/learn" element={<LearnPage />} />
+              <Route path="/learn/:topic" element={<LearnPage />} />
               <Route path="/saved" element={<SavedPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>

@@ -75,5 +75,28 @@ test.describe('Part 2 Core Tools (Cmd+K, Generate, Contrast, Convert, Compare)',
     await picker.focus();
     await page.keyboard.press('ArrowRight');
     await expect(page.getByLabel('Primary HEX input')).not.toHaveValue('#2F45D9');
+
+    await page.getByRole('button', { name: 'room' }).click();
+    await expect(page.getByRole('button', { name: 'evening' })).toBeVisible();
+  });
+
+  test('Image to palette, Gradient maker, Learn pages, and Shortcut sheet work', async ({
+    page,
+  }) => {
+    await page.goto('/generate/image');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Image to palette');
+    await expect(page.getByRole('button', { name: /Swatch 1/ })).toBeVisible();
+
+    await page.goto('/gradient');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Gradient maker');
+    await page.getByRole('button', { name: 'radial' }).click();
+    await expect(page.locator('pre')).toContainText('radial-gradient');
+
+    await page.goto('/learn');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hue, chroma, and lightness');
+    await page.keyboard.press('?');
+    await expect(page.getByRole('dialog', { name: 'Keyboard shortcuts' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog', { name: 'Keyboard shortcuts' })).toHaveCount(0);
   });
 });
