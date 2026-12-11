@@ -1,92 +1,38 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import familiesCatalog from '../data/familiesCatalog';
-const FAMILIES = familiesCatalog.families;
+import { useEffect, useState } from 'react';
 import { useAppStore } from '../store/useAppStore';
-import { DayTile, IntroTile, StageTile, TryTile } from '../components/home/HeroTiles';
-import { PacksTile } from '../components/home/PacksTile';
-import {
-  ContrastTile,
-  ConvertTile,
-  DoctorTile,
-  GenerateTile,
-  GradientTile,
-  ImageTile,
-} from '../components/home/ToolTiles';
-import { StudioTile } from '../components/home/StudioTile';
-
-function getDayColor() {
-  const now = new Date();
-  const seed = now.getUTCFullYear() * 1000 + (now.getUTCMonth() + 1) * 32 + now.getUTCDate();
-  return FAMILIES[seed % FAMILIES.length] || FAMILIES[0];
-}
+import { HeroV7 } from '../components/home-v7/HeroV7';
+import { ColorTickerV7 } from '../components/home-v7/ColorTickerV7';
+import { PacksDeckV7 } from '../components/home-v7/PacksDeckV7';
+import { SplitFlapBoardV7 } from '../components/home-v7/SplitFlapBoardV7';
+import { BentoProofV7 } from '../components/home-v7/BentoProofV7';
+import { ClosingCtaV7 } from '../components/home-v7/ClosingCtaV7';
 
 export default function HomePage() {
-  const navigate = useNavigate();
-  const { copyColorValue } = useAppStore();
-  const [activeGroup, setActiveGroup] = useState('All');
-  const [hoveredFamily, setHoveredFamily] = useState(null);
-  const [demoPrimary, setDemoPrimary] = useState(null);
-
-  const dayColor = useMemo(() => getDayColor(), []);
+  const { theme } = useAppStore();
+  const [customPrimary, setCustomPrimary] = useState(null);
+  const primaryHex = customPrimary || (theme === 'dark' ? '#8C9BFF' : '#2F45D9');
 
   useEffect(() => {
-    const hex = hoveredFamily?.hex || demoPrimary;
-    if (hex) {
-      document.documentElement.style.setProperty('--ambient', hex);
+    if (customPrimary) {
+      document.documentElement.style.setProperty('--accent', customPrimary);
     } else {
-      document.documentElement.style.removeProperty('--ambient');
+      document.documentElement.style.removeProperty('--accent');
     }
     return () => {
-      document.documentElement.style.removeProperty('--ambient');
+      document.documentElement.style.removeProperty('--accent');
     };
-  }, [demoPrimary, hoveredFamily]);
-
-  const handleSelectFamily = useCallback(
-    (family) => {
-      if (family?.slug) {
-        navigate(`/colors/${family.slug}`);
-      }
-    },
-    [navigate],
-  );
+  }, [customPrimary]);
 
   return (
-    <div className="ambient-surface mx-auto w-full max-w-[1440px] px-3 py-3 sm:px-5">
-      <div className="grid grid-flow-dense grid-cols-12 gap-3">
-        <StageTile
-          activeGroup={activeGroup}
-          onChangeGroup={setActiveGroup}
-          hoveredFamily={hoveredFamily}
-          onHoverFamily={setHoveredFamily}
-          onSelectFamily={handleSelectFamily}
-        />
-
-        <IntroTile demoPrimary={demoPrimary} />
-
-        <DayTile
-          dayColor={dayColor}
-          demoPrimary={demoPrimary}
-          onCopy={(hex) => copyColorValue(hex)}
-        />
-
-        <TryTile
-          dayColor={dayColor}
-          demoPrimary={demoPrimary}
-          onSelectStep={(hex) => setDemoPrimary((prev) => (prev === hex ? null : hex))}
-        />
-
-        <PacksTile />
-
-        <GenerateTile />
-        <ContrastTile />
-        <GradientTile />
-        <ConvertTile />
-        <ImageTile />
-        <DoctorTile />
-
-        <StudioTile />
+    <div className="space-y-8 lg:space-y-12">
+      <div>
+        <HeroV7 primaryHex={primaryHex} />
+        <ColorTickerV7 />
       </div>
+      <PacksDeckV7 />
+      <SplitFlapBoardV7 onSelectPrimary={setCustomPrimary} />
+      <BentoProofV7 primaryHex={primaryHex} onSelectPrimary={setCustomPrimary} />
+      <ClosingCtaV7 primaryHex={primaryHex} onSelectPrimary={setCustomPrimary} />
     </div>
   );
 }
