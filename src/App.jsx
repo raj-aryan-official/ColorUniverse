@@ -17,6 +17,7 @@ const ImagePalettePage = lazy(() => import('./pages/ImagePalettePage'));
 const GradientPage = lazy(() => import('./pages/GradientPage'));
 const ContrastPage = lazy(() => import('./pages/ContrastPage'));
 const ConvertPage = lazy(() => import('./pages/ConvertPage'));
+const DoctorPage = lazy(() => import('./pages/DoctorPage'));
 const LearnPage = lazy(() => import('./pages/LearnPage'));
 const SavedPage = lazy(() => import('./pages/SavedPage'));
 const DevTogglesPage = lazy(() => import('./pages/DevTogglesPage'));
@@ -57,6 +58,7 @@ function AppRoutes() {
               <Route path="/gradient" element={<GradientPage />} />
               <Route path="/contrast" element={<ContrastPage />} />
               <Route path="/convert" element={<ConvertPage />} />
+              <Route path="/doctor" element={<DoctorPage />} />
               <Route path="/learn" element={<LearnPage />} />
               <Route path="/learn/:topic" element={<LearnPage />} />
               <Route path="/saved" element={<SavedPage />} />

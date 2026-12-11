@@ -20,6 +20,7 @@ const NAV_LINKS = [
   { to: '/gradient', label: 'Gradient' },
   { to: '/contrast', label: 'Contrast' },
   { to: '/convert', label: 'Convert' },
+  { to: '/doctor', label: 'Doctor' },
   { to: '/learn', label: 'Learn' },
   { to: '/saved', label: 'Saved' },
 ];

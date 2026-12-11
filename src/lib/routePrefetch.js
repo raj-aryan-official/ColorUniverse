@@ -9,6 +9,7 @@ const ROUTE_IMPORTERS = {
   '/gradient': () => import('../pages/GradientPage'),
   '/contrast': () => import('../pages/ContrastPage'),
   '/convert': () => import('../pages/ConvertPage'),
+  '/doctor': () => import('../pages/DoctorPage'),
   '/learn': () => import('../pages/LearnPage'),
   '/saved': () => import('../pages/SavedPage'),
 };

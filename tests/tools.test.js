@@ -12,6 +12,7 @@ import {
 } from '../src/lib/colorTools.js';
 import { formatExportCode } from '../src/lib/styleGuideExport.js';
 import { deriveRoles } from '../src/lib/color.js';
+import { FESTIVE_PACKS, enrichPack, getPackOfTheWeek } from '../src/lib/packMetadata.js';
 
 describe('Color Tools Engine (Part 2)', () => {
   it('parses hex3, hex6, rgb, hsl, oklch, and CSS names', () => {
@@ -55,5 +56,14 @@ describe('Color Tools Engine (Part 2)', () => {
     expect(formatExportCode(roles, 'android')).toContain('<resources>');
     expect(formatExportCode(roles, 'swiftui')).toContain('import SwiftUI');
     expect(formatExportCode(roles, 'flutter')).toContain('class AppColors');
+  });
+
+  it('enriches packs with dark variants, AA/CVD scores, and festive + Pack of the Week', () => {
+    const roles = deriveRoles('#2F45D9');
+    const enriched = enrichPack({ slug: 'indigo', name: 'Indigo', group: 'Blues', description: 'Indigo pack.', ...roles }, 0);
+    expect(enriched.darkVariant.bg).toMatch(/^#[0-9A-F]{6}$/);
+    expect(typeof enriched.passesAA).toBe('boolean');
+    expect(FESTIVE_PACKS.length).toBeGreaterThanOrEqual(6);
+    expect(getPackOfTheWeek(FESTIVE_PACKS)).toBeTruthy();
   });
 });

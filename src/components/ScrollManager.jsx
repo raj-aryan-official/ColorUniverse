@@ -15,6 +15,7 @@ const ROUTE_META = [
   { match: /^\/gradient/, title: 'Gradient Maker — Color Universe', desc: 'Build OKLCH-interpolated CSS, Tailwind, and SVG gradients.' },
   { match: /^\/contrast/, title: 'Contrast Checker — Color Universe', desc: 'Check WCAG 2.1 and APCA contrast ratios with one-click lightness fixes.' },
   { match: /^\/convert/, title: 'Color Converter — Color Universe', desc: 'Convert HEX, RGB, HSL, OKLCH, and CSS names with tints, shades, and tones.' },
+  { match: /^\/doctor/, title: 'Palette Doctor — Color Universe', desc: 'Audit hex lists and CSS for duplicates, contrast failures, and missing semantic roles.' },
   { match: /^\/learn/, title: 'Learn OKLCH — Color Universe', desc: 'Short interactive guides on Hue, Chroma, Lightness, Contrast, and UI scales.' },
   { match: /^\/saved$/, title: 'Saved Palettes — Color Universe', desc: 'Manage saved custom palettes stored locally in your browser.' },
 ];

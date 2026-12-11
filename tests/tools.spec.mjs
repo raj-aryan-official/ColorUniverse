@@ -120,4 +120,24 @@ test.describe('Part 2 Core Tools (Cmd+K, Generate, Contrast, Convert, Compare)',
     await page.getByRole('button', { name: 'Copy primary' }).click();
     await expect(page.getByText('Recently copied:')).toBeVisible();
   });
+
+  test('Packs overhaul filters, compares, switches 6 Studio templates, and runs Palette Doctor', async ({
+    page,
+  }) => {
+    await page.goto('/packs');
+    await expect(page.getByText('Pack of the week')).toBeVisible();
+    await page.getByLabel('Filter by use case').selectOption('Dashboard');
+    await expect(page).toHaveURL(/useCase=Dashboard/);
+
+    await page.goto('/studio?p=2F45D9');
+    await page.getByRole('button', { name: 'Blog' }).click();
+    await expect(page.getByText('Perceptual color scales in production interfaces')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Usage guide' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Similar packs' })).toBeVisible();
+
+    await page.goto('/doctor');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Palette doctor');
+    await page.getByRole('button', { name: /Fix & fill semantic roles/ }).click();
+    await expect(page.getByText('Detected colors (8)')).toBeVisible();
+  });
 });

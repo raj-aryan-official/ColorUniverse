@@ -9,6 +9,7 @@ import { StudioSidebar } from '../components/studio/StudioSidebar';
 import { StudioRoleRows } from '../components/studio/StudioRoleRows';
 import { StudioContrastPanel } from '../components/studio/StudioContrastPanel';
 import { StudioPreview } from '../components/studio/StudioPreview';
+import { StudioUsageAndSimilar } from '../components/studio/StudioUsageAndSimilar';
 import { StudioExportPanel } from '../components/studio/StudioExportPanel';
 
 function getInitialRoles(searchParams) {
@@ -173,6 +174,15 @@ export default function StudioPage() {
           />
           <StudioContrastPanel roles={roles} onFixRole={handleFixRole} />
           <StudioPreview roles={roles} />
+          <StudioUsageAndSimilar
+            roles={roles}
+            onMixPack={(pack) => {
+              const updated = { ...roles, secondary: pack.secondary, accent: pack.accent };
+              const nextHistory = [...history.slice(0, cursor + 1), updated].slice(-25);
+              setHistory(nextHistory);
+              setCursor(nextHistory.length - 1);
+            }}
+          />
           <StudioExportPanel roles={roles} />
         </div>
       </div>
