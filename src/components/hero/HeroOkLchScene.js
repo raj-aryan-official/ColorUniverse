@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createDepthBackdrop, createSceneGuidesAndDust, getBasePositions } from './oklchSceneGuides';
+import { createSceneGuidesAndDust, getBasePositions } from './oklchSceneGuides';
 import { setupSceneInput } from './oklchSceneInput';
 import { updateSphereInstances } from './oklchScenePhysics';
 
@@ -21,6 +21,7 @@ export function createOkLchScene({
     renderer = new THREE.WebGLRenderer({
       antialias: true,
       alpha: true,
+      preserveDrawingBuffer: true,
       powerPreference: 'high-performance',
     });
   } catch (err) {
@@ -28,6 +29,8 @@ export function createOkLchScene({
     return { updateTheme: () => {}, updateGroup: () => {}, updateStory: () => {}, dispose: () => {} };
   }
 
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NoToneMapping;
   const maxDpr = window.innerWidth < 768 ? 1.5 : 2;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
   renderer.setClearColor(0x000000, 0);
@@ -38,15 +41,14 @@ export function createOkLchScene({
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 160);
-  const depthLayer = createDepthBackdrop(scene, families);
   const cluster = new THREE.Group();
   scene.add(cluster);
 
   const initialDark = initialTheme === 'dark';
-  const hemiLight = new THREE.HemisphereLight(0xffffff, 0x262630, initialDark ? 0.72 : 1.25);
-  const keyLight = new THREE.DirectionalLight(0xffffff, initialDark ? 1.25 : 1.55);
+  const hemiLight = new THREE.HemisphereLight(0xffffff, 0x262630, initialDark ? 0.85 : 0.95);
+  const keyLight = new THREE.DirectionalLight(0xffffff, 1.6);
   keyLight.position.set(14, 18, 16);
-  const rimLight = new THREE.DirectionalLight(0xdbe4ff, initialDark ? 1.35 : 0.65);
+  const rimLight = new THREE.DirectionalLight(0xdbe4ff, 0.7);
   rimLight.position.set(-16, -6, -14);
   scene.add(hemiLight, keyLight, rimLight);
 
@@ -59,9 +61,8 @@ export function createOkLchScene({
   const guides = createSceneGuidesAndDust(cluster, families, initialTheme);
 
   const count = families.length;
-  // Slightly smaller radius + 12x8 LOD keeps 634 spheres crisp at 60 fps
-  const sphereGeo = new THREE.SphereGeometry(0.34, 12, 8);
-  const sphereMat = new THREE.MeshStandardMaterial({ roughness: 0.26, metalness: 0.06 });
+  const sphereGeo = new THREE.SphereGeometry(0.38, 16, 12);
+  const sphereMat = new THREE.MeshStandardMaterial({ roughness: 0.3, metalness: 0.05, transparent: false, opacity: 1 });
   const mesh = new THREE.InstancedMesh(sphereGeo, sphereMat, count);
   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   mesh.frustumCulled = false;
@@ -173,9 +174,6 @@ export function createOkLchScene({
 
     if (!reduceMotion) {
       guides.dustPoints.rotation.y += 0.015 * dt;
-      depthLayer.bgGroup.rotation.y = cluster.rotation.y * 0.28 + inputState.pointerParallax.x * 0.15;
-      depthLayer.bgGroup.position.x = -inputState.pointerParallax.x * 2.4;
-      depthLayer.bgGroup.position.y = -inputState.pointerParallax.y * 1.4;
     }
     guides.applyHighlight(storyState.mode);
 
@@ -254,7 +252,6 @@ export function createOkLchScene({
       input.dispose();
       sphereGeo.dispose();
       sphereMat.dispose();
-      depthLayer.dispose();
       guides.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) container.removeChild(renderer.domElement);

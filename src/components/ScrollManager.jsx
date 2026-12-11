@@ -23,7 +23,7 @@ const ROUTE_META = [
 export function ScrollManager() {
   const location = useLocation();
   const navigationType = useNavigationType();
-  const isFirstMount = useRef(true);
+  const prevPathRef = useRef(location.pathname);
   const [announcement, setAnnouncement] = useState('');
 
   useEffect(() => {
@@ -75,22 +75,34 @@ export function ScrollManager() {
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', metaEntry.desc);
 
-    if (isFirstMount.current) {
-      isFirstMount.current = false;
+    if (prevPathRef.current === location.pathname) {
       return undefined;
     }
+    prevPathRef.current = location.pathname;
 
-    const timer = setTimeout(() => {
+    const tryFocus = () => {
       const h1 = document.querySelector('main h1');
       if (h1) {
         if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1');
         h1.focus({ preventScroll: true });
         setAnnouncement(`Navigated to ${h1.textContent?.trim() || metaEntry.title}`);
-      } else {
+        return true;
+      }
+      return false;
+    };
+
+    const timer1 = setTimeout(() => {
+      if (!tryFocus()) {
         setAnnouncement(`Navigated to ${metaEntry.title}`);
       }
-    }, 150);
-    return () => clearTimeout(timer);
+    }, 180);
+    const timer2 = setTimeout(() => {
+      tryFocus();
+    }, 400);
+    return () => {
+      clearTimeout(timer1);
+      clearTimeout(timer2);
+    };
   }, [location.pathname]);
 
   return (

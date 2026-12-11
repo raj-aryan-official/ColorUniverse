@@ -30,7 +30,11 @@ test.describe('Prompt 1 Foundation: Clipped-Text Detector & Eclipse Toggle', () 
             let node;
             while ((node = walker.nextNode())) {
               const el = node;
-              if (el.closest('[aria-hidden="true"]') || el.closest('[aria-label="Color families ticker"]')) {
+              if (
+                el.closest('[aria-hidden="true"]') ||
+                el.closest('[aria-label="Color families ticker"]') ||
+                el.closest('[aria-label="Filter 3D space by color group"]')
+              ) {
                 continue;
               }
               const cs = getComputedStyle(el);

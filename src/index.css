@@ -179,6 +179,18 @@
   outline-offset: 2px;
 }
 
+/* Programmatic focus targets never draw a focus ring */
+main:focus,
+h1:focus,
+h2:focus,
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
 .btn-motion {
   transition: transform 180ms var(--ease-editorial), background-color 180ms var(--ease-editorial), border-color 180ms var(--ease-editorial);
 }

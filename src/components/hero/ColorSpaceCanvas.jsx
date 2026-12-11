@@ -32,18 +32,21 @@ StaticColorCluster.propTypes = {
   activeGroup: PropTypes.string.isRequired,
 };
 
-export default function ColorSpaceCanvas({ families, activeGroup, storyState, onSelectFamily }) {
+export default function ColorSpaceCanvas({ families, activeGroup, storyState, onSelectFamily, onHoverFamily }) {
   const containerRef = useRef(null);
   const sceneApiRef = useRef(null);
-  const [hovered, setHovered] = useState(null);
   const [webglFailed, setWebglFailed] = useState(false);
 
   const { theme, reduceMotion } = useAppStore();
 
   const onSelectRef = useRef(onSelectFamily);
+  const onHoverRef = useRef(onHoverFamily);
   useEffect(() => {
     onSelectRef.current = onSelectFamily;
   }, [onSelectFamily]);
+  useEffect(() => {
+    onHoverRef.current = onHoverFamily;
+  }, [onHoverFamily]);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -55,7 +58,7 @@ export default function ColorSpaceCanvas({ families, activeGroup, storyState, on
       initialTheme: theme,
       initialGroup: activeGroup,
       reduceMotion,
-      onHover: setHovered,
+      onHover: (info) => onHoverRef.current?.(info?.family ?? null),
       onSelect: (fam) => onSelectRef.current?.(fam),
       onWebGlError: () => setWebglFailed(true),
     });
@@ -94,22 +97,6 @@ export default function ColorSpaceCanvas({ families, activeGroup, storyState, on
       ) : (
         <div ref={containerRef} className="h-full w-full" style={{ touchAction: 'pan-y' }} />
       )}
-
-      {hovered && (
-        <div
-          className="pointer-events-none absolute left-0 top-0 z-30 flex items-center gap-2 rounded-control border border-line bg-surface px-2.5 py-1.5 text-xs text-ink shadow-sm transition-transform duration-75 ease-out"
-          style={{
-            transform: `translate3d(${Math.min(Math.max(hovered.x + 16, 12), 1180)}px, ${Math.max(hovered.y - 36, 12)}px, 0)`,
-          }}
-        >
-          <span
-            className="h-3 w-3 rounded-full border border-line"
-            style={{ backgroundColor: hovered.family.hex }}
-          />
-          <span className="font-semibold">{hovered.family.name}</span>
-          <span className="font-mono text-ink-muted">{hovered.family.hex}</span>
-        </div>
-      )}
     </div>
   );
 }
@@ -119,4 +106,5 @@ ColorSpaceCanvas.propTypes = {
   activeGroup: PropTypes.string.isRequired,
   storyState: PropTypes.object,
   onSelectFamily: PropTypes.func.isRequired,
+  onHoverFamily: PropTypes.func,
 };

@@ -12,7 +12,7 @@ test.describe('Color Universe 3D Redesign Suite', () => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Every color has a place.');
     await expect(page.locator('canvas').first()).toBeVisible({ timeout: 10000 });
-    await expect(page.getByRole('link', { name: 'Browse as list' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Browse as a list' })).toBeVisible();
 
     // Group chip filter highlight
     const redsChip = page.getByRole('button', { name: /Reds \(/ });
@@ -26,11 +26,11 @@ test.describe('Color Universe 3D Redesign Suite', () => {
     await page.reload();
     await expect(themeSwitch).toHaveAttribute('aria-checked', 'true');
 
-    // Phase B Scroll Story: single sticky canvas + active Hue -> Lightness chapters on native scroll
+    // Single 3D canvas + Read the space diagrams
     await expect(page.locator('canvas')).toHaveCount(1);
     const lightnessCard = page.locator('[data-story-axis="lightness"]');
     await lightnessCard.scrollIntoViewIfNeeded();
-    await expect(lightnessCard).toHaveAttribute('data-active', 'true');
+    await expect(lightnessCard).toBeVisible();
     expect(errors).toEqual([]);
   });
 

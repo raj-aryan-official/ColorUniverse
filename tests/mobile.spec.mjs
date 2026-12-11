@@ -13,6 +13,8 @@ test.describe('Prompt 4 Mobile UX, Bottom Tab Bar & Settings Sheet', () => {
     await mobileNav.getByRole('link', { name: 'Packs' }).click();
     await expect(page).toHaveURL(/\/packs/);
 
+    await page.getByRole('button', { name: 'More' }).click();
+    await expect(page.getByRole('dialog', { name: 'More pages' })).toBeVisible();
     await page.getByRole('button', { name: 'Settings' }).click();
     const dialog = page.getByRole('dialog', { name: 'Settings' });
     await expect(dialog).toBeVisible();
