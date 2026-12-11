@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import PropTypes from 'prop-types';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { TOOL_LINKS, prefetchRoute } from '../lib/routePrefetch';
+import { prefetchRoute } from '../lib/routePrefetch';
+import { useAppStore } from '../store/useAppStore';
 
 const TABS = [
   { to: '/', label: 'Home', end: true, d: 'M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
@@ -10,8 +10,11 @@ const TABS = [
   { to: '/studio', label: 'Studio', d: 'M4 20l4.5-1.5L19 8l-3-3L5.5 15.5z' },
 ];
 
-export function MobileTabBar({ onOpenSettings }) {
+const FORMATS = ['hex', 'rgb', 'hsl', 'oklch'];
+
+export function MobileTabBar() {
   const location = useLocation();
+  const { copyFormat, setCopyFormat } = useAppStore();
   const [hidden, setHidden] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
 
@@ -39,7 +42,7 @@ export function MobileTabBar({ onOpenSettings }) {
     <>
       {moreOpen && (
         <div
-          className="fixed inset-0 z-40 flex items-end bg-black/45 md:hidden"
+          className="fixed inset-0 z-40 flex items-end bg-black/45 lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="More pages"
@@ -47,45 +50,60 @@ export function MobileTabBar({ onOpenSettings }) {
             if (e.target === e.currentTarget) setMoreOpen(false);
           }}
         >
-          <div className="w-full space-y-4 rounded-t-card border-t border-line bg-surface p-5 pb-20 shadow-xl">
+          <div className="w-full space-y-4 rounded-t-card border-t border-line bg-surface p-4 pb-20">
             <div className="flex items-center justify-between border-b border-line pb-2.5">
-              <h2 className="font-display text-lg font-bold text-ink">More tools</h2>
+              <h2 className="font-display text-lg font-medium text-ink">More</h2>
               <button
                 type="button"
                 onClick={() => setMoreOpen(false)}
-                className="rounded border border-line px-3 py-1 font-mono text-xs text-ink focus-ring"
+                className="min-h-11 rounded border border-line px-3 font-mono text-xs text-ink focus-ring"
               >
                 Close
               </button>
             </div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-3 gap-2">
+              <Link
+                to="/tools/generate"
+                onClick={() => setMoreOpen(false)}
+                className="flex min-h-11 items-center justify-center rounded-control border border-line bg-surface-2 px-3 text-xs font-semibold text-ink focus-ring"
+              >
+                Tools
+              </Link>
               <Link
                 to="/space"
                 onClick={() => setMoreOpen(false)}
-                className="min-h-11 rounded-control border border-line bg-surface-2 px-3 py-2 text-xs font-semibold text-ink focus-ring"
+                className="flex min-h-11 items-center justify-center rounded-control border border-line bg-surface-2 px-3 text-xs font-semibold text-ink focus-ring"
               >
-                3D Space
+                Space
               </Link>
-              {TOOL_LINKS.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  onClick={() => setMoreOpen(false)}
-                  className="min-h-11 rounded-control border border-line bg-surface-2 px-3 py-2 text-xs font-semibold text-ink focus-ring"
-                >
-                  {item.label}
-                </Link>
-              ))}
-              <button
-                type="button"
-                onClick={() => {
-                  setMoreOpen(false);
-                  onOpenSettings();
-                }}
-                className="min-h-11 rounded-control border border-line bg-ink px-3 py-2 text-left text-xs font-semibold text-bg focus-ring"
+              <Link
+                to="/saved"
+                onClick={() => setMoreOpen(false)}
+                className="flex min-h-11 items-center justify-center rounded-control border border-line bg-surface-2 px-3 text-xs font-semibold text-ink focus-ring"
               >
-                Settings
-              </button>
+                Saved
+              </Link>
+            </div>
+            <div className="space-y-2">
+              <p className="font-mono text-xs text-ink-muted">Copy format</p>
+              <div role="group" aria-label="Copy format" className="grid grid-cols-4 gap-2">
+                {FORMATS.map((fmt) => {
+                  const active = copyFormat === fmt;
+                  return (
+                    <button
+                      key={fmt}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setCopyFormat(fmt)}
+                      className={`min-h-11 rounded-control border font-mono text-xs font-semibold focus-ring ${
+                        active ? 'border-ink bg-ink text-bg' : 'border-line bg-surface-2 text-ink'
+                      }`}
+                    >
+                      {fmt.toUpperCase()}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
@@ -93,12 +111,12 @@ export function MobileTabBar({ onOpenSettings }) {
 
       <nav
         aria-label="Mobile navigation"
-        className={`fixed bottom-0 left-0 right-0 z-40 border-t border-line bg-surface/95 transition-transform duration-200 md:hidden ${
+        className={`fixed bottom-0 left-0 right-0 z-40 border-t border-line bg-surface transition-transform duration-200 lg:hidden ${
           hidden && !moreOpen ? 'translate-y-full' : 'translate-y-0'
         }`}
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
-        <div className="relative grid h-14 grid-cols-5">
+        <div className="relative grid h-[52px] grid-cols-5">
           <span
             aria-hidden="true"
             className="absolute top-0 h-0.5 w-1/5 bg-ink transition-transform duration-200"
@@ -111,12 +129,12 @@ export function MobileTabBar({ onOpenSettings }) {
               end={tab.end}
               onMouseEnter={() => prefetchRoute(tab.to)}
               className={({ isActive }) =>
-                `flex flex-col items-center justify-center gap-0.5 text-xs focus-ring ${
-                  isActive ? 'font-semibold text-ink' : 'text-ink-muted'
+                `flex min-h-11 flex-col items-center justify-center gap-0.5 text-xs font-medium focus-ring ${
+                  isActive ? 'text-ink' : 'text-ink-muted'
                 }`
               }
             >
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                 <path d={tab.d} />
               </svg>
               <span>{tab.label}</span>
@@ -124,13 +142,13 @@ export function MobileTabBar({ onOpenSettings }) {
           ))}
           <button
             type="button"
-            onClick={() => setMoreOpen((o) => !o)}
             aria-expanded={moreOpen}
-            className={`flex flex-col items-center justify-center gap-0.5 text-xs focus-ring ${
-              moreOpen ? 'font-semibold text-ink' : 'text-ink-muted'
+            onClick={() => setMoreOpen((o) => !o)}
+            className={`flex min-h-11 flex-col items-center justify-center gap-0.5 text-xs font-medium focus-ring ${
+              moreOpen ? 'text-ink' : 'text-ink-muted'
             }`}
           >
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
               <circle cx="6" cy="12" r="1.5" />
               <circle cx="12" cy="12" r="1.5" />
               <circle cx="18" cy="12" r="1.5" />
@@ -142,7 +160,3 @@ export function MobileTabBar({ onOpenSettings }) {
     </>
   );
 }
-
-MobileTabBar.propTypes = {
-  onOpenSettings: PropTypes.func.isRequired,
-};

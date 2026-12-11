@@ -7,7 +7,7 @@ import { HueWheelSvg } from '../components/studio/HueWheelSvg';
 import { Oklch3DPicker } from '../components/studio/Oklch3DPicker';
 import { useAppStore } from '../store/useAppStore';
 
-export default function ConvertPage() {
+export default function ConvertPage({ embedded = false }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const { copyColorValue, toggleCompareColor } = useAppStore();
   const [rawInput, setRawInput] = useState(() => searchParams.get('c') || '#2F45D9');
@@ -33,12 +33,13 @@ export default function ConvertPage() {
     setSearchParams({ c: nextHex.slice(1) }, { replace: true });
   };
 
+  const HeadingTag = embedded ? 'h2' : 'h1';
   return (
-    <div className="mx-auto w-full max-w-[1360px] space-y-8 px-4 py-10 sm:px-6 lg:px-8">
-      <header className="space-y-1.5 border-b border-line pb-6">
-        <h1 className="font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+    <div className={embedded ? 'space-y-3' : 'mx-auto w-full max-w-[1440px] space-y-3 px-3 py-3 sm:px-5'}>
+      <header className="space-y-1 rounded-card border border-line bg-surface p-4">
+        <HeadingTag className="font-display text-2xl font-medium tracking-tight text-ink sm:text-3xl">
           Color converter
-        </h1>
+        </HeadingTag>
         <p className="text-sm text-ink-muted">
           Paste HEX, rgb(), hsl(), oklch(), or any CSS color name to convert formats, inspect nearest families, and generate tints, shades, and tones.
         </p>

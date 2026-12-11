@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { contrastRatio, deriveRoles, findNearestPassingLightness, oklabDistance } from '../lib/color';
 import { useAppStore } from '../store/useAppStore';
 
-export default function DoctorPage() {
+export default function DoctorPage({ embedded = false }) {
   const { copyPlainText } = useAppStore();
   const [rawInput, setRawInput] = useState('#2F45D9, #344AE0, #E63946, #F8FAFC, #94A3B8');
 
@@ -39,12 +39,13 @@ export default function DoctorPage() {
     setRawInput([r.primary, r.secondary, r.accent, r.neutral, r.success, r.warning, r.error, r.info].join(', '));
   };
 
+  const HeadingTag = embedded ? 'h2' : 'h1';
   return (
-    <div className="mx-auto w-full max-w-[1360px] space-y-8 px-4 py-10 sm:px-6 lg:px-8">
-      <header className="space-y-1.5 border-b border-line pb-6">
-        <h1 className="font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+    <div className={embedded ? 'space-y-3' : 'mx-auto w-full max-w-[1440px] space-y-3 px-3 py-3 sm:px-5'}>
+      <header className="space-y-1 rounded-card border border-line bg-surface p-4">
+        <HeadingTag className="font-display text-2xl font-medium tracking-tight text-ink sm:text-3xl">
           Palette doctor
-        </h1>
+        </HeadingTag>
         <p className="text-sm text-ink-muted">
           Paste hex values or a CSS block to detect near-duplicates, contrast failures, and missing semantic roles.
         </p>

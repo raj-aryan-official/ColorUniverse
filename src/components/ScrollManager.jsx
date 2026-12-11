@@ -4,19 +4,13 @@ import { useLocation, useNavigationType } from 'react-router-dom';
 const scrollPositions = new Map();
 
 const ROUTE_META = [
-  { match: /^\/$/, title: 'Color Universe — Every color has a place', desc: 'Interactive 3D OKLCH color space, 634 color families, 477 UI packs, and live studio.' },
+  { match: /^\/$/, title: 'Color Universe — Find the color. Build the palette. Ship it.', desc: 'Interactive 3D OKLCH color space, 634 color families, 477 UI packs, and live studio.' },
   { match: /^\/colors$/, title: 'Color Families — Color Universe', desc: 'Browse 634 unique OKLCH color families deduplicated and grouped by hue.' },
   { match: /^\/space$/, title: '3D Space Explorer — Color Universe', desc: 'Explore 634 color families in 3D OKLCH cylinder, RGB cube, and HSL double cone.' },
   { match: /^\/colors\//, title: 'Color Family — Color Universe', desc: 'Inspect 11-step anchored OKLCH scale, 3D hue slice, and copyable formats.' },
   { match: /^\/packs$/, title: 'UI Packs — Color Universe', desc: 'Explore 477 contrast-checked UI palette packs across 12 product archetypes.' },
   { match: /^\/studio/, title: 'Palette Studio — Color Universe', desc: 'Live OKLCH semantic role studio with hue wheel, contrast checker, and 3D preview.' },
-  { match: /^\/generate\/image/, title: 'Image to Palette — Color Universe', desc: 'Extract dominant palettes from images locally in your browser.' },
-  { match: /^\/generate/, title: 'Palette Generator — Color Universe', desc: 'Generate harmony-aware 5-color palettes with locks, undo/redo, and URL sharing.' },
-  { match: /^\/gradient/, title: 'Gradient Maker — Color Universe', desc: 'Build OKLCH-interpolated CSS, Tailwind, and SVG gradients.' },
-  { match: /^\/contrast/, title: 'Contrast Checker — Color Universe', desc: 'Check WCAG 2.1 and APCA contrast ratios with one-click lightness fixes.' },
-  { match: /^\/convert/, title: 'Color Converter — Color Universe', desc: 'Convert HEX, RGB, HSL, OKLCH, and CSS names with tints, shades, and tones.' },
-  { match: /^\/doctor/, title: 'Palette Doctor — Color Universe', desc: 'Audit hex lists and CSS for duplicates, contrast failures, and missing semantic roles.' },
-  { match: /^\/learn/, title: 'Learn OKLCH — Color Universe', desc: 'Short interactive guides on Hue, Chroma, Lightness, Contrast, and UI scales.' },
+  { match: /^\/tools/, title: 'Tools — Color Universe', desc: 'Generate palettes, extract colors from images, build OKLCH gradients, check contrast, convert formats, and audit palettes.' },
   { match: /^\/saved$/, title: 'Saved Palettes — Color Universe', desc: 'Manage saved custom palettes stored locally in your browser.' },
 ];
 
@@ -99,9 +93,13 @@ export function ScrollManager() {
     const timer2 = setTimeout(() => {
       tryFocus();
     }, 400);
+    const timer3 = setTimeout(() => {
+      tryFocus();
+    }, 750);
     return () => {
       clearTimeout(timer1);
       clearTimeout(timer2);
+      clearTimeout(timer3);
     };
   }, [location.pathname]);
 

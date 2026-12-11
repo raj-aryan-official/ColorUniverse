@@ -18,7 +18,7 @@ test.describe('Part 2 Core Tools (Cmd+K, Generate, Contrast, Convert, Compare)',
     page,
   }) => {
     await page.goto('/generate');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Palette generator');
+    await expect(page.getByRole('heading', { name: 'Palette generator' })).toBeVisible();
     await page.getByRole('button', { name: 'Generate (Space)' }).click();
     await expect(page).toHaveURL(/\/generate\?c=[0-9A-F-]+/i);
 
@@ -34,7 +34,7 @@ test.describe('Part 2 Core Tools (Cmd+K, Generate, Contrast, Convert, Compare)',
     page,
   }) => {
     await page.goto('/contrast?fg=EF4444&bg=F8FAFC');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Contrast checker');
+    await expect(page.getByRole('heading', { name: 'Contrast checker' })).toBeVisible();
     const fixBtn = page.getByRole('button', { name: 'Fix it' });
     await expect(fixBtn).toBeVisible();
     await fixBtn.click();
@@ -44,7 +44,7 @@ test.describe('Part 2 Core Tools (Cmd+K, Generate, Contrast, Convert, Compare)',
 
   test('Converter parses CSS color names and shows nearest families + scales', async ({ page }) => {
     await page.goto('/convert');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Color converter');
+    await expect(page.getByRole('heading', { name: 'Color converter' })).toBeVisible();
     const input = page.getByLabel('Color input');
     await input.fill('rebeccapurple');
     await expect(page).toHaveURL(/c=663399/);
@@ -84,41 +84,35 @@ test.describe('Part 2 Core Tools (Cmd+K, Generate, Contrast, Convert, Compare)',
     page,
   }) => {
     await page.goto('/generate/image');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Image to palette');
+    await expect(page.getByRole('heading', { name: 'Image to palette' })).toBeVisible();
     await expect(page.getByRole('button', { name: /Swatch 1/ })).toBeVisible();
 
     await page.goto('/gradient');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Gradient maker');
+    await expect(page).toHaveURL(/\/tools\/gradient/);
+    await expect(page.getByRole('heading', { name: 'Gradient maker' })).toBeVisible();
     await page.getByRole('button', { name: 'radial' }).click();
     await expect(page.locator('pre')).toContainText('radial-gradient');
 
     await page.goto('/learn');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hue, chroma, and lightness');
+    await expect(page).toHaveURL(/\/tools\/generate/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tools');
+    await page.locator('summary', { hasText: 'Why?' }).click();
     await page.keyboard.press('?');
     await expect(page.getByRole('dialog', { name: 'Keyboard shortcuts' })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog', { name: 'Keyboard shortcuts' })).toHaveCount(0);
   });
 
-  test('Home Guided Start flow, Four Things, Color of the Day, and Recently Copied work', async ({
+  test('Home Swatch book interactive tiles work (TRY ladder, Generate, Contrast, Studio)', async ({
     page,
   }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: 'What are you making?' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Four things you can do' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Find the color. Build the palette. Ship it.');
 
-    await page.getByRole('button', { name: /Website Editorial/i }).click();
-    await page.getByRole('button', { name: 'bold', exact: true }).click();
-    await expect(page.getByText('Recommended starting points')).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Make my own' })).toHaveAttribute('href', /\/packs\?q=bold/);
-
-    // Reload should remember guided choice
-    await page.reload();
-    await expect(page.getByRole('button', { name: /Continue where you left off/i })).toBeVisible();
-
-    // Copy from Color of the Day populates Recently copied
-    await page.getByRole('button', { name: 'Copy primary' }).click();
-    await expect(page.getByText('Recently copied:')).toBeVisible();
+    await page.getByRole('region', { name: 'Interactive scale step demo' }).getByRole('button', { name: '500' }).click();
+    await page.getByRole('button', { name: 'Roll harmony' }).click();
+    await page.getByRole('region', { name: 'Live studio preview' }).getByRole('button', { name: '700' }).first().click();
+    await expect(page.getByText(/Recolored from #/)).toBeVisible();
   });
 
   test('Packs overhaul filters, compares, switches 6 Studio templates, and runs Palette Doctor', async ({
@@ -136,7 +130,8 @@ test.describe('Part 2 Core Tools (Cmd+K, Generate, Contrast, Convert, Compare)',
     await expect(page.getByRole('heading', { name: 'Similar packs' })).toBeVisible();
 
     await page.goto('/doctor');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Palette doctor');
+    await expect(page).toHaveURL(/\/tools\/doctor/);
+    await expect(page.getByRole('heading', { name: 'Palette doctor' })).toBeVisible();
     await page.getByRole('button', { name: /Fix & fill semantic roles/ }).click();
     await expect(page.getByText('Detected colors (8)')).toBeVisible();
   });

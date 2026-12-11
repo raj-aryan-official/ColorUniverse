@@ -33,7 +33,8 @@ test.describe('Prompt 1 Foundation: Clipped-Text Detector & Eclipse Toggle', () 
               if (
                 el.closest('[aria-hidden="true"]') ||
                 el.closest('[aria-label="Color families ticker"]') ||
-                el.closest('[aria-label="Filter 3D space by color group"]')
+                el.closest('[aria-label^="Filter 3D space by color group"]') ||
+                el.closest('[aria-label="Featured UI packs scroller"]')
               ) {
                 continue;
               }

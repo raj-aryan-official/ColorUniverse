@@ -29,6 +29,7 @@ export function createOkLchScene({
     return { updateTheme: () => {}, updateGroup: () => {}, updateStory: () => {}, dispose: () => {} };
   }
 
+  THREE.ColorManagement.enabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NoToneMapping;
   const maxDpr = window.innerWidth < 768 ? 1.5 : 2;
@@ -62,7 +63,12 @@ export function createOkLchScene({
 
   const count = families.length;
   const sphereGeo = new THREE.SphereGeometry(0.38, 16, 12);
-  const sphereMat = new THREE.MeshStandardMaterial({ roughness: 0.3, metalness: 0.05, transparent: false, opacity: 1 });
+  const sphereMat = new THREE.MeshStandardMaterial({
+    roughness: 0.3,
+    metalness: 0.05,
+    transparent: false,
+    opacity: 1,
+  });
   const mesh = new THREE.InstancedMesh(sphereGeo, sphereMat, count);
   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   mesh.frustumCulled = false;
@@ -71,7 +77,7 @@ export function createOkLchScene({
 
   const positions = getBasePositions(families);
   const baseColors = families.map((f) => new THREE.Color(f.hex));
-  const bgColor = new THREE.Color(initialTheme === 'dark' ? '#0B0B0F' : '#F6F4EE');
+  const bgColor = new THREE.Color(initialTheme === 'dark' ? '#0C0C10' : '#F7F5EF');
   const currentScales = new Float32Array(count).fill(reduceMotion ? 1 : 0.01);
   const pushX = new Float32Array(count);
   const pushY = new Float32Array(count);
@@ -232,7 +238,7 @@ export function createOkLchScene({
   return {
     updateTheme(nextTheme) {
       const dark = nextTheme === 'dark';
-      bgColor.set(dark ? '#0B0B0F' : '#F6F4EE');
+      bgColor.set(dark ? '#0C0C10' : '#F7F5EF');
       lightTargets.hemi = dark ? 0.72 : 1.25;
       lightTargets.key = dark ? 1.25 : 1.55;
       lightTargets.rim = dark ? 1.35 : 0.65;

@@ -4,7 +4,7 @@ import { formatColor, readableOn } from '../lib/color';
 import { encodePaletteParam } from '../lib/colorTools';
 import { useAppStore } from '../store/useAppStore';
 
-export default function ImagePalettePage() {
+export default function ImagePalettePage({ embedded = false }) {
   const { copyFormat, copyColorValue } = useAppStore();
   const canvasRef = useRef(null);
   const workerRef = useRef(null);
@@ -91,13 +91,14 @@ export default function ImagePalettePage() {
     }
   };
 
+  const HeadingTag = embedded ? 'h2' : 'h1';
   return (
-    <div className="mx-auto w-full max-w-[1360px] space-y-8 px-4 py-10 sm:px-6 lg:px-8">
-      <header className="flex flex-col gap-4 border-b border-line pb-6 md:flex-row md:items-end md:justify-between">
-        <div className="space-y-1.5">
-          <h1 className="font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+    <div className={embedded ? 'space-y-3' : 'mx-auto w-full max-w-[1440px] space-y-3 px-3 py-3 sm:px-5'}>
+      <header className="flex flex-col gap-3 rounded-card border border-line bg-surface p-4 md:flex-row md:items-end md:justify-between">
+        <div className="space-y-1">
+          <HeadingTag className="font-display text-2xl font-medium tracking-tight text-ink sm:text-3xl">
             Image to palette
-          </h1>
+          </HeadingTag>
           <p className="text-sm text-ink-muted">
             {status} Images stay in your browser and never upload.
           </p>

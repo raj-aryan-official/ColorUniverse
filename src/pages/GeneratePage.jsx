@@ -8,7 +8,7 @@ import { useAppStore } from '../store/useAppStore';
 
 const DRAFT_KEY = 'cu3d-gen-draft';
 
-export default function GeneratePage() {
+export default function GeneratePage({ embedded = false }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const { copyFormat, copyColorValue, copyPlainText, savePack, toggleCompareColor } = useAppStore();
 
@@ -112,13 +112,14 @@ export default function GeneratePage() {
     );
   };
 
+  const HeadingTag = embedded ? 'h2' : 'h1';
   return (
-    <div className="mx-auto w-full max-w-[1360px] space-y-6 px-4 py-10 sm:px-6 lg:px-8">
-      <header className="flex flex-col gap-4 border-b border-line pb-6 md:flex-row md:items-end md:justify-between">
-        <div className="space-y-1.5">
-          <h1 className="font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+    <div className={embedded ? 'space-y-3' : 'mx-auto w-full max-w-[1440px] space-y-3 px-3 py-3 sm:px-5'}>
+      <header className="flex flex-col gap-3 rounded-card border border-line bg-surface p-4 md:flex-row md:items-end md:justify-between">
+        <div className="space-y-1">
+          <HeadingTag className="font-display text-2xl font-medium tracking-tight text-ink sm:text-3xl">
             Palette generator
-          </h1>
+          </HeadingTag>
           <p className="text-sm text-ink-muted">
             Press Space for a harmony palette. Lock columns, reorder with Alt+Arrows, or share the URL.
           </p>

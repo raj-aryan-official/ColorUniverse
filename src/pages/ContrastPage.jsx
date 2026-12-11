@@ -19,7 +19,7 @@ function PassBadge({ label, pass }) {
   );
 }
 
-export default function ContrastPage() {
+export default function ContrastPage({ embedded = false }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const [fg, setFg] = useState(() => parseAnyColor(searchParams.get('fg')) || '#14130F');
   const [bg, setBg] = useState(() => parseAnyColor(searchParams.get('bg')) || '#F6F4EE');
@@ -37,12 +37,13 @@ export default function ContrastPage() {
   const apca = apcaContrast(fg, bg);
   const fix = ratio < 4.5 ? computeFixSuggestion(fg, bg, 4.5) : null;
 
+  const HeadingTag = embedded ? 'h2' : 'h1';
   return (
-    <div className="mx-auto w-full max-w-[1360px] space-y-8 px-4 py-10 sm:px-6 lg:px-8">
-      <header className="space-y-1.5 border-b border-line pb-6">
-        <h1 className="font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+    <div className={embedded ? 'space-y-3' : 'mx-auto w-full max-w-[1440px] space-y-3 px-3 py-3 sm:px-5'}>
+      <header className="space-y-1 rounded-card border border-line bg-surface p-4">
+        <HeadingTag className="font-display text-2xl font-medium tracking-tight text-ink sm:text-3xl">
           Contrast checker
-        </h1>
+        </HeadingTag>
         <p className="text-sm text-ink-muted">
           Check WCAG 2.1 AA/AAA ratios and APCA Lc values, preview color blindness, and fix failing pairs.
         </p>

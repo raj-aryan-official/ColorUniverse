@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { AppProvider } from './store/AppProvider';
 import { Layout } from './components/Layout';
@@ -12,16 +12,15 @@ const SpacePage = lazy(() => import('./pages/SpacePage'));
 const FamilyPage = lazy(() => import('./pages/FamilyPage'));
 const PacksPage = lazy(() => import('./pages/PacksPage'));
 const StudioPage = lazy(() => import('./pages/StudioPage'));
-const GeneratePage = lazy(() => import('./pages/GeneratePage'));
-const ImagePalettePage = lazy(() => import('./pages/ImagePalettePage'));
-const GradientPage = lazy(() => import('./pages/GradientPage'));
-const ContrastPage = lazy(() => import('./pages/ContrastPage'));
-const ConvertPage = lazy(() => import('./pages/ConvertPage'));
-const DoctorPage = lazy(() => import('./pages/DoctorPage'));
-const LearnPage = lazy(() => import('./pages/LearnPage'));
+const ToolsPage = lazy(() => import('./pages/ToolsPage'));
 const SavedPage = lazy(() => import('./pages/SavedPage'));
 const DevTogglesPage = lazy(() => import('./pages/DevTogglesPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+
+function RedirectWithSearch({ to }) {
+  const { search } = useLocation();
+  return <Navigate to={`${to}${search}`} replace />;
+}
 
 function PageSkeleton() {
   return (
@@ -53,14 +52,16 @@ function AppRoutes() {
               <Route path="/colors/:slug" element={<FamilyPage />} />
               <Route path="/packs" element={<PacksPage />} />
               <Route path="/studio" element={<StudioPage />} />
-              <Route path="/generate" element={<GeneratePage />} />
-              <Route path="/generate/image" element={<ImagePalettePage />} />
-              <Route path="/gradient" element={<GradientPage />} />
-              <Route path="/contrast" element={<ContrastPage />} />
-              <Route path="/convert" element={<ConvertPage />} />
-              <Route path="/doctor" element={<DoctorPage />} />
-              <Route path="/learn" element={<LearnPage />} />
-              <Route path="/learn/:topic" element={<LearnPage />} />
+              <Route path="/tools" element={<ToolsPage />} />
+              <Route path="/tools/:tab" element={<ToolsPage />} />
+              <Route path="/generate" element={<RedirectWithSearch to="/tools/generate" />} />
+              <Route path="/generate/image" element={<RedirectWithSearch to="/tools/image" />} />
+              <Route path="/gradient" element={<RedirectWithSearch to="/tools/gradient" />} />
+              <Route path="/contrast" element={<RedirectWithSearch to="/tools/contrast" />} />
+              <Route path="/convert" element={<RedirectWithSearch to="/tools/convert" />} />
+              <Route path="/doctor" element={<RedirectWithSearch to="/tools/doctor" />} />
+              <Route path="/learn" element={<RedirectWithSearch to="/tools/generate" />} />
+              <Route path="/learn/:topic" element={<RedirectWithSearch to="/tools/generate" />} />
               <Route path="/saved" element={<SavedPage />} />
               <Route path="/dev/toggles" element={<DevTogglesPage />} />
               <Route path="*" element={<NotFoundPage />} />

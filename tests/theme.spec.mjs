@@ -54,6 +54,7 @@ test.describe('Part 4 Light & Dark Mode Design Audit', () => {
   });
 
   test('passes color-contrast in Light and Dark mode at 390px and 1440px', async ({ page }) => {
+    test.setTimeout(90000);
     for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 844 });
       for (const dark of [false, true]) {
@@ -64,7 +65,8 @@ test.describe('Part 4 Light & Dark Mode Design Audit', () => {
         }
         for (const route of ROUTES) {
           await page.goto(route);
-          await page.waitForLoadState('networkidle');
+          await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+          await page.waitForTimeout(120);
           const res = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
           expect(
             res.violations,

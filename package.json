@@ -8,6 +8,7 @@
     "build": "vite build",
     "test": "vitest run",
     "lint": "eslint .",
+    "lint:copy": "node scripts/lint-copy.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

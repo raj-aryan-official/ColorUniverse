@@ -65,6 +65,7 @@
     --on-accent: #0C0C10;
     --ambient: var(--accent);
     --shadow: rgba(0, 0, 0, 0.6);
+    --gap: 12px;
 
     --bg-rgb: 12 12 16;
     --surface-rgb: 21 21 27;
@@ -298,5 +299,27 @@ h2:focus,
   .btn-motion:hover,
   .btn-motion:active {
     transform: none !important;
+  }
+}
+
+.tile-intro {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+:root[data-theme='dark'] .tile-intro,
+.dark .tile-intro {
+  background-color: var(--surface-3);
+  color: var(--ink);
+}
+.tile-lift {
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+.tile-lift:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile-lift:hover {
+    transform: none;
   }
 }

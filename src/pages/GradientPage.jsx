@@ -16,7 +16,7 @@ const PRESETS = Array.from({ length: 30 }, (_, i) => {
   };
 });
 
-export default function GradientPage() {
+export default function GradientPage({ embedded = false }) {
   const { copyPlainText } = useAppStore();
   const [kind, setKind] = useState('linear');
   const [angle, setAngle] = useState(125);
@@ -54,12 +54,13 @@ export default function GradientPage() {
     return `background: ${cssGradient};`;
   }, [angle, cssGradient, formatTab, smoothStops]);
 
+  const HeadingTag = embedded ? 'h2' : 'h1';
   return (
-    <div className="mx-auto w-full max-w-[1360px] space-y-8 px-4 py-10 sm:px-6 lg:px-8">
-      <header className="space-y-1.5 border-b border-line pb-6">
-        <h1 className="font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+    <div className={embedded ? 'space-y-3' : 'mx-auto w-full max-w-[1440px] space-y-3 px-3 py-3 sm:px-5'}>
+      <header className="space-y-1 rounded-card border border-line bg-surface p-4">
+        <HeadingTag className="font-display text-2xl font-medium tracking-tight text-ink sm:text-3xl">
           Gradient maker
-        </h1>
+        </HeadingTag>
         <p className="text-sm text-ink-muted">
           Build linear, radial, and conic gradients interpolated through OKLCH so transitions stay vivid.
         </p>

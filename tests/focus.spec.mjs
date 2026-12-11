@@ -22,7 +22,8 @@ test.describe('Prompt v5: Blue-Line Focus Fix, Header & True-Color 3D Hero', () 
     // (b) Client-side navigation moves focus to h1 with outlineStyle === 'none'
     await page.getByRole('link', { name: 'Browse as a list' }).click();
     await expect(page).toHaveURL(/\/colors/);
-    await page.waitForTimeout(500);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await page.waitForTimeout(800);
     const navFocus = await page.evaluate(() => {
       const el = document.activeElement;
       return {
@@ -46,22 +47,19 @@ test.describe('Prompt v5: Blue-Line Focus Fix, Header & True-Color 3D Hero', () 
     expect(tabFocus.outline).not.toBe('none');
   });
 
-  test('Desktop header is 64px with Tools menu; Mobile top bar is 56px with More sheet', async ({
+  test('Desktop header is 56px with Tools link; Mobile top bar is 52px with More sheet', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 844 });
     await page.goto('/');
     const desktopHeaderH = await page.locator('header').evaluate((el) => el.getBoundingClientRect().height);
-    expect(Math.round(desktopHeaderH)).toBeLessThanOrEqual(66);
+    expect(Math.round(desktopHeaderH)).toBeLessThanOrEqual(58);
 
-    await page.getByRole('button', { name: /Tools/ }).click();
-    await expect(page.getByRole('region', { name: 'Tools menu' })).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(page.getByRole('region', { name: 'Tools menu' })).toHaveCount(0);
+    await expect(page.locator('header').getByRole('link', { name: 'Tools' })).toBeVisible();
 
     await page.setViewportSize({ width: 390, height: 844 });
     const mobileHeaderH = await page.locator('header').evaluate((el) => el.getBoundingClientRect().height);
-    expect(Math.round(mobileHeaderH)).toBeLessThanOrEqual(58);
+    expect(Math.round(mobileHeaderH)).toBeLessThanOrEqual(54);
 
     await page.getByRole('button', { name: 'More' }).click();
     await expect(page.getByRole('dialog', { name: 'More pages' })).toBeVisible();
@@ -72,7 +70,7 @@ test.describe('Prompt v5: Blue-Line Focus Fix, Header & True-Color 3D Hero', () 
     await page.goto('/');
     const canvas = page.locator('canvas').first();
     await expect(canvas).toBeVisible({ timeout: 10000 });
-    await page.waitForTimeout(700);
+    await page.waitForTimeout(1400);
 
     // Sample rendered canvas pixels to confirm non-empty, colorful sRGB output
     const stats = await canvas.evaluate((c) => {
