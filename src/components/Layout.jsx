@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { Logo } from './Logo';
@@ -32,6 +33,18 @@ const COPY_FORMATS = [
 
 export function Layout({ children }) {
   const { theme, toggleTheme, copyFormat, setCopyFormat, toast, setCmdOpen } = useAppStore();
+  const [offline, setOffline] = useState(() => (typeof navigator !== 'undefined' ? !navigator.onLine : false));
+
+  useEffect(() => {
+    const onOffline = () => setOffline(true);
+    const onOnline = () => setOffline(false);
+    window.addEventListener('offline', onOffline);
+    window.addEventListener('online', onOnline);
+    return () => {
+      window.removeEventListener('offline', onOffline);
+      window.removeEventListener('online', onOnline);
+    };
+  }, []);
 
   return (
     <div className="flex min-h-screen flex-col bg-bg text-ink">
@@ -101,6 +114,11 @@ export function Layout({ children }) {
       </header>
 
       <main id="main" className="flex-1">
+        {offline && (
+          <div role="status" className="border-b border-line bg-surface-2 px-4 py-2 text-center text-xs font-medium text-ink">
+            You are offline. Browsing still works.
+          </div>
+        )}
         {children}
       </main>
 
