@@ -1,38 +1,19 @@
-import { useEffect, useState } from 'react';
-import { useAppStore } from '../store/useAppStore';
-import { HeroStrip } from '../components/hero-strip/HeroStrip';
-import { ColorTickerV7 } from '../components/home-v7/ColorTickerV7';
-import { PacksDeckV7 } from '../components/home-v7/PacksDeckV7';
-import { SplitFlapBoardV7 } from '../components/home-v7/SplitFlapBoardV7';
-import { BentoProofV7 } from '../components/home-v7/BentoProofV7';
-import { ClosingCtaV7 } from '../components/home-v7/ClosingCtaV7';
+import { HeroV10 } from '../components/home-v10/HeroV10';
+import { LivePreviewV10 } from '../components/home-v10/LivePreviewV10';
+import { SpectrumBarV10 } from '../components/home-v10/SpectrumBarV10';
+import { PacksGridV10 } from '../components/home-v10/PacksGridV10';
+import { ToolsTilesV10 } from '../components/home-v10/ToolsTilesV10';
+import { ClosingBandV10 } from '../components/home-v10/ClosingBandV10';
 
 export default function HomePage() {
-  const { theme } = useAppStore();
-  const [customPrimary, setCustomPrimary] = useState(null);
-  const primaryHex = customPrimary || (theme === 'dark' ? '#8C9BFF' : '#2F45D9');
-
-  useEffect(() => {
-    if (customPrimary) {
-      document.documentElement.style.setProperty('--accent', customPrimary);
-    } else {
-      document.documentElement.style.removeProperty('--accent');
-    }
-    return () => {
-      document.documentElement.style.removeProperty('--accent');
-    };
-  }, [customPrimary]);
-
   return (
     <div className="space-y-8 lg:space-y-12">
-      <div>
-        <HeroStrip onSelectPrimary={setCustomPrimary} />
-        <ColorTickerV7 />
-      </div>
-      <PacksDeckV7 />
-      <SplitFlapBoardV7 onSelectPrimary={setCustomPrimary} />
-      <BentoProofV7 primaryHex={primaryHex} onSelectPrimary={setCustomPrimary} />
-      <ClosingCtaV7 primaryHex={primaryHex} onSelectPrimary={setCustomPrimary} />
+      <HeroV10 />
+      <LivePreviewV10 />
+      <SpectrumBarV10 />
+      <PacksGridV10 />
+      <ToolsTilesV10 />
+      <ClosingBandV10 />
     </div>
   );
 }
