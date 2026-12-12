@@ -136,7 +136,9 @@
     font-family: 'Fraunces Variable', 'Noto Serif Devanagari', Georgia, serif;
   }
 
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     text-wrap: balance;
   }
 
@@ -156,19 +158,27 @@
     caret-color: var(--accent);
   }
 
-  h1, h2, h3, .font-display {
+  h1,
+  h2,
+  h3,
+  .font-display {
     font-family: 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif;
     font-optical-sizing: auto;
     font-variation-settings: 'SOFT' 40;
     font-weight: 490;
   }
 
-  .dark h1, .dark h2, .dark h3, .dark .font-display {
+  .dark h1,
+  .dark h2,
+  .dark h3,
+  .dark .font-display {
     font-weight: 470;
     letter-spacing: 0.005em;
   }
 
-  code, pre, .font-mono {
+  code,
+  pre,
+  .font-mono {
     font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
     font-variant-numeric: tabular-nums slashed-zero;
     overflow-wrap: anywhere;
@@ -195,9 +205,11 @@ h2:focus,
 .btn-motion {
   transition: transform 180ms var(--ease-editorial), background-color 180ms var(--ease-editorial), border-color 180ms var(--ease-editorial);
 }
+
 .btn-motion:hover:not(:disabled) {
   transform: translateY(-2px);
 }
+
 .btn-motion:active:not(:disabled) {
   transform: scale(0.98);
 }
@@ -205,6 +217,7 @@ h2:focus,
 .nav-link-line {
   position: relative;
 }
+
 .nav-link-line::after {
   content: '';
   position: absolute;
@@ -217,6 +230,7 @@ h2:focus,
   transform-origin: left center;
   transition: transform 220ms var(--ease-editorial);
 }
+
 .nav-link-line:hover::after,
 .nav-link-line[aria-current='page']::after {
   transform: scaleX(1);
@@ -224,57 +238,206 @@ h2:focus,
 
 /* Marquee strips (90s and 110s opposite directions) */
 @keyframes marquee-left {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
 }
+
 @keyframes marquee-right {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
+  0% {
+    transform: translateX(-50%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
 }
+
 .animate-marquee-slow {
   animation: marquee-left 90s linear infinite;
 }
+
 .animate-marquee-slower {
   animation: marquee-right 110s linear infinite;
 }
 
 /* Three-directions CSS micro-diagrams */
 @keyframes orbit-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
+
 @keyframes chroma-pulse {
-  0%, 100% { transform: scale(0.86); opacity: 0.72; }
-  50% { transform: scale(1.1); opacity: 1; }
+
+  0%,
+  100% {
+    transform: scale(0.86);
+    opacity: 0.72;
+  }
+
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
 }
+
 @keyframes lightness-slide {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(10px); }
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(10px);
+  }
 }
+
 .diagram-hue-ring {
   animation: orbit-spin 16s linear infinite;
 }
+
 .diagram-chroma-dot {
   animation: chroma-pulse 2.6s var(--ease-editorial) infinite;
 }
+
 .diagram-light-bar {
   animation: lightness-slide 3.2s var(--ease-editorial) infinite;
 }
 
-/* Orbiting dot in Logo (steps z-index to pass behind and in front of disc) */
-@keyframes cu-dot-orbit {
-  0% { transform: translate(-15px, 4px) scale(0.9); z-index: 3; }
-  25% { transform: translate(0px, -6px) scale(1); z-index: 3; }
-  49% { transform: translate(15px, -3px) scale(0.9); z-index: 3; }
-  50% { transform: translate(15px, -3px) scale(0.76); z-index: 1; }
-  75% { transform: translate(0px, 6px) scale(0.72); z-index: 1; }
-  99% { transform: translate(-15px, 4px) scale(0.76); z-index: 1; }
-  100% { transform: translate(-15px, 4px) scale(0.9); z-index: 3; }
+/* Skeleton shimmer & shared timeline */
+:root {
+  --sk-highlight: rgba(255, 255, 255, 0.55);
 }
-.cu-orbit-dot {
-  animation: cu-dot-orbit 9s linear infinite;
+
+html.dark {
+  --sk-highlight: rgba(255, 255, 255, 0.06);
 }
-.cu-logo:hover .cu-orbit-dot {
-  animation-duration: 3s;
+
+@keyframes cu-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  78%,
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes cu-sk-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cu-stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cu-skeleton-region {
+  animation: cu-sk-fade-in 150ms cubic-bezier(.2, .8, .2, 1) 120ms both;
+}
+
+.cu-sk {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface-2);
+}
+
+.cu-sk::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent 0%, var(--sk-highlight) 50%, transparent 100%);
+  animation: cu-shimmer 1.7s linear infinite;
+  animation-delay: calc(var(--sk-i, 0) * -80ms);
+  pointer-events: none;
+}
+
+.cu-stagger-item {
+  animation: cu-stagger-in 200ms cubic-bezier(.2, .8, .2, 1) both;
+  animation-delay: calc(min(var(--stagger-i, 0), 8) * 40ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cu-skeleton-region {
+    animation: cu-sk-fade-in 120ms ease 120ms both;
+  }
+
+  .cu-sk::after {
+    display: none;
+    animation: none;
+  }
+
+  .cu-stagger-item {
+    animation: cu-sk-fade-in 120ms ease both;
+    animation-delay: 0ms;
+  }
+}
+
+/* Split disc logo animations */
+@keyframes cu-split-left-enter {
+  from {
+    transform: translateX(-2px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes cu-split-right-enter {
+  from {
+    transform: translateX(2px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes cu-disc-theme-spin {
+  from {
+    transform: rotate(-180deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.cu-disc-left {
+  animation: cu-split-left-enter 500ms cubic-bezier(.2, .8, .2, 1) backwards;
+  transition: fill 400ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.cu-disc-right {
+  animation: cu-split-right-enter 500ms cubic-bezier(.2, .8, .2, 1) backwards;
+  transition: transform 200ms cubic-bezier(.2, .8, .2, 1), fill 400ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.cu-logo:hover .cu-disc-right {
+  transform: translateX(-1.5px);
+}
+
+.cu-disc-rotating {
+  transform-origin: 16px 16px;
+  animation: cu-disc-theme-spin 500ms cubic-bezier(.65, 0, .25, 1);
 }
 
 /* View Transitions API circular reveal for Theme Switch */
@@ -283,19 +446,28 @@ h2:focus,
   animation: none;
   mix-blend-mode: normal;
 }
+
 ::view-transition-new(root) {
   z-index: 9999;
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .animate-marquee-slow,
   .animate-marquee-slower,
   .diagram-hue-ring,
   .diagram-chroma-dot,
+  .cu-disc-left,
+  .cu-disc-right,
+  .cu-disc-rotating {
+    animation: none !important;
+    transition: none !important;
+  }
   .diagram-light-bar,
   .cu-orbit-dot {
     animation: none !important;
   }
+
   .btn-motion:hover,
   .btn-motion:active {
     transform: none !important;
@@ -306,18 +478,22 @@ h2:focus,
   background-color: var(--ink);
   color: var(--bg);
 }
+
 :root[data-theme='dark'] .tile-intro,
 .dark .tile-intro {
   background-color: var(--surface-3);
   color: var(--ink);
 }
+
 .tile-lift {
   transition: transform 200ms ease, border-color 200ms ease;
 }
+
 .tile-lift:hover {
   transform: translateY(-2px);
   border-color: var(--line-strong);
 }
+
 @media (prefers-reduced-motion: reduce) {
   .tile-lift:hover {
     transform: none;
@@ -326,11 +502,9 @@ h2:focus,
 
 /* Scrolltide v7 utilities */
 .hairline-grid-bg {
-  background-image: linear-gradient(
-    to right,
-    color-mix(in srgb, var(--ink) 6%, transparent) 1px,
-    transparent 1px
-  );
+  background-image: linear-gradient(to right,
+      color-mix(in srgb, var(--ink) 6%, transparent) 1px,
+      transparent 1px);
   background-size: calc(100% / 12) 100%;
 }
 
@@ -339,19 +513,19 @@ h2:focus,
   overflow: hidden;
   isolation: isolate;
 }
+
 .focus-blinds-btn::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0 4px,
-    color-mix(in srgb, currentColor 10%, transparent) 4px 8px
-  );
+  background: repeating-linear-gradient(to bottom,
+      transparent 0 4px,
+      color-mix(in srgb, currentColor 10%, transparent) 4px 8px);
   transform: scaleY(1);
   transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
   z-index: -1;
 }
+
 .focus-blinds-btn:hover::before,
 .focus-blinds-btn:focus-visible::before {
   transform: scaleY(0);
@@ -361,37 +535,51 @@ h2:focus,
 .tile-flip-stage {
   perspective: 1000px;
 }
+
 .tile-flip-inner {
   position: relative;
   transform-style: preserve-3d;
   transition: transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+
 .tile-flip-stage:hover .tile-flip-inner,
 .tile-flip-stage:focus-within .tile-flip-inner {
   transform: rotateY(180deg);
 }
+
 .tile-flip-face {
   backface-visibility: hidden;
 }
+
 .tile-flip-back {
   transform: rotateY(180deg);
 }
 
 @keyframes wordmark-hue {
-  0%, 100% { filter: hue-rotate(0deg); }
-  50% { filter: hue-rotate(42deg); }
+
+  0%,
+  100% {
+    filter: hue-rotate(0deg);
+  }
+
+  50% {
+    filter: hue-rotate(42deg);
+  }
 }
+
 .wordmark-bleed {
   animation: wordmark-hue 18s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .focus-blinds-btn::before,
   .tile-flip-inner,
   .wordmark-bleed {
     animation: none !important;
     transition: none !important;
   }
+
   .tile-flip-stage:hover .tile-flip-inner,
   .tile-flip-stage:focus-within .tile-flip-inner {
     transform: none;

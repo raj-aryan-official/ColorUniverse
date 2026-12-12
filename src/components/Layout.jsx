@@ -7,7 +7,7 @@ import { CommandPalette } from './CommandPalette';
 import { CompareTray } from './CompareTray';
 import { ShortcutSheet } from './ShortcutSheet';
 import { useAppStore } from '../store/useAppStore';
-import { prefetchRoute } from '../lib/routePrefetch';
+import { cancelPrefetch, prefetchRoute, schedulePrefetch } from '../lib/routePrefetch';
 import familiesCatalog from '../data/familiesCatalog';
 
 const PRIMARY_LINKS = [
@@ -78,9 +78,8 @@ export function Layout({ children }) {
       </div>
 
       <header
-        className={`sticky top-0 z-30 bg-bg transition-colors duration-300 ${
-          scrolled ? 'border-b border-line' : 'border-b border-transparent'
-        }`}
+        className={`sticky top-0 z-30 bg-bg transition-colors duration-300 ${scrolled ? 'border-b border-line' : 'border-b border-transparent'
+          }`}
       >
         <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center justify-between gap-3 px-4 lg:px-6">
           <Link to="/" aria-label="Color Universe home" className="shrink-0 rounded-control focus-ring">
@@ -93,13 +92,15 @@ export function Layout({ children }) {
               <NavLink
                 key={item.to}
                 to={item.to}
-                onMouseEnter={() => prefetchRoute(item.to)}
-                onFocus={() => prefetchRoute(item.to)}
+                onMouseEnter={() => schedulePrefetch(item.to, 80)}
+                onMouseLeave={() => cancelPrefetch(item.to)}
+                onFocus={() => schedulePrefetch(item.to, 80)}
+                onBlur={() => cancelPrefetch(item.to)}
+                onTouchStart={() => prefetchRoute(item.to)}
                 className={({ isActive }) =>
-                  `rounded text-sm transition-colors focus-ring ${
-                    isActive
-                      ? 'font-semibold text-ink underline underline-offset-8 decoration-2'
-                      : 'font-medium text-ink-muted hover:text-ink'
+                  `rounded text-sm transition-colors focus-ring ${isActive
+                    ? 'font-semibold text-ink underline underline-offset-8 decoration-2'
+                    : 'font-medium text-ink-muted hover:text-ink'
                   }`
                 }
               >
@@ -177,7 +178,7 @@ export function Layout({ children }) {
 
       <footer className="mt-8 border-t border-line bg-surface transition-colors duration-300 lg:mt-12">
         <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-3 px-4 py-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between lg:px-6">
-          <Logo showWordmark />
+          <Logo showWordmark variant="footer" />
           <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-5">
             {PRIMARY_LINKS.map((item) => (
               <Link key={item.to} to={item.to} className="hover:text-ink hover:underline focus-ring rounded">

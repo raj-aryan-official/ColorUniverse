@@ -206,6 +206,8 @@ export function AppProvider({ children }) {
     root.setProperty('--p', tokens.primary);
     root.setProperty('--p-ink', tokens.pInk);
     root.setProperty('--p-text', tokens.pText);
+    root.setProperty('--logo-ink', tokens.logoInk);
+    root.setProperty('--logo-p', tokens.logoPrimary);
     root.setProperty('--bg', tokens.bg);
     root.setProperty('--surface', tokens.surface);
     root.setProperty('--surface-1', tokens.surface);

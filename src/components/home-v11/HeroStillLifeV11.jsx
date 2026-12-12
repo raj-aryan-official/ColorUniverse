@@ -1,0 +1,307 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import familiesCatalog from '../../data/familiesCatalog';
+import { deriveRoles, isValidHex, normalizeHex } from '../../lib/color';
+import { useAppStore } from '../../store/useAppStore';
+
+const FAMILIES = familiesCatalog.families;
+
+const SWATCH_RAIL = [
+  FAMILIES.find((f) => f.group === 'Reds'),
+  FAMILIES.find((f) => f.group === 'Oranges'),
+  FAMILIES.find((f) => f.group === 'Yellows'),
+  FAMILIES.find((f) => f.group === 'Greens'),
+  FAMILIES.find((f) => f.group === 'Teals'),
+  FAMILIES.find((f) => f.group === 'Blues'),
+  FAMILIES.find((f) => f.group === 'Violets'),
+  FAMILIES.find((f) => f.group === 'Pinks'),
+].filter(Boolean);
+
+function StaticFallbackScene({ primaryHex, theme, mode, pointer }) {
+  const roles = deriveRoles(primaryHex);
+  const bg = theme === 'dark' ? '#17171D' : '#F3F1EC';
+  const clip =
+    mode === 'grey'
+      ? 'circle(0% at 50% 50%)'
+      : mode === 'color'
+        ? 'circle(150% at 50% 50%)'
+        : `circle(22% at ${Math.round(pointer.x * 100)}% ${Math.round(pointer.y * 100)}%)`;
+
+  const renderShapes = (grey) => (
+    <svg viewBox="0 0 800 500" className="h-full w-full" style={grey ? { filter: 'grayscale(1)' } : undefined}>
+      <rect width="800" height="500" fill={bg} />
+      <circle cx="560" cy="240" r="95" fill={roles.primary} />
+      <rect x="380" y="130" width="90" height="190" rx="18" fill={roles.secondary} />
+      <rect x="480" y="270" width="110" height="110" rx="16" fill={roles.accent} />
+      <circle cx="670" cy="290" r="56" fill="none" stroke={roles.primary} strokeWidth="26" />
+    </svg>
+  );
+
+  return (
+    <div data-testid="still-life-fallback" aria-hidden="true" className="absolute inset-0">
+      <div className="absolute inset-0">{renderShapes(true)}</div>
+      <div className="absolute inset-0" style={{ clipPath: clip }}>
+        {renderShapes(false)}
+      </div>
+    </div>
+  );
+}
+
+export function HeroStillLifeV11() {
+  const { sitePrimary, setSitePrimary, theme, reduceMotion } = useAppStore();
+  const mountRef = useRef(null);
+  const sceneRef = useRef(null);
+  const [mode, setMode] = useState('lens');
+  const [webglFailed, setWebglFailed] = useState(false);
+  const [sceneReady, setSceneReady] = useState(false);
+  const [fallbackPointer, setFallbackPointer] = useState({ x: 0.65, y: 0.5 });
+  const [customOpen, setCustomOpen] = useState(false);
+  const [hexDraft, setHexDraft] = useState(sitePrimary);
+  const [hexErr, setHexErr] = useState('');
+  const [sceneAnnounce, setSceneAnnounce] = useState('');
+
+  const activeFamily = useMemo(
+    () => FAMILIES.find((f) => f.hex.toUpperCase() === sitePrimary.toUpperCase()),
+    [sitePrimary],
+  );
+
+  useEffect(() => {
+    let active = true;
+    const el = mountRef.current;
+    if (!el) return undefined;
+
+    const loadScene = () => {
+      import('./StillLifeScene')
+        .then(({ createStillLifeScene }) => {
+          if (!active || !el) return;
+          const instance = createStillLifeScene({
+            container: el,
+            initialPrimary: sitePrimary,
+            initialTheme: theme,
+            initialMode: mode,
+            reduceMotion,
+            onWebGlError: () => setWebglFailed(true),
+          });
+          sceneRef.current = instance;
+          requestAnimationFrame(() => {
+            if (active) setSceneReady(true);
+          });
+        })
+        .catch(() => setWebglFailed(true));
+    };
+
+    let idleId = 0;
+    let rafId = 0;
+    if ('requestIdleCallback' in window) {
+      idleId = window.requestIdleCallback(loadScene, { timeout: 600 });
+    } else {
+      rafId = requestAnimationFrame(loadScene);
+    }
+
+    return () => {
+      active = false;
+      if (idleId && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
+      if (rafId) cancelAnimationFrame(rafId);
+      sceneRef.current?.dispose();
+      sceneRef.current = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    sceneRef.current?.updatePrimary(sitePrimary);
+  }, [sitePrimary]);
+
+  useEffect(() => {
+    sceneRef.current?.updateTheme(theme);
+  }, [theme]);
+
+  useEffect(() => {
+    sceneRef.current?.setMode(mode);
+  }, [mode]);
+
+  const pickSwatch = (hex, name) => {
+    setSitePrimary(hex, 'picker');
+    setHexDraft(hex);
+    setSceneAnnounce(`Scene color is now ${name || hex}`);
+  };
+
+  const handleRandom = () => {
+    const vivid = FAMILIES.filter((f) => f.group !== 'Neutrals');
+    const pick = vivid[Math.floor(Math.random() * vivid.length)] || FAMILIES[0];
+    pickSwatch(pick.hex, pick.name);
+  };
+
+  return (
+    <section aria-label="Still life hero" className="mx-auto w-full max-w-[1280px] px-4 pt-4 lg:px-6">
+      <div aria-live="polite" className="sr-only">
+        {sceneAnnounce}
+      </div>
+
+      <div
+        onPointerEnter={() => {
+          import('./StillLifeScene').catch(() => {});
+        }}
+        onPointerMove={(e) => {
+          if (!webglFailed && sceneReady) return;
+          const r = e.currentTarget.getBoundingClientRect();
+          setFallbackPointer({
+            x: (e.clientX - r.left) / Math.max(1, r.width),
+            y: (e.clientY - r.top) / Math.max(1, r.height),
+          });
+        }}
+        className="relative flex h-[clamp(620px,86svh,800px)] flex-col overflow-hidden rounded-[24px] border border-line bg-surface"
+      >
+        {/* Blurred still placeholder until first WebGL frame paints, or static fallback if WebGL fails */}
+        {(webglFailed || !sceneReady) && (
+          <div className={`pointer-events-none absolute inset-0 transition-opacity duration-[400ms] ${!webglFailed && sceneReady ? 'opacity-0' : 'opacity-100'} ${!webglFailed ? 'blur-[2px]' : ''}`}>
+            <StaticFallbackScene primaryHex={sitePrimary} theme={theme} mode={mode} pointer={fallbackPointer} />
+          </div>
+        )}
+        {!webglFailed && (
+          <div
+            ref={mountRef}
+            role="img"
+            aria-label="A studio still life of six objects. A lens turns the grey scene into color."
+            className={`absolute inset-0 h-full w-full transition-opacity duration-[400ms] ${sceneReady ? 'opacity-100' : 'opacity-0'}`}
+          />
+        )}
+
+        {/* Subtle directional contrast scrim behind typography */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 sm:hidden"
+          style={{
+            background: 'linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 78%, transparent) 46%, transparent 76%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden sm:block"
+          style={{
+            background: 'linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 72%, transparent) 36%, transparent 66%)',
+          }}
+        />
+
+        {/* Left headline & actions */}
+        <div className="relative z-10 max-w-xl space-y-4 px-5 pt-6 sm:my-auto sm:px-8 sm:pt-0">
+          <h1
+            className="py-1 font-display font-medium tracking-[-0.03em] text-ink max-w-[11ch]"
+            style={{ fontSize: 'clamp(2.6rem, 6vw, 5.4rem)', lineHeight: 1.08 }}
+          >
+            Color is what they{' '}
+            <span style={{ color: 'var(--p-text)' }}>remember.</span>
+          </h1>
+
+          <p className="max-w-[46ch] text-base leading-[1.55] text-ink sm:text-lg">
+            Same objects. Same light. Only the color changes. Move across the scene to see what a color does to it.
+          </p>
+
+          <div className="flex flex-wrap gap-3 pt-1">
+            <Link
+              to={`/studio?p=${encodeURIComponent(sitePrimary.slice(1))}`}
+              className="inline-flex h-[52px] items-center justify-center rounded-chip px-6 text-sm font-semibold transition-colors duration-300 focus-ring"
+              style={{ backgroundColor: 'var(--p)', color: 'var(--p-ink)' }}
+            >
+              Open studio
+            </Link>
+            <Link
+              to="/colors"
+              className="inline-flex h-[52px] items-center justify-center rounded-chip border border-line-strong bg-surface px-6 text-sm font-semibold text-ink focus-ring"
+            >
+              Browse colors
+            </Link>
+          </div>
+        </div>
+
+        {/* Bottom bar: Swatch Rail + Lens/Grey/Color */}
+        <div className="relative z-10 mt-auto flex flex-col gap-3 border-t border-line bg-surface/95 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Scene color swatches">
+              {SWATCH_RAIL.map((fam) => {
+                const selected = fam.hex.toUpperCase() === sitePrimary.toUpperCase();
+                return (
+                  <button
+                    key={fam.slug}
+                    type="button"
+                    aria-label={fam.name}
+                    aria-pressed={selected}
+                    onClick={() => pickSwatch(fam.hex, fam.name)}
+                    className={`h-10 w-10 rounded-full border transition-transform hover:scale-105 focus-ring sm:h-11 sm:w-11 ${
+                      selected ? 'border-ink ring-2 ring-ink' : 'border-line'
+                    }`}
+                    style={{ backgroundColor: fam.hex }}
+                  />
+                );
+              })}
+
+              <button
+                type="button"
+                onClick={handleRandom}
+                className="min-h-10 rounded-chip border border-line bg-surface-2 px-3 font-mono text-xs text-ink focus-ring"
+              >
+                Random
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setCustomOpen((o) => !o)}
+                className="min-h-10 rounded-chip border border-line bg-surface-2 px-3 font-mono text-xs text-ink focus-ring"
+              >
+                Your color
+              </button>
+
+              {customOpen && (
+                <input
+                  type="text"
+                  aria-label="Custom scene hex"
+                  value={hexDraft}
+                  onChange={(e) => {
+                    setHexDraft(e.target.value);
+                    setHexErr('');
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      if (isValidHex(hexDraft)) {
+                        pickSwatch(normalizeHex(hexDraft), normalizeHex(hexDraft));
+                        setCustomOpen(false);
+                      } else {
+                        setHexErr('Use 3 or 6 hex digits');
+                      }
+                    }
+                  }}
+                  className="h-10 w-28 rounded-control border border-line bg-surface-2 px-2.5 font-mono text-xs text-ink focus-ring"
+                />
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-ink-muted">
+              <span>{activeFamily ? `${activeFamily.name}, ${sitePrimary}` : sitePrimary}</span>
+              {hexErr && <span className="text-red-600">{hexErr}</span>}
+            </div>
+          </div>
+
+          <div role="group" aria-label="Lens display mode" className="inline-flex w-fit shrink-0 self-start rounded-chip border border-line bg-surface-2 p-0.5 sm:self-auto">
+            {[
+              ['lens', 'Lens'],
+              ['grey', 'Grey'],
+              ['color', 'Color'],
+            ].map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={mode === id}
+                onClick={() => setMode(id)}
+                className={`min-h-10 rounded-chip px-3.5 font-mono text-xs font-medium focus-ring ${
+                  mode === id ? 'bg-ink text-bg' : 'text-ink-muted hover:text-ink'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

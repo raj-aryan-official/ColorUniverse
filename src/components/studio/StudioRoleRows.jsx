@@ -6,7 +6,7 @@ import { useCopiedState } from '../../hooks/useCopiedState';
 const ROLE_CONFIG = [
   { key: 'primary', label: 'Primary', use: 'Main buttons, brand focus, active navigation' },
   { key: 'secondary', label: 'Secondary', use: 'Supporting actions, charts, complementary surfaces' },
-  { key: 'accent', label: 'Accent', use: 'Callouts, status badges, Orbit logo dot' },
+  { key: 'accent', label: 'Accent', use: 'Callouts, status badges, highlights' },
   { key: 'neutral', label: 'Neutral', use: 'Text, surfaces, hairlines, backgrounds' },
   { key: 'success', label: 'Success', use: 'Confirmations, passing checks, positive deltas' },
   { key: 'warning', label: 'Warning', use: 'Cautions, pending verification states' },

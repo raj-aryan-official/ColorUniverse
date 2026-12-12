@@ -155,13 +155,16 @@ export function SpectrumBarV10() {
         })}
       </div>
 
-      <p className="font-mono text-xs text-ink-muted">
-        {familiesCatalog.families.length} families, {counts.Neutrals} in Neutrals, the most saturated is{' '}
-        <Link to={`/colors/${mostSaturated.slug}`} className="underline hover:text-ink">
-          {mostSaturated.name}
+      <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-muted">
+        <span>{familiesCatalog.families.length} families, {counts.Neutrals} in Neutrals, most saturated:</span>
+        <Link
+          to={`/colors/${mostSaturated.slug}`}
+          className="inline-flex min-h-9 items-center gap-2 rounded-chip border border-line bg-surface px-3.5 font-sans text-xs font-medium text-ink transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--p)] hover:bg-surface-2 focus-ring"
+        >
+          <span className="h-2.5 w-2.5 rounded-full border border-line" style={{ backgroundColor: mostSaturated.hex }} aria-hidden="true" />
+          <span>{mostSaturated.name}</span>
         </Link>
-        .
-      </p>
+      </div>
     </section>
   );
 }

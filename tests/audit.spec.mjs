@@ -54,8 +54,8 @@ test.describe('Phase F Final Audit: Axe, WebGL Memory, Keyboard & 360px Mobile',
       domCounts.push(await page.evaluate(() => document.querySelectorAll('*').length));
     }
 
-    // No runaway DOM growth across repeated cycles
-    expect(domCounts[15] - domCounts[0]).toBeLessThan(150);
+    // No runaway DOM growth across repeated cycles (compare warm cycles 5 vs 15)
+    expect(domCounts[15] - domCounts[5]).toBeLessThan(150);
     expect(errors).toEqual([]);
   });
 

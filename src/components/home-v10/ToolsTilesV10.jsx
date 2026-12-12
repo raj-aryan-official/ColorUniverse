@@ -20,8 +20,12 @@ export function ToolsTilesV10() {
             Everything runs in your browser. Nothing is uploaded.
           </p>
         </div>
-        <Link to="/tools" className="font-mono text-xs font-semibold text-ink underline underline-offset-4 focus-ring rounded">
-          All 8 tools
+        <Link
+          to="/tools"
+          className="inline-flex min-h-10 w-fit items-center gap-2 rounded-chip border border-line-strong bg-surface px-4 py-2 text-xs font-semibold text-ink transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--p)] hover:bg-surface-2 focus-ring"
+        >
+          <span>All 8 tools</span>
+          <span aria-hidden="true" className="font-mono text-[var(--p-text)]">→</span>
         </Link>
       </div>
 
@@ -88,13 +92,23 @@ export function ToolsTilesV10() {
         </Link>
       </div>
 
-      <p className="font-mono text-xs text-ink-muted">
-        Also in Tools:{' '}
-        <Link to="/tools/generate" className="underline hover:text-ink">Generator</Link>,{' '}
-        <Link to="/tools/shades" className="underline hover:text-ink">Shades & tints</Link>,{' '}
-        <Link to="/tools/convert" className="underline hover:text-ink">Converter</Link>,{' '}
-        <Link to="/tools/compare" className="underline hover:text-ink">Compare two colors</Link>.
-      </p>
+      <div className="flex flex-wrap items-center gap-2 pt-1">
+        <span className="mr-1 font-mono text-xs text-ink-muted">Also in Tools</span>
+        {[
+          ['/tools/generate', 'Generator'],
+          ['/tools/shades', 'Shades & tints'],
+          ['/tools/convert', 'Converter'],
+          ['/tools/compare', 'Compare two colors'],
+        ].map(([to, label]) => (
+          <Link
+            key={to}
+            to={to}
+            className="inline-flex min-h-10 items-center rounded-chip border border-line bg-surface px-4 text-xs font-medium text-ink transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--p)] hover:bg-surface-2 focus-ring"
+          >
+            {label}
+          </Link>
+        ))}
+      </div>
     </section>
   );
 }

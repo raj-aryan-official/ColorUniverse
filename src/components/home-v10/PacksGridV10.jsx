@@ -83,8 +83,12 @@ export function PacksGridV10() {
             Eight roles and eleven steps each. Click one for the full page, scales and export.
           </p>
         </div>
-        <Link to="/packs" className="font-mono text-xs font-semibold text-ink underline underline-offset-4 focus-ring rounded">
-          All {UI_PACKS.length} packs
+        <Link
+          to="/packs"
+          className="inline-flex min-h-10 w-fit items-center gap-2 rounded-chip border border-line-strong bg-surface px-4 py-2 text-xs font-semibold text-ink transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--p)] hover:bg-surface-2 focus-ring"
+        >
+          <span>All {UI_PACKS.length} packs</span>
+          <span aria-hidden="true" className="font-mono text-[var(--p-text)]">→</span>
         </Link>
       </div>
 
