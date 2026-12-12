@@ -1,40 +1,72 @@
+import { useEffect, useId, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
+import { useAppStore } from '../store/useAppStore';
 
 /**
- * Solid disc + tilted thin orbit ring + orbiting dot colored by the current site accent.
- * Z-index steps in CSS keyframes so the dot passes behind and in front of the disc.
+ * Split disc mark: left half ink, right half live primary, 2-unit gap.
+ * Animates only via transform and fill.
  */
-export function Logo({ showWordmark = true, className = '' }) {
+export function Logo({ showWordmark = true, variant = 'nav', markSize = 28, className = '' }) {
+  const { theme } = useAppStore();
+  const clipId = useId();
+  const prevThemeRef = useRef(theme);
+  const [rotating, setRotating] = useState(false);
+
+  useEffect(() => {
+    if (prevThemeRef.current !== theme) {
+      prevThemeRef.current = theme;
+      setRotating(true);
+      const id = setTimeout(() => setRotating(false), 520);
+      return () => clearTimeout(id);
+    }
+    return undefined;
+  }, [theme]);
+
+  const wordmarkSize = variant === 'footer' ? 'text-[18px]' : 'text-[20px]';
+
   return (
-    <span className={`cu-logo inline-flex items-center gap-2.5 ${className}`}>
+    <span className={`cu-logo inline-flex items-center gap-[10px] ${className}`}>
       <span
-        aria-hidden="true"
-        className="relative inline-flex h-8 w-10 shrink-0 items-center justify-center"
+        className="inline-flex shrink-0 items-center justify-center"
+        style={{ width: `${markSize}px`, height: `${markSize}px` }}
       >
-        <span className="relative z-[2] h-3.5 w-3.5 rounded-full bg-ink" />
         <svg
-          viewBox="0 0 40 24"
-          className="pointer-events-none absolute inset-0 z-[2] h-full w-full overflow-visible"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 32 32"
+          role="img"
+          aria-label="Color Universe"
+          className={`h-full w-full ${rotating ? 'cu-disc-rotating' : ''}`}
         >
-          <ellipse
-            cx="20"
-            cy="12"
-            rx="16"
-            ry="6"
-            transform="rotate(-22 20 12)"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.25"
-            opacity="0.45"
-          />
+          <defs>
+            <clipPath id={clipId}>
+              <circle cx="16" cy="16" r="14" />
+            </clipPath>
+          </defs>
+          <g clipPath={`url(#${clipId})`}>
+            <rect
+              className="cu-disc-left"
+              x="0"
+              y="0"
+              width="15"
+              height="32"
+              fill="var(--logo-ink, #14130F)"
+            />
+            <rect
+              className="cu-disc-right"
+              x="17"
+              y="0"
+              width="15"
+              height="32"
+              fill="var(--logo-p, var(--p, #2F45D9))"
+            />
+          </g>
         </svg>
-        <span
-          className="cu-orbit-dot absolute h-2 w-2 rounded-full"
-          style={{ backgroundColor: 'var(--cu-accent)' }}
-        />
       </span>
       {showWordmark && (
-        <span className="font-display text-[1.125rem] font-semibold tracking-tight text-ink">
+        <span
+          className={`whitespace-nowrap font-display ${wordmarkSize} font-semibold leading-none tracking-[-0.02em]`}
+          style={{ color: 'var(--logo-ink, #14130F)' }}
+        >
           Color Universe
         </span>
       )}
@@ -44,5 +76,7 @@ export function Logo({ showWordmark = true, className = '' }) {
 
 Logo.propTypes = {
   showWordmark: PropTypes.bool,
+  variant: PropTypes.oneOf(['nav', 'footer']),
+  markSize: PropTypes.number,
   className: PropTypes.string,
 };

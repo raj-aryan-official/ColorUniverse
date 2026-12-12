@@ -13,6 +13,14 @@ import {
   readStorage,
   writeStorage,
 } from './themePersistence';
+import {
+  computeSiteTokens,
+  deriveSiteState,
+  parseInitialPrimaryFromUrl,
+  pickVividFamilyPrimary,
+  readStoredHistory,
+  writeStoredHistory,
+} from './useSiteColor';
 import { useSavedCollections } from './useSavedCollections';
 
 export function AppProvider({ children }) {
@@ -31,7 +39,18 @@ export function AppProvider({ children }) {
     return ['hex', 'rgb', 'hsl', 'oklch'].includes(saved) ? saved : 'hex';
   });
 
-  const [sitePrimary, setSitePrimaryState] = useState(() => readStorage(SITE_PRIMARY_KEY, '#2F45D9'));
+  const initialSite = useMemo(
+    () => parseInitialPrimaryFromUrl(typeof window !== 'undefined' ? window.location.search : '') || pickVividFamilyPrimary(),
+    [],
+  );
+  const [sitePrimary, setSitePrimaryState] = useState(() => initialSite.hex);
+  const [siteSource, setSiteSource] = useState(() => initialSite.source);
+  const [siteHistory, setSiteHistory] = useState(() => readStoredHistory() || [initialSite.hex]);
+  const [siteHistIdx, setSiteHistIdx] = useState(() => {
+    const h = readStoredHistory();
+    return h ? h.length - 1 : 0;
+  });
+  const [siteAnnouncement, setSiteAnnouncement] = useState('');
   const [applySiteAccent, setApplySiteAccentState] = useState(
     () => readStorage(APPLY_SITE_KEY, '0') === '1',
   );
@@ -179,6 +198,92 @@ export function AppProvider({ children }) {
 
   const clearCompare = useCallback(() => setCompareList([]), []);
 
+  const siteColor = useMemo(() => deriveSiteState(sitePrimary, siteSource), [sitePrimary, siteSource]);
+
+  useEffect(() => {
+    const tokens = computeSiteTokens(sitePrimary, theme);
+    const root = document.documentElement.style;
+    root.setProperty('--p', tokens.primary);
+    root.setProperty('--p-ink', tokens.pInk);
+    root.setProperty('--p-text', tokens.pText);
+    root.setProperty('--logo-ink', tokens.logoInk);
+    root.setProperty('--logo-p', tokens.logoPrimary);
+    root.setProperty('--bg', tokens.bg);
+    root.setProperty('--surface', tokens.surface);
+    root.setProperty('--surface-1', tokens.surface);
+    root.setProperty('--surface-2', tokens.surface2);
+    root.setProperty('--surface-3', tokens.surface3);
+    root.setProperty('--line', tokens.line);
+    root.setProperty('--ink', tokens.ink);
+    root.setProperty('--muted', tokens.muted);
+    root.setProperty('--accent', tokens.primary);
+    tokens.scale.forEach((s) => root.setProperty(`--p-${s.step}`, s.hex));
+  }, [sitePrimary, theme]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || window.location.pathname !== '/') return undefined;
+    const id = setTimeout(() => {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('p', sitePrimary.slice(1));
+        window.history.replaceState(window.history.state, '', url.toString());
+      } catch {
+        // Ignore history error
+      }
+    }, 300);
+    return () => clearTimeout(id);
+  }, [sitePrimary]);
+
+  const setSitePrimary = useCallback((hex, source = 'picker') => {
+    const clean = normalizeHex(hex);
+    setSitePrimaryState(clean);
+    setSiteSource(source);
+    writeStorage(SITE_PRIMARY_KEY, clean);
+    setSiteAnnouncement(`Primary is now ${clean}`);
+    setSiteHistory((prev) => {
+      const sliced = prev.slice(0, siteHistIdx + 1);
+      if (sliced[sliced.length - 1] === clean) return prev;
+      const next = [...sliced, clean].slice(-12);
+      setSiteHistIdx(next.length - 1);
+      writeStoredHistory(next);
+      return next;
+    });
+  }, [siteHistIdx]);
+
+  const undoSiteColor = useCallback(() => {
+    if (siteHistIdx <= 0) return;
+    const nextIdx = siteHistIdx - 1;
+    const hex = siteHistory[nextIdx];
+    setSiteHistIdx(nextIdx);
+    setSitePrimaryState(hex);
+    setSiteSource('history');
+    setSiteAnnouncement(`Primary is now ${hex}`);
+  }, [siteHistIdx, siteHistory]);
+
+  const redoSiteColor = useCallback(() => {
+    if (siteHistIdx >= siteHistory.length - 1) return;
+    const nextIdx = siteHistIdx + 1;
+    const hex = siteHistory[nextIdx];
+    setSiteHistIdx(nextIdx);
+    setSitePrimaryState(hex);
+    setSiteSource('history');
+    setSiteAnnouncement(`Primary is now ${hex}`);
+  }, [siteHistIdx, siteHistory]);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        e.preventDefault();
+        if (e.shiftKey) redoSiteColor();
+        else undoSiteColor();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [undoSiteColor, redoSiteColor]);
+
   const value = useMemo(
     () => ({
       theme,
@@ -186,6 +291,13 @@ export function AppProvider({ children }) {
       copyFormat,
       setCopyFormat,
       sitePrimary,
+      siteColor,
+      setSitePrimary,
+      undoSiteColor,
+      redoSiteColor,
+      canUndoSiteColor: siteHistIdx > 0,
+      canRedoSiteColor: siteHistIdx < siteHistory.length - 1,
+      siteAnnouncement,
       applySiteAccent,
       setSiteAccent,
       reduceMotion,
@@ -212,6 +324,13 @@ export function AppProvider({ children }) {
       copyFormat,
       setCopyFormat,
       sitePrimary,
+      siteColor,
+      setSitePrimary,
+      undoSiteColor,
+      redoSiteColor,
+      siteHistIdx,
+      siteHistory,
+      siteAnnouncement,
       applySiteAccent,
       setSiteAccent,
       reduceMotion,

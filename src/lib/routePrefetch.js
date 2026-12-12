@@ -8,7 +8,6 @@ export const TOOL_LINKS = [
 ];
 
 const ROUTE_IMPORTERS = {
-  '/': () => import('../pages/HomePage'),
   '/colors': () => import('../pages/ColorsPage'),
   '/space': () => import('../pages/SpacePage'),
   '/packs': () => import('../pages/PacksPage'),
@@ -24,16 +23,62 @@ const ROUTE_IMPORTERS = {
 };
 
 const prefetched = new Set();
+const timers = new Map();
+
+function canPrefetch() {
+  if (typeof navigator === 'undefined') return true;
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (!conn) return true;
+  if (conn.saveData) return false;
+  if (conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g') return false;
+  return true;
+}
 
 export function prefetchRoute(to) {
+  if (!canPrefetch()) return;
   const path = String(to ?? '').split('?')[0];
   const loader =
     ROUTE_IMPORTERS[path] ||
     (path.startsWith('/tools/') ? () => import('../pages/ToolsPage') : null) ||
+    (path.startsWith('/packs/') ? () => import('../pages/PackDetailPage') : null) ||
     (path.startsWith('/colors/') ? () => import('../pages/FamilyPage') : null);
   if (!loader || prefetched.has(path)) return;
   prefetched.add(path);
   loader().catch(() => {
     prefetched.delete(path);
   });
+}
+
+export function schedulePrefetch(to, delayMs = 80) {
+  const path = String(to ?? '').split('?')[0];
+  if (prefetched.has(path) || timers.has(path)) return;
+  const id = setTimeout(() => {
+    timers.delete(path);
+    prefetchRoute(path);
+  }, delayMs);
+  timers.set(path, id);
+}
+
+export function cancelPrefetch(to) {
+  const path = String(to ?? '').split('?')[0];
+  const id = timers.get(path);
+  if (id) {
+    clearTimeout(id);
+    timers.delete(path);
+  }
+}
+
+export function prefetchIdleRoutes() {
+  if (!canPrefetch() || typeof window === 'undefined') return () => {};
+  const run = () => {
+    prefetchRoute('/colors');
+    prefetchRoute('/packs');
+    prefetchRoute('/studio');
+  };
+  if ('requestIdleCallback' in window) {
+    const id = window.requestIdleCallback(run, { timeout: 2000 });
+    return () => window.cancelIdleCallback(id);
+  }
+  const id = setTimeout(run, 1200);
+  return () => clearTimeout(id);
 }

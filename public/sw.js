@@ -1,5 +1,5 @@
-const CACHE_NAME = 'color-universe-v1';
-const SHELL = ['/', '/index.html', '/favicon.svg', '/favicon-dark.svg', '/manifest.webmanifest'];
+const CACHE_NAME = 'color-universe-v2';
+const SHELL = ['/', '/index.html', '/favicon.svg', '/favicon-32.png', '/logo-mark.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -29,7 +29,7 @@ self.addEventListener('fetch', (event) => {
             }
             return res;
           })
-          .catch(() => caches.match('/index.html')),
+          .catch(() => (event.request.mode === 'navigate' ? caches.match('/index.html') : Response.error())),
     ),
   );
 });

@@ -2,11 +2,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import familiesData from '../data/familiesCatalog';
 import uiPacks from '../data/packsCatalog';
+import { isValidHex, normalizeHex } from '../lib/color';
 import { useAppStore } from '../store/useAppStore';
 
 export function CommandPalette() {
   const navigate = useNavigate();
-  const { cmdOpen, setCmdOpen, savedPacks, toggleTheme, copyColorValue, sitePrimary } = useAppStore();
+  const { cmdOpen, setCmdOpen, savedPacks, toggleTheme, copyColorValue, sitePrimary, setSitePrimary } = useAppStore();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
   const [activeIdx, setActiveIdx] = useState(0);
@@ -89,7 +90,7 @@ export function CommandPalette() {
         title: p.name,
         sub: `${p.group} ${p.primary}`,
         hex: p.primary,
-        to: `/studio?p=${p.primary.slice(1)}`,
+        to: `/packs/${encodeURIComponent(p.slug)}`,
         titleLower: p.name.toLowerCase(),
         subLower: `${p.group} ${p.primary}`.toLowerCase(),
         hexLower: p.primary.slice(1).toLowerCase(),
@@ -100,7 +101,24 @@ export function CommandPalette() {
       if (ev.data?.type === 'ready') {
         worker.postMessage({ type: 'search', payload: { id: ++reqIdRef.current, query } });
       } else if (ev.data?.type === 'results' && ev.data.id === reqIdRef.current) {
-        setResults(ev.data.items);
+        const list = ev.data.items || [];
+        const trimmed = query.trim();
+        if (isValidHex(trimmed)) {
+          const hex = normalizeHex(trimmed);
+          setResults([
+            {
+              id: `use-hex-${hex}`,
+              group: 'Primary',
+              title: `Use ${hex} as primary`,
+              sub: 'Apply to site palette',
+              hex,
+              isUseHex: true,
+            },
+            ...list,
+          ]);
+        } else {
+          setResults(list);
+        }
         setActiveIdx(0);
       }
     };
@@ -119,14 +137,37 @@ export function CommandPalette() {
     workerRef.current.postMessage({ type: 'search', payload: { id: ++reqIdRef.current, query } });
   }, [cmdOpen, query]);
 
+  const displayedResults = useMemo(() => {
+    const trimmed = query.trim();
+    if (isValidHex(trimmed)) {
+      const hex = normalizeHex(trimmed);
+      return [
+        {
+          id: `use-hex-${hex}`,
+          group: 'Primary',
+          title: `Use ${hex} as primary`,
+          sub: 'Apply to site palette',
+          hex,
+          isUseHex: true,
+        },
+        ...results.filter((r) => !r.isUseHex),
+      ];
+    }
+    return results;
+  }, [query, results]);
+
   if (!cmdOpen) return null;
 
-  const activate = (item) => {
+  const activate = (item, shiftKey = false) => {
     if (!item) return;
     setRecentIds((prev) => [item.title, ...prev.filter((t) => t !== item.title)].slice(0, 5));
     const actionMatch = actions.find((a) => a.id === item.id);
     setCmdOpen(false);
     setQuery('');
+    if (item.isUseHex || (shiftKey && item.hex)) {
+      setSitePrimary(item.hex, 'picker');
+      return;
+    }
     if (actionMatch?.run) actionMatch.run();
     else if (item.to) navigate(item.to);
   };
@@ -137,13 +178,13 @@ export function CommandPalette() {
       setCmdOpen(false);
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
-      setActiveIdx((i) => Math.min(results.length - 1, i + 1));
+      setActiveIdx((i) => Math.min(displayedResults.length - 1, i + 1));
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       setActiveIdx((i) => Math.max(0, i - 1));
-    } else if (e.key === 'Enter' && results[activeIdx]) {
+    } else if (e.key === 'Enter' && displayedResults[activeIdx]) {
       e.preventDefault();
-      activate(results[activeIdx]);
+      activate(displayedResults[activeIdx], e.shiftKey);
     }
   };
 
@@ -197,10 +238,10 @@ export function CommandPalette() {
         )}
 
         <ul className="max-h-80 overflow-y-auto divide-y divide-line" role="listbox" aria-label="Search results">
-          {results.length === 0 ? (
+          {displayedResults.length === 0 ? (
             <li className="px-4 py-8 text-center text-sm text-ink-muted">No matching colors or commands.</li>
           ) : (
-            results.map((item, idx) => {
+            displayedResults.map((item, idx) => {
               const active = idx === activeIdx;
               return (
                 <li key={item.id} role="option" aria-selected={active}>
