@@ -1,16 +1,30 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/instrument-sans';
 import '@fontsource-variable/jetbrains-mono';
 import './index.css';
 import App from './App.jsx';
 
-createRoot(document.getElementById('root')).render(
+const rootEl = document.getElementById('root');
+const tree = (
   <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>
 );
+
+const canHydrate =
+  rootEl.hasChildNodes() &&
+  window.location.pathname === '/' &&
+  !window.location.search &&
+  !document.documentElement.classList.contains('dark') &&
+  !localStorage.getItem('cu3d-site-primary');
+
+if (canHydrate) {
+  hydrateRoot(rootEl, tree);
+} else {
+  createRoot(rootEl).render(tree);
+}
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {

@@ -28,15 +28,15 @@ Reveal.propTypes = {
   className: PropTypes.string,
 };
 
-export function PageTransition({ children, className = '' }) {
+export function PageTransition({ children, skipEnter = false, className = '' }) {
   const { reduceMotion } = useAppStore();
-  if (reduceMotion) return <div className={className}>{children}</div>;
+  if (reduceMotion || skipEnter) return <div className={className}>{children}</div>;
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0, transition: { duration: 0.28, ease: EDITORIAL_EASE } }}
-      exit={{ opacity: 0, transition: { duration: 0.12, ease: 'easeOut' } }}
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0, transition: { duration: 0.26, ease: EDITORIAL_EASE } }}
+      exit={{ opacity: 0, y: -8, transition: { duration: 0.16, ease: 'easeOut' } }}
       className={className}
     >
       {children}
@@ -46,6 +46,7 @@ export function PageTransition({ children, className = '' }) {
 
 PageTransition.propTypes = {
   children: PropTypes.node.isRequired,
+  skipEnter: PropTypes.bool,
   className: PropTypes.string,
 };
 

@@ -71,7 +71,7 @@ function AppRoutes() {
       <RouteProgressBar active={routeLoading} />
       <ScrollManager />
       <AnimatePresence mode="wait" initial={false}>
-        <PageTransition key={`${location.pathname}-${retryTick}`}>
+        <PageTransition key={`${location.pathname}-${retryTick}`} skipEnter={location.pathname === '/'}>
           <RouteErrorBoundary
             pathname={location.pathname}
             onRetry={() => setRetryTick((t) => t + 1)}
@@ -115,12 +115,18 @@ function AppRoutes() {
   );
 }
 
+export function AppContent() {
+  return (
+    <AppProvider>
+      <AppRoutes />
+    </AppProvider>
+  );
+}
+
 export default function App() {
   return (
     <BrowserRouter>
-      <AppProvider>
-        <AppRoutes />
-      </AppProvider>
+      <AppContent />
     </BrowserRouter>
   );
 }

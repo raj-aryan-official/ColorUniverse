@@ -66,7 +66,9 @@ test.describe('Home v11: 3D Still Life, Lens, Swatch Rail & Compare Slider', () 
     await expect(page.getByRole('link', { name: 'Open studio' })).toHaveAttribute('href', /0F52BA/);
 
     // Compare slider keyboard interaction
+    await page.evaluate(() => window.scrollTo(0, 700));
     const slider = page.getByRole('slider').first();
+    await slider.waitFor({ state: 'visible', timeout: 5000 });
     await slider.scrollIntoViewIfNeeded();
     const beforeVal = Number(await slider.getAttribute('aria-valuenow'));
     await slider.focus();
@@ -91,7 +93,7 @@ test.describe('Home v11: 3D Still Life, Lens, Swatch Rail & Compare Slider', () 
     await page.goto('/?p=2F45D9');
     await expect(page.locator('h1')).toContainText('Color is what they');
     await expect(page.getByTestId('still-life-fallback')).toBeVisible({ timeout: 10000 });
-    await expect(page.getByTestId('still-life-fallback').locator('svg').first()).toBeVisible();
+    await expect(page.getByTestId('still-life-fallback').locator('img').first()).toBeVisible();
     // Fallback renders dual-layer SVG still life instead of a WebGL canvas
     const canvasCount = await page.locator('canvas').count();
     expect(canvasCount).toBe(0);

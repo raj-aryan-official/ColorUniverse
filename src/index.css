@@ -391,6 +391,21 @@ html.dark {
   }
 }
 
+@keyframes cu-rail-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cu-rail-enter {
+  animation: cu-rail-enter 300ms cubic-bezier(.2, .8, .2, 1) both;
+}
+
 @keyframes cu-auto-countdown {
   from {
     transform: scaleX(0);
@@ -475,7 +490,8 @@ html.dark {
   .diagram-chroma-dot,
   .cu-disc-left,
   .cu-disc-right,
-  .cu-disc-rotating {
+  .cu-disc-rotating,
+  .cu-rail-enter {
     animation: none !important;
     transition: none !important;
   }

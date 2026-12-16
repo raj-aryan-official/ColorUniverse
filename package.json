@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-prerender.jsx --outDir dist-ssr && node scripts/prerender-home.mjs",
     "test": "vitest run",
     "lint": "eslint .",
     "lint:copy": "node scripts/lint-copy.mjs",

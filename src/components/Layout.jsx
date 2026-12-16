@@ -23,7 +23,10 @@ export function Layout({ children }) {
   const location = useLocation();
   const navigate = useNavigate();
   const { theme, toggleTheme, toast, setCmdOpen, siteAnnouncement } = useAppStore();
-  const [offline, setOffline] = useState(() => (typeof navigator !== 'undefined' ? !navigator.onLine : false));
+  const [offline, setOffline] = useState(false);
+  useEffect(() => {
+    setOffline(typeof navigator !== 'undefined' && navigator.onLine === false);
+  }, []);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
