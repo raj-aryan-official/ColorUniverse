@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { flushSync } from 'react-dom';
 import { formatColor, normalizeHex } from '../lib/color';
 import { AppContext } from './useAppStore';
+import { PaletteProvider } from './usePaletteState.jsx';
 import {
   APPLY_SITE_KEY,
   FORMAT_KEY,
@@ -371,7 +372,11 @@ export function AppProvider({ children }) {
     ],
   );
 
-  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
+  return (
+    <AppContext.Provider value={value}>
+      <PaletteProvider initialPrimary={sitePrimary}>{children}</PaletteProvider>
+    </AppContext.Provider>
+  );
 }
 
 AppProvider.propTypes = {

@@ -8,6 +8,9 @@ import { useAppStore } from '../store/useAppStore';
 const CompareSliderV11 = lazy(() =>
   import('../components/home-v11/CompareSliderV11').then((m) => ({ default: m.CompareSliderV11 })),
 );
+const LivePreview = lazy(() =>
+  import('../components/live-preview/LivePreview').then((m) => ({ default: m.LivePreview })),
+);
 const PacksGridV10 = lazy(() =>
   import('../components/home-v10/PacksGridV10').then((m) => ({ default: m.PacksGridV10 })),
 );
@@ -51,6 +54,9 @@ export default function HomePage() {
       <HeroStillLifeV11 heroRef={heroRef} autoState={autoState} isDraggingRef={isDraggingRef} />
       <LazySection minHeight={480} fallback={<SectionBlockFallback height={420} />}>
         <CompareSliderV11 />
+      </LazySection>
+      <LazySection minHeight={720} fallback={<SectionBlockFallback height={620} />}>
+        <LivePreview compact />
       </LazySection>
       <LazySection minHeight={620} fallback={<SectionBlockFallback height={540} />}>
         <PacksGridV10 />
