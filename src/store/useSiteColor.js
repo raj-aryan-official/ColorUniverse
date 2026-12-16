@@ -114,6 +114,9 @@ export function parseInitialPrimaryFromUrl(searchStr = '') {
 }
 
 export function pickVividFamilyPrimary() {
+  if (typeof window === 'undefined' || document.getElementById('root')?.hasChildNodes()) {
+    return { hex: '#2F45D9', source: 'default' };
+  }
   const candidates = familiesCatalog.families.filter((f) => {
     const ok = hexToOklch(f.hex);
     return ok.c > 0.14 && (contrastRatio('#FFFFFF', f.hex) >= 4.5 || contrastRatio('#14130F', f.hex) >= 4.5);

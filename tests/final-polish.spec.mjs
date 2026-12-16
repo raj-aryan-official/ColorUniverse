@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 const TOOL_TABS = ['contrast', 'image', 'generate', 'gradient', 'cvd', 'shades', 'convert', 'compare'];
 
 test.describe('Final Polish Click-Through & Quality Gates', () => {
-  test('Navbar has 4 links + Start with a color, footer has copyright without personal credit, and wordmark >= 88% clear', async ({
+  test('Navbar has 4 links + Search + theme toggle, footer has copyright without personal credit', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -11,7 +11,7 @@ test.describe('Final Polish Click-Through & Quality Gates', () => {
 
     const navLinks = page.locator('header nav[aria-label="Primary navigation"] a');
     await expect(navLinks).toHaveCount(4);
-    await expect(page.getByRole('button', { name: 'Start with a color' })).toBeVisible();
+    await expect(page.getByTestId('cmd-k-trigger')).toBeVisible();
     await expect(page.locator('footer nav[aria-label="Footer navigation"] a')).toHaveCount(4);
     await expect(page.locator('footer')).not.toContainText('© Color Universe');
     await expect(page.locator('footer')).not.toContainText('Raj Aryan');

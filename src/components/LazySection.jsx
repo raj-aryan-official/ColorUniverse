@@ -7,10 +7,14 @@ import PropTypes from 'prop-types';
  */
 export function LazySection({ minHeight = 320, rootMargin = '600px 0px', fallback = null, children }) {
   const ref = useRef(null);
-  const [mounted, setMounted] = useState(() => typeof IntersectionObserver === 'undefined');
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     if (mounted) return undefined;
+    if (typeof IntersectionObserver === 'undefined') {
+      setMounted(true);
+      return undefined;
+    }
     const el = ref.current;
     if (!el) return undefined;
     const io = new IntersectionObserver(

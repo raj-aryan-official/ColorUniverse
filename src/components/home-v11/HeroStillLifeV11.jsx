@@ -2,9 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import familiesCatalog from '../../data/familiesCatalog';
-import { deriveRoles, isValidHex, normalizeHex } from '../../lib/color';
+import { isValidHex, normalizeHex } from '../../lib/color';
 import { drawRandomFamily } from '../../lib/shuffleBag';
 import { useAppStore } from '../../store/useAppStore';
+import { STILL_PLACEHOLDERS } from './stillPlaceholders';
 
 const FAMILIES = familiesCatalog.families;
 
@@ -19,44 +20,58 @@ const SWATCH_RAIL = [
   FAMILIES.find((f) => f.group === 'Pinks'),
 ].filter(Boolean);
 
-function StaticFallbackScene({ primaryHex, theme, mode, pointer }) {
-  const roles = deriveRoles(primaryHex);
-  const bg = theme === 'dark' ? '#17171D' : '#F3F1EC';
-  const clip =
-    mode === 'grey'
-      ? 'circle(0% at 50% 50%)'
-      : mode === 'color'
-        ? 'circle(150% at 50% 50%)'
-        : `circle(22% at ${Math.round(pointer.x * 100)}% ${Math.round(pointer.y * 100)}%)`;
+// Keep WebGL scene alive for 60s across Home route switches so returning is instant
+let cachedScene = null;
 
-  const renderShapes = (grey) => (
-    <svg viewBox="0 0 800 500" className="h-full w-full" style={grey ? { filter: 'grayscale(1)' } : undefined}>
-      <rect width="800" height="500" fill={bg} />
-      <circle cx="560" cy="240" r="95" fill={roles.primary} />
-      <rect x="380" y="130" width="90" height="190" rx="18" fill={roles.secondary} />
-      <rect x="480" y="270" width="110" height="110" rx="16" fill={roles.accent} />
-      <circle cx="670" cy="290" r="56" fill="none" stroke={roles.primary} strokeWidth="26" />
-    </svg>
-  );
+function HeroStillPlaceholder({ theme, visible, grey }) {
+  const isDark = theme === 'dark';
+  const bgUrl = isDark ? STILL_PLACEHOLDERS['still-dark'] : STILL_PLACEHOLDERS['still-light'];
+  const srcDesktop = isDark ? '/still-dark.webp' : '/still-light.webp';
+  const srcPortrait = isDark ? '/still-dark-portrait.webp' : '/still-light-portrait.webp';
 
   return (
-    <div data-testid="still-life-fallback" aria-hidden="true" className="absolute inset-0">
-      <div className="absolute inset-0">{renderShapes(true)}</div>
-      <div className="absolute inset-0" style={{ clipPath: clip }}>
-        {renderShapes(false)}
-      </div>
+    <div
+      data-testid="still-life-fallback"
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-0 overflow-hidden ${visible ? 'opacity-100' : 'opacity-0'}`}
+      style={{
+        backgroundImage: `url(${bgUrl})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        filter: grey ? 'grayscale(1)' : undefined,
+      }}
+    >
+      <picture>
+        <source media="(max-width: 767px)" srcSet={srcPortrait} />
+        <img
+          src={srcDesktop}
+          alt=""
+          width={1600}
+          height={1000}
+          fetchPriority="high"
+          decoding="async"
+          className="h-full w-full object-cover"
+        />
+      </picture>
     </div>
   );
 }
 
+HeroStillPlaceholder.propTypes = {
+  theme: PropTypes.string.isRequired,
+  visible: PropTypes.bool.isRequired,
+  grey: PropTypes.bool,
+};
+
 export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
-  const { sitePrimary, siteSource, siteColor, setSitePrimary, theme, reduceMotion } = useAppStore();
+  const { sitePrimary, siteSource, siteColor, setSitePrimary, theme, reduceMotion, lensMode: mode, setLensMode: setMode } = useAppStore();
+  const isGrey = mode === 'grey';
   const mountRef = useRef(null);
   const sceneRef = useRef(null);
-  const [mode, setMode] = useState('lens');
+  const modeBtnsRef = useRef([]);
   const [webglFailed, setWebglFailed] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
-  const [fallbackPointer, setFallbackPointer] = useState({ x: 0.65, y: 0.5 });
+  const [stillRemoved, setStillRemoved] = useState(false);
   const [customOpen, setCustomOpen] = useState(false);
   const [hexDraft, setHexDraft] = useState(sitePrimary);
   const [hexErr, setHexErr] = useState('');
@@ -87,40 +102,85 @@ export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
     const el = mountRef.current;
     if (!el) return undefined;
 
-    const loadScene = () => {
-      import('./StillLifeScene')
-        .then(({ createStillLifeScene }) => {
-          if (!active || !el) return;
-          const instance = createStillLifeScene({
-            container: el,
-            initialPrimary: sitePrimary,
-            initialTheme: theme,
-            initialMode: mode,
-            reduceMotion,
-            onWebGlError: () => setWebglFailed(true),
-          });
-          sceneRef.current = instance;
-          requestAnimationFrame(() => {
-            if (active) setSceneReady(true);
-          });
-        })
-        .catch(() => setWebglFailed(true));
-    };
-
-    let idleId = 0;
-    let rafId = 0;
-    if ('requestIdleCallback' in window) {
-      idleId = window.requestIdleCallback(loadScene, { timeout: 600 });
+    if (cachedScene) {
+      clearTimeout(cachedScene.disposeTimer);
+      cachedScene.disposeTimer = null;
+      while (cachedScene.host.firstChild) {
+        el.appendChild(cachedScene.host.firstChild);
+      }
+      sceneRef.current = cachedScene.instance;
+      cachedScene.instance.updatePrimary(sitePrimary);
+      cachedScene.instance.updateTheme(theme);
+      cachedScene.instance.setMode(mode);
+      setSceneReady(true);
+      setStillRemoved(true);
     } else {
-      rafId = requestAnimationFrame(loadScene);
+      const loadScene = () => {
+        import('./StillLifeScene')
+          .then(({ createStillLifeScene }) => {
+            if (!active || !el) return;
+            const instance = createStillLifeScene({
+              container: el,
+              initialPrimary: sitePrimary,
+              initialTheme: theme,
+              initialMode: mode,
+              reduceMotion,
+              onWebGlError: () => setWebglFailed(true),
+            });
+            sceneRef.current = instance;
+            requestAnimationFrame(() => {
+              if (!active) return;
+              setSceneReady(true);
+            });
+          })
+          .catch(() => setWebglFailed(true));
+      };
+
+      let idleId = 0;
+      let rafId = 0;
+      if ('requestIdleCallback' in window) {
+        idleId = window.requestIdleCallback(loadScene, { timeout: 600 });
+      } else {
+        rafId = requestAnimationFrame(loadScene);
+      }
+
+      return () => {
+        active = false;
+        if (idleId && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
+        if (rafId) cancelAnimationFrame(rafId);
+        if (sceneRef.current && el.firstChild) {
+          const holder = document.createElement('div');
+          while (el.firstChild) holder.appendChild(el.firstChild);
+          const inst = sceneRef.current;
+          cachedScene = {
+            host: holder,
+            instance: inst,
+            disposeTimer: setTimeout(() => {
+              inst.dispose();
+              cachedScene = null;
+            }, 60000),
+          };
+          sceneRef.current = null;
+        }
+      };
     }
 
     return () => {
       active = false;
-      if (idleId && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
-      if (rafId) cancelAnimationFrame(rafId);
-      sceneRef.current?.dispose();
-      sceneRef.current = null;
+      if (sceneRef.current && el.firstChild) {
+        const holder = document.createElement('div');
+        while (el.firstChild) holder.appendChild(el.firstChild);
+        const inst = sceneRef.current;
+        cachedScene = {
+          host: holder,
+          instance: inst,
+          disposeTimer: setTimeout(() => {
+            inst.dispose();
+            cachedScene = null;
+          }, 60000),
+        };
+        sceneRef.current = null;
+      }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -195,28 +255,23 @@ export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
         onPointerEnter={() => {
           import('./StillLifeScene').catch(() => {});
         }}
-        onPointerMove={(e) => {
-          if (!webglFailed && sceneReady) return;
-          const r = e.currentTarget.getBoundingClientRect();
-          setFallbackPointer({
-            x: (e.clientX - r.left) / Math.max(1, r.width),
-            y: (e.clientY - r.top) / Math.max(1, r.height),
-          });
-        }}
         className="relative flex h-[clamp(620px,86svh,800px)] flex-col overflow-hidden rounded-[24px] border border-line bg-surface"
       >
-        {/* Blurred still placeholder until first WebGL frame paints, or static fallback if WebGL fails */}
-        {(webglFailed || !sceneReady) && (
-          <div className={`pointer-events-none absolute inset-0 transition-opacity duration-[400ms] ${!webglFailed && sceneReady ? 'opacity-0' : 'opacity-100'} ${!webglFailed ? 'blur-[2px]' : ''}`}>
-            <StaticFallbackScene primaryHex={sitePrimary} theme={theme} mode={mode} pointer={fallbackPointer} />
-          </div>
+        {/* Real 3D still image until live WebGL canvas fades in */}
+        {(webglFailed || !stillRemoved) && (
+          <HeroStillPlaceholder theme={theme} visible={webglFailed || !sceneReady} grey={isGrey} />
         )}
         {!webglFailed && (
           <div
             ref={mountRef}
             role="img"
             aria-label="A studio still life of six objects. A lens turns the grey scene into color."
-            className={`absolute inset-0 h-full w-full ${sceneReady ? 'opacity-100' : 'opacity-0 transition-opacity duration-[400ms]'}`}
+            onTransitionEnd={() => {
+              if (sceneReady) setStillRemoved(true);
+            }}
+            className={`absolute inset-0 h-full w-full ${
+              sceneReady ? 'opacity-100' : 'opacity-0'
+            } ${reduceMotion ? 'transition-opacity duration-[120ms]' : 'transition-opacity duration-[300ms]'}`}
           />
         )}
 
@@ -225,14 +280,18 @@ export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 sm:hidden"
           style={{
-            background: 'linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 78%, transparent) 46%, transparent 76%)',
+            background: isGrey
+              ? `linear-gradient(180deg, ${theme === 'dark' ? '#141414' : '#F4F4F4'} 0%, ${theme === 'dark' ? 'rgba(20,20,20,0.78)' : 'rgba(244,244,244,0.78)'} 46%, transparent 76%)`
+              : 'linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 78%, transparent) 46%, transparent 76%)',
           }}
         />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 hidden sm:block"
           style={{
-            background: 'linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 72%, transparent) 36%, transparent 66%)',
+            background: isGrey
+              ? `linear-gradient(90deg, ${theme === 'dark' ? '#141414' : '#F4F4F4'} 0%, ${theme === 'dark' ? 'rgba(20,20,20,0.72)' : 'rgba(244,244,244,0.72)'} 36%, transparent 66%)`
+              : 'linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 72%, transparent) 36%, transparent 66%)',
           }}
         />
 
@@ -245,7 +304,7 @@ export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
             Color is what they{' '}
             <span
               style={{
-                color: 'var(--p-ui)',
+                color: isGrey ? 'var(--ink)' : 'var(--p-ui)',
                 transitionProperty: 'color',
                 transitionDuration: colorTransitionDuration,
                 transitionTimingFunction: 'cubic-bezier(.65,0,.25,1)',
@@ -264,8 +323,8 @@ export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
               to={`/studio?p=${encodeURIComponent(sitePrimary.slice(1))}`}
               className="inline-flex h-[52px] items-center justify-center rounded-chip px-6 text-sm font-semibold focus-ring"
               style={{
-                backgroundColor: 'var(--p-ui)',
-                color: 'var(--p-ui-ink)',
+                backgroundColor: isGrey ? 'var(--ink)' : 'var(--p-ui)',
+                color: isGrey ? 'var(--bg)' : 'var(--p-ui-ink)',
                 transitionProperty: 'background-color, color',
                 transitionDuration: colorTransitionDuration,
                 transitionTimingFunction: 'cubic-bezier(.65,0,.25,1)',
@@ -283,7 +342,7 @@ export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
         </div>
 
         {/* Bottom bar: Swatch Rail + Lens/Grey/Color */}
-        <div className="relative z-10 mt-auto flex flex-col gap-3 border-t border-line bg-surface/95 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div className="cu-rail-enter relative z-10 mt-auto flex flex-col gap-3 border-t border-line bg-surface/95 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Scene color swatches">
               {SWATCH_RAIL.map((fam) => {
@@ -372,14 +431,34 @@ export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
               </button>
             )}
 
-            <div role="group" aria-label="Lens display mode" className="inline-flex w-fit shrink-0 rounded-chip border border-line bg-surface-2 p-0.5">
+            <div
+              role="group"
+              aria-label="Lens display mode"
+              onKeyDown={(e) => {
+                const order = ['lens', 'grey', 'color'];
+                const curIdx = order.indexOf(mode);
+                let nextIdx = -1;
+                if (e.key === 'ArrowRight') nextIdx = (curIdx + 1) % order.length;
+                else if (e.key === 'ArrowLeft') nextIdx = (curIdx - 1 + order.length) % order.length;
+                else if (e.key === 'Home') nextIdx = 0;
+                else if (e.key === 'End') nextIdx = order.length - 1;
+                if (nextIdx >= 0) {
+                  e.preventDefault();
+                  setMode(order[nextIdx]);
+                  autoState?.notifyInteraction?.();
+                  modeBtnsRef.current[nextIdx]?.focus();
+                }
+              }}
+              className="inline-flex w-fit shrink-0 rounded-chip border border-line bg-surface-2 p-0.5"
+            >
               {[
                 ['lens', 'Lens'],
                 ['grey', 'Grey'],
                 ['color', 'Color'],
-              ].map(([id, label]) => (
+              ].map(([id, label], idx) => (
                 <button
                   key={id}
+                  ref={(el) => { modeBtnsRef.current[idx] = el; }}
                   type="button"
                   aria-pressed={mode === id}
                   onClick={() => {
@@ -402,7 +481,7 @@ export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
               aria-hidden="true"
               className="cu-auto-countdown pointer-events-none absolute bottom-0 left-0 right-0 h-[2px]"
               style={{
-                backgroundColor: 'var(--p-ui)',
+                backgroundColor: isGrey ? 'var(--ink)' : 'var(--p-ui)',
                 animationDuration: `${autoState.autoMs}ms`,
               }}
             />

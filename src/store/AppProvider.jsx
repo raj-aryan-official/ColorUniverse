@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { flushSync } from 'react-dom';
 import { formatColor, normalizeHex } from '../lib/color';
 import { AppContext } from './useAppStore';
+import { PaletteProvider } from './usePaletteState.jsx';
 import {
   APPLY_SITE_KEY,
   FORMAT_KEY,
@@ -38,6 +39,16 @@ export function AppProvider({ children }) {
     const saved = readStorage(FORMAT_KEY, 'hex');
     return ['hex', 'rgb', 'hsl', 'oklch'].includes(saved) ? saved : 'hex';
   });
+
+  const [lensMode, setLensModeState] = useState(() => {
+    const saved = readStorage('cu-lens-mode', 'lens');
+    return saved === 'lens' || saved === 'grey' || saved === 'color' ? saved : 'lens';
+  });
+  const setLensMode = useCallback((next) => {
+    const valid = next === 'lens' || next === 'grey' || next === 'color' ? next : 'lens';
+    setLensModeState(valid);
+    writeStorage('cu-lens-mode', valid);
+  }, []);
 
   const initialSite = useMemo(
     () => parseInitialPrimaryFromUrl(typeof window !== 'undefined' ? window.location.search : '') || pickVividFamilyPrimary(),
@@ -306,6 +317,8 @@ export function AppProvider({ children }) {
       toggleTheme,
       copyFormat,
       setCopyFormat,
+      lensMode,
+      setLensMode,
       sitePrimary,
       siteSource,
       siteColor,
@@ -320,6 +333,7 @@ export function AppProvider({ children }) {
       setSiteAccent,
       reduceMotion,
       toast,
+      showToast,
       dismissToast,
       copyColorValue,
       copyPlainText,
@@ -341,6 +355,8 @@ export function AppProvider({ children }) {
       toggleTheme,
       copyFormat,
       setCopyFormat,
+      lensMode,
+      setLensMode,
       sitePrimary,
       siteSource,
       siteColor,
@@ -355,6 +371,7 @@ export function AppProvider({ children }) {
       setSiteAccent,
       reduceMotion,
       toast,
+      showToast,
       dismissToast,
       copyColorValue,
       copyPlainText,
@@ -371,7 +388,11 @@ export function AppProvider({ children }) {
     ],
   );
 
-  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
+  return (
+    <AppContext.Provider value={value}>
+      <PaletteProvider initialPrimary={sitePrimary}>{children}</PaletteProvider>
+    </AppContext.Provider>
+  );
 }
 
 AppProvider.propTypes = {

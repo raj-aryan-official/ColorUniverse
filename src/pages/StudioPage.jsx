@@ -8,7 +8,7 @@ import { useCopiedState } from '../hooks/useCopiedState';
 import { StudioSidebar } from '../components/studio/StudioSidebar';
 import { StudioRoleRows } from '../components/studio/StudioRoleRows';
 import { StudioContrastPanel } from '../components/studio/StudioContrastPanel';
-import { StudioPreview } from '../components/studio/StudioPreview';
+import { LivePreview } from '../components/live-preview/LivePreview';
 import { StudioUsageAndSimilar } from '../components/studio/StudioUsageAndSimilar';
 import { StudioExportPanel } from '../components/studio/StudioExportPanel';
 
@@ -173,7 +173,7 @@ export default function StudioPage() {
             onSelectPrimary={applyPrimary}
           />
           <StudioContrastPanel roles={roles} onFixRole={handleFixRole} />
-          <StudioPreview roles={roles} />
+          <LivePreview />
           <StudioUsageAndSimilar
             roles={roles}
             onMixPack={(pack) => {

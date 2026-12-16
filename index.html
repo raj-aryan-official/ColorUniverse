@@ -8,6 +8,8 @@
     content="Color Universe — interactive 3D OKLCH color space, 634 unique color families, 477 UI palette packs, and live semantic role studio." />
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F4EE" />
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0B0F" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-sans-latin.woff2" crossorigin />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -18,7 +20,7 @@
   <meta property="og:image" content="https://coloruniverse.netlify.app/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://coloruniverse.netlify.app/og.png" />
-  <title>Color Universe — Every color has a place</title>
+  <title>Color Universe — Color is what they remember</title>
   <script>
     (function () {
       try {
@@ -34,25 +36,80 @@
         root.classList.toggle('dark', isDark);
         root.dataset.theme = mode;
         root.style.colorScheme = mode;
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', isDark ? '#0C0C10' : '#F7F5EF');
+        var bg = isDark ? '#0B0B0F' : '#F6F4EE';
+        var surface = isDark ? '#14141A' : '#FFFFFF';
+        var surface2 = isDark ? '#1D1D25' : '#EFECE4';
+        var ink = isDark ? '#EDEAE2' : '#14130F';
+        var line = isDark ? 'rgba(237,234,226,0.14)' : 'rgba(20,19,15,0.12)';
+        var muted = isDark ? '#A8A49B' : '#5E5B52';
 
-        if (localStorage.getItem('cu3d-apply-site') === '1') {
-          var sp = localStorage.getItem('cu3d-site-primary') || '';
-          if (/^#[0-9A-Fa-f]{6}$/.test(sp)) {
-            var n = parseInt(sp.slice(1), 16);
-            var r = (n >> 16) & 255;
-            var g = (n >> 8) & 255;
-            var b = n & 255;
-            root.style.setProperty('--cu-accent-rgb', r + ' ' + g + ' ' + b);
-            root.style.setProperty('--cu-accent', sp);
-            var lum = r * 0.2126 + g * 0.7152 + b * 0.0722;
-            root.style.setProperty('--cu-accent-ink-rgb', lum > 140 ? '20 19 15' : '255 255 255');
-          }
-        }
+        var urlP = new URLSearchParams(window.location.search).get('p');
+        var storedP = localStorage.getItem('cu3d-site-primary') || '';
+        var p = urlP && /^[0-9A-Fa-f]{6}$/.test(urlP)
+          ? '#' + urlP.toUpperCase()
+          : /^#[0-9A-Fa-f]{6}$/.test(storedP)
+            ? storedP.toUpperCase()
+            : '#2F45D9';
+
+        var n = parseInt(p.slice(1), 16);
+        var r = (n >> 16) & 255;
+        var g = (n >> 8) & 255;
+        var b = n & 255;
+        var lum = r * 0.2126 + g * 0.7152 + b * 0.0722;
+        var pInk = lum > 140 ? '#14130F' : '#FFFFFF';
+        var pUi = isDark && lum < 70 ? '#8C9BFF' : !isDark && lum > 180 ? '#14130F' : p;
+        var pUiInk = pUi === '#8C9BFF' ? '#14130F' : pInk;
+
+        root.style.setProperty('--bg', bg);
+        root.style.setProperty('--surface', surface);
+        root.style.setProperty('--surface-1', surface);
+        root.style.setProperty('--surface-2', surface2);
+        root.style.setProperty('--ink', ink);
+        root.style.setProperty('--line', line);
+        root.style.setProperty('--muted', muted);
+        root.style.setProperty('--p', p);
+        root.style.setProperty('--p-ink', pInk);
+        root.style.setProperty('--p-ui', pUi);
+        root.style.setProperty('--p-ui-ink', pUiInk);
+        root.style.setProperty('--logo-ink', ink);
+        root.style.setProperty('--logo-p', pUi);
+        root.style.setProperty('--cu-accent', p);
+        root.style.setProperty('--cu-accent-rgb', r + ' ' + g + ' ' + b);
+        root.style.setProperty('--cu-accent-ink-rgb', lum > 140 ? '20 19 15' : '255 255 255');
+
+        var metas = document.querySelectorAll('meta[name="theme-color"]');
+        for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', bg);
       } catch (e) { }
     })();
   </script>
+  <style>
+    @font-face {
+      font-family: 'Fraunces Fallback';
+      src: local('Georgia'), local('Times New Roman');
+      size-adjust: 103%;
+      ascent-override: 96%;
+      descent-override: 24%;
+      line-gap-override: 0%;
+    }
+    @font-face {
+      font-family: 'Instrument Sans Fallback';
+      src: local('Arial'), local('Helvetica Neue'), local('sans-serif');
+      size-adjust: 100%;
+      ascent-override: 94%;
+      descent-override: 24%;
+      line-gap-override: 0%;
+    }
+    html, body, #root {
+      margin: 0;
+      min-height: 100%;
+      background-color: var(--bg, #F6F4EE);
+      color: var(--ink, #14130F);
+      font-family: 'Instrument Sans Variable', 'Instrument Sans Fallback', system-ui, sans-serif;
+    }
+    main:focus, h1:focus, h2:focus, [tabindex="-1"]:focus {
+      outline: none;
+    }
+  </style>
 </head>
 
 <body>

@@ -19,6 +19,7 @@ export function ScrollManager() {
   const location = useLocation();
   const navigationType = useNavigationType();
   const prevPathRef = useRef(location.pathname);
+  const activeKeyRef = useRef(location.key);
   const [announcement, setAnnouncement] = useState('');
 
   useEffect(() => {
@@ -29,7 +30,9 @@ export function ScrollManager() {
 
   useEffect(() => {
     const key = location.key;
+    activeKeyRef.current = key;
     const onScroll = () => {
+      if (activeKeyRef.current !== key) return;
       scrollPositions.set(key, { x: window.scrollX, y: window.scrollY });
     };
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -39,6 +42,7 @@ export function ScrollManager() {
   }, [location.key]);
 
   useLayoutEffect(() => {
+    activeKeyRef.current = location.key;
     const saved = scrollPositions.get(location.key);
     if (navigationType === 'POP' && saved) {
       window.scrollTo({ top: saved.y, left: saved.x, behavior: 'instant' });
@@ -51,10 +55,26 @@ export function ScrollManager() {
       const timer2 = setTimeout(() => {
         window.scrollTo({ top: saved.y, left: saved.x, behavior: 'instant' });
       }, 320);
+      const timer3 = setTimeout(() => {
+        window.scrollTo({ top: saved.y, left: saved.x, behavior: 'instant' });
+      }, 460);
+      let ro = null;
+      if (typeof ResizeObserver !== 'undefined') {
+        ro = new ResizeObserver(() => {
+          window.scrollTo({ top: saved.y, left: saved.x, behavior: 'instant' });
+        });
+        ro.observe(document.body);
+      }
+      const stopRo = setTimeout(() => {
+        ro?.disconnect();
+      }, 800);
       return () => {
         cancelAnimationFrame(raf);
         clearTimeout(timer1);
         clearTimeout(timer2);
+        clearTimeout(timer3);
+        clearTimeout(stopRo);
+        ro?.disconnect();
       };
     }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });

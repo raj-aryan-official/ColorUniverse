@@ -4,6 +4,8 @@ import UI_PACKS from '../data/packsCatalog';
 import { anchoredScale, contrastRatio, deriveRoles, formatColor, readableOn } from '../lib/color';
 import { findSimilarPacks } from '../lib/packMetadata';
 import { useAppStore } from '../store/useAppStore';
+import { usePaletteState } from '../store/usePaletteState';
+import { LivePreview } from '../components/live-preview/LivePreview';
 
 const ROLE_KEYS = ['primary', 'secondary', 'accent', 'neutral', 'success', 'warning', 'danger', 'info'];
 const FORMATS = ['hex', 'rgb', 'hsl', 'oklch'];
@@ -11,6 +13,7 @@ const FORMATS = ['hex', 'rgb', 'hsl', 'oklch'];
 export default function PackDetailPage() {
   const { slug } = useParams();
   const { copyFormat, setCopyFormat, copyColorValue, copyPlainText } = useAppStore();
+  const { applyPack } = usePaletteState();
 
   const packIdx = useMemo(() => {
     const i = UI_PACKS.findIndex((p) => p.slug === slug);
@@ -24,14 +27,13 @@ export default function PackDetailPage() {
   const basePrimary = pack.primary;
   const [primary, setPrimary] = useState(basePrimary);
   const [history, setHistory] = useState([basePrimary]);
-  const [previewMode, setPreviewMode] = useState('light');
-  const [previewWidth, setPreviewWidth] = useState('desktop');
   const [exportTab, setExportTab] = useState('css');
 
   useEffect(() => {
     setPrimary(pack.primary);
     setHistory([pack.primary]);
-  }, [pack.primary, slug]);
+    applyPack(pack);
+  }, [pack, slug, applyPack]);
 
   const roles = useMemo(() => {
     const derived = deriveRoles(primary);
@@ -41,18 +43,6 @@ export default function PackDetailPage() {
       info: derived.info || '#2563EB',
     };
   }, [primary]);
-
-  const previewPalette = useMemo(() => {
-    if (previewMode === 'light') return roles;
-    return {
-      ...roles,
-      bg: '#0E0F14',
-      surface: '#171922',
-      text: '#EDEAE2',
-      mutedText: '#A9A69D',
-      border: 'rgba(237,234,226,0.14)',
-    };
-  }, [previewMode, roles]);
 
   const selectPrimary = (hex) => {
     setHistory((h) => [...h.slice(-19), hex]);
@@ -72,13 +62,13 @@ export default function PackDetailPage() {
   };
 
   const contrastPairs = useMemo(() => [
-    { label: 'Body text on page bg', fg: previewPalette.text, bg: previewPalette.bg },
-    { label: 'Body text on surface', fg: previewPalette.text, bg: previewPalette.surface },
-    { label: 'Muted text on surface', fg: previewPalette.mutedText, bg: previewPalette.surface },
-    { label: 'On primary button', fg: readableOn(previewPalette.primary), bg: previewPalette.primary },
-    { label: 'On secondary badge', fg: readableOn(previewPalette.secondary), bg: previewPalette.secondary },
-    { label: 'On accent pill', fg: readableOn(previewPalette.accent), bg: previewPalette.accent },
-  ], [previewPalette]);
+    { label: 'Body text on page bg', fg: roles.text, bg: roles.bg },
+    { label: 'Body text on surface', fg: roles.text, bg: roles.surface },
+    { label: 'Muted text on surface', fg: roles.mutedText, bg: roles.surface },
+    { label: 'On primary button', fg: readableOn(roles.primary), bg: roles.primary },
+    { label: 'On secondary badge', fg: readableOn(roles.secondary), bg: roles.secondary },
+    { label: 'On accent pill', fg: readableOn(roles.accent), bg: roles.accent },
+  ], [roles]);
 
   const exportCode = useMemo(() => {
     if (exportTab === 'tailwind') {
@@ -109,9 +99,6 @@ export default function PackDetailPage() {
   };
 
   const related = useMemo(() => findSimilarPacks(UI_PACKS, primary, 6), [primary]);
-
-  const widthClass =
-    previewWidth === 'mobile' ? 'max-w-sm mx-auto' : previewWidth === 'tablet' ? 'max-w-2xl mx-auto' : 'w-full';
 
   return (
     <div className="mx-auto w-full max-w-[1440px] space-y-8 px-4 py-6 sm:px-6 lg:px-8">
@@ -184,105 +171,7 @@ export default function PackDetailPage() {
 
       {/* 2. Large live preview */}
       <section aria-label="Full page preview" className="space-y-3 rounded-[16px] border border-line bg-surface p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-2xl font-medium text-ink">Live preview</h2>
-          <div className="flex flex-wrap items-center gap-2">
-            <div role="group" aria-label="Preview theme" className="inline-flex rounded-chip border border-line bg-surface-2 p-0.5">
-              {['light', 'dark'].map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  aria-pressed={previewMode === m}
-                  onClick={() => setPreviewMode(m)}
-                  className={`min-h-9 rounded-chip px-3 font-mono text-xs capitalize focus-ring ${
-                    previewMode === m ? 'bg-ink text-bg' : 'text-ink-muted'
-                  }`}
-                >
-                  {m}
-                </button>
-              ))}
-            </div>
-            <div role="group" aria-label="Preview width" className="inline-flex rounded-chip border border-line bg-surface-2 p-0.5">
-              {['desktop', 'tablet', 'mobile'].map((w) => (
-                <button
-                  key={w}
-                  type="button"
-                  aria-pressed={previewWidth === w}
-                  onClick={() => setPreviewWidth(w)}
-                  className={`min-h-9 rounded-chip px-3 font-mono text-xs capitalize focus-ring ${
-                    previewWidth === w ? 'bg-ink text-bg' : 'text-ink-muted'
-                  }`}
-                >
-                  {w}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div
-          className={`${widthClass} space-y-5 rounded-[12px] border p-5 transition-all`}
-          style={{
-            backgroundColor: previewPalette.bg,
-            color: previewPalette.text,
-            borderColor: previewPalette.border,
-          }}
-        >
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-4" style={{ borderColor: previewPalette.border }}>
-            <div>
-              <span
-                className="inline-block rounded-chip px-2.5 py-0.5 font-mono text-xs font-semibold"
-                style={{ backgroundColor: previewPalette.accent, color: readableOn(previewPalette.accent) }}
-              >
-                Overview
-              </span>
-              <h3 className="mt-2 font-display text-2xl font-medium">{pack.displayName || pack.name} workspace</h3>
-            </div>
-            <button
-              type="button"
-              onClick={() => selectPrimary(previewPalette.primary)}
-              className="min-h-10 rounded-control px-4 text-xs font-semibold focus-ring"
-              style={{ backgroundColor: previewPalette.primary, color: readableOn(previewPalette.primary) }}
-            >
-              Primary action
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="space-y-3 rounded-control border p-4" style={{ backgroundColor: previewPalette.surface, borderColor: previewPalette.border }}>
-              <p className="font-mono text-xs font-semibold" style={{ color: previewPalette.mutedText }}>Quick form</p>
-              <input
-                type="text"
-                readOnly
-                value="Project workspace"
-                aria-label="Sample input"
-                className="w-full rounded border px-3 py-2 text-xs"
-                style={{ backgroundColor: previewPalette.bg, color: previewPalette.text, borderColor: previewPalette.border }}
-              />
-              <div className="flex gap-2">
-                <span className="rounded px-2.5 py-1 font-mono text-xs" style={{ backgroundColor: previewPalette.success, color: readableOn(previewPalette.success) }}>
-                  Success
-                </span>
-                <span className="rounded px-2.5 py-1 font-mono text-xs" style={{ backgroundColor: previewPalette.warning, color: readableOn(previewPalette.warning) }}>
-                  Warning
-                </span>
-              </div>
-            </div>
-
-            <div className="space-y-2 rounded-control border p-4 md:col-span-2" style={{ backgroundColor: previewPalette.surface, borderColor: previewPalette.border }}>
-              <p className="font-mono text-xs font-semibold" style={{ color: previewPalette.mutedText }}>Metrics & table</p>
-              <div className="flex h-20 items-end gap-2">
-                {[38, 65, 52, 88, 70, 94].map((v, idx) => (
-                  <div
-                    key={idx}
-                    className="flex-1 rounded-t"
-                    style={{ height: `${v}%`, backgroundColor: idx === 5 ? previewPalette.accent : previewPalette.primary }}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
+        <LivePreview />
       </section>
 
       {/* 3. Roles 11-step table */}

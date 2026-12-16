@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('Mobile UX & Menu Drawer', () => {
-  test('Mobile menu drawer renders 4 links + Start with a color at 390px and Studio updates copy format', async ({
+  test('Mobile menu drawer renders 4 links at 390px and Studio updates copy format', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
