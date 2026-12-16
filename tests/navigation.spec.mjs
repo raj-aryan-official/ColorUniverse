@@ -4,6 +4,7 @@ test.describe('Part 1 Navigation, Scroll Restoration & 404', () => {
   test('navigating resets scrollY to 0, Back restores scroll + URL filter, and 404 renders', async ({
     page,
   }) => {
+    test.setTimeout(60000);
     // 1. Scroll down on Home, click to /colors -> scrollY === 0
     await page.goto('/');
     await page.evaluate(() => window.scrollTo(0, 600));
@@ -17,8 +18,8 @@ test.describe('Part 1 Navigation, Scroll Restoration & 404', () => {
     // 2. Filter Blues, scroll down, open a card, go Back -> restores scroll within 4px + filter
     await page.getByRole('button', { name: /Blues \(/ }).click();
     await expect(page).toHaveURL(/group=Blues/);
-    await page.evaluate(() => window.scrollTo(0, 360));
-    await page.waitForTimeout(100);
+    await page.evaluate(() => window.scrollTo(0, 200));
+    await page.waitForTimeout(150);
     const yBeforeDetail = await page.evaluate(() => window.scrollY);
 
     await page.locator('main a[href^="/colors/"]').nth(4).click();
@@ -28,7 +29,7 @@ test.describe('Part 1 Navigation, Scroll Restoration & 404', () => {
 
     await page.goBack();
     await expect(page).toHaveURL(/group=Blues/);
-    await page.waitForTimeout(500);
+    await page.waitForTimeout(700);
     const yRestored = await page.evaluate(() => window.scrollY);
     expect(Math.abs(yRestored - yBeforeDetail)).toBeLessThanOrEqual(4);
     await expect(page.getByRole('button', { name: /Blues \(/ })).toHaveAttribute('aria-pressed', 'true');

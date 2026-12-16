@@ -24,7 +24,7 @@ export function ThemeSwitch({ theme, onToggle, className = '' }) {
       aria-checked={isDark}
       aria-label="Dark mode"
       onClick={onToggle}
-      className={`eclipse-btn group relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-ring ${className}`}
+      className={`eclipse-btn group relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-surface transition-colors duration-200 hover:border-line-strong hover:bg-surface-2 focus-ring ${className}`}
     >
       <span
         aria-hidden="true"
