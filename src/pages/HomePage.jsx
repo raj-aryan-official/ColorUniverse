@@ -1,7 +1,9 @@
-import { lazy } from 'react';
+import { lazy, useEffect, useRef } from 'react';
 import { HeroStillLifeV11 } from '../components/home-v11/HeroStillLifeV11';
 import { LazySection } from '../components/LazySection';
 import { SkBlock, SkLine } from '../components/Skeleton';
+import { useAutoColor } from '../hooks/useAutoColor';
+import { useAppStore } from '../store/useAppStore';
 
 const CompareSliderV11 = lazy(() =>
   import('../components/home-v11/CompareSliderV11').then((m) => ({ default: m.CompareSliderV11 })),
@@ -29,9 +31,24 @@ function SectionBlockFallback({ height = 360 }) {
 }
 
 export default function HomePage() {
+  const heroRef = useRef(null);
+  const bandRef = useRef(null);
+  const isDraggingRef = useRef(false);
+  const { siteSource, restoreManualPrimary } = useAppStore();
+  const sourceRef = useRef(siteSource);
+  sourceRef.current = siteSource;
+
+  const autoState = useAutoColor({ heroRef, bandRef, isDraggingRef });
+
+  useEffect(() => () => {
+    if (sourceRef.current === 'auto') {
+      restoreManualPrimary();
+    }
+  }, [restoreManualPrimary]);
+
   return (
     <div className="space-y-8 lg:space-y-12">
-      <HeroStillLifeV11 />
+      <HeroStillLifeV11 heroRef={heroRef} autoState={autoState} isDraggingRef={isDraggingRef} />
       <LazySection minHeight={480} fallback={<SectionBlockFallback height={420} />}>
         <CompareSliderV11 />
       </LazySection>
@@ -45,7 +62,7 @@ export default function HomePage() {
         <ToolsTilesV10 />
       </LazySection>
       <LazySection minHeight={200} fallback={<SectionBlockFallback height={150} />}>
-        <ClosingBandV10 />
+        <ClosingBandV10 bandRef={bandRef} autoState={autoState} />
       </LazySection>
     </div>
   );

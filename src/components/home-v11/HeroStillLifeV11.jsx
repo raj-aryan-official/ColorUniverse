@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import familiesCatalog from '../../data/familiesCatalog';
 import { deriveRoles, isValidHex, normalizeHex } from '../../lib/color';
+import { drawRandomFamily } from '../../lib/shuffleBag';
 import { useAppStore } from '../../store/useAppStore';
 
 const FAMILIES = familiesCatalog.families;
@@ -47,8 +49,8 @@ function StaticFallbackScene({ primaryHex, theme, mode, pointer }) {
   );
 }
 
-export function HeroStillLifeV11() {
-  const { sitePrimary, setSitePrimary, theme, reduceMotion } = useAppStore();
+export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
+  const { sitePrimary, siteSource, siteColor, setSitePrimary, theme, reduceMotion } = useAppStore();
   const mountRef = useRef(null);
   const sceneRef = useRef(null);
   const [mode, setMode] = useState('lens');
@@ -59,11 +61,26 @@ export function HeroStillLifeV11() {
   const [hexDraft, setHexDraft] = useState(sitePrimary);
   const [hexErr, setHexErr] = useState('');
   const [sceneAnnounce, setSceneAnnounce] = useState('');
+  const [captionVisible, setCaptionVisible] = useState(true);
+  const [displayName, setDisplayName] = useState('');
 
   const activeFamily = useMemo(
     () => FAMILIES.find((f) => f.hex.toUpperCase() === sitePrimary.toUpperCase()),
     [sitePrimary],
   );
+  const resolvedName = activeFamily?.name || siteColor?.name || sitePrimary;
+
+  useEffect(() => {
+    setCaptionVisible(false);
+    const id = setTimeout(() => {
+      setDisplayName(resolvedName);
+      setCaptionVisible(true);
+      if (siteSource === 'auto') {
+        setSceneAnnounce(`Color changed to ${resolvedName}`);
+      }
+    }, reduceMotion ? 0 : 200);
+    return () => clearTimeout(id);
+  }, [resolvedName, siteSource, reduceMotion]);
 
   useEffect(() => {
     let active = true;
@@ -109,36 +126,72 @@ export function HeroStillLifeV11() {
   }, []);
 
   useEffect(() => {
-    sceneRef.current?.updatePrimary(sitePrimary);
-  }, [sitePrimary]);
+    sceneRef.current?.updatePrimary(sitePrimary, {
+      durationMs: siteSource === 'auto' ? 900 : 400,
+    });
+  }, [sitePrimary, siteSource]);
 
+  const prevThemeRef = useRef(theme);
   useEffect(() => {
     sceneRef.current?.updateTheme(theme);
-  }, [theme]);
+    if (prevThemeRef.current !== theme) {
+      prevThemeRef.current = theme;
+      autoState?.notifyInteraction?.();
+    }
+  }, [theme, autoState]);
 
   useEffect(() => {
     sceneRef.current?.setMode(mode);
   }, [mode]);
 
-  const pickSwatch = (hex, name) => {
-    setSitePrimary(hex, 'picker');
-    setHexDraft(hex);
-    setSceneAnnounce(`Scene color is now ${name || hex}`);
-  };
+  const pickSwatch = useCallback(
+    (hex, name, source = 'picker') => {
+      setSitePrimary(hex, source);
+      setHexDraft(hex);
+      setSceneAnnounce(`Scene color is now ${name || hex}`);
+      autoState?.notifyInteraction?.();
+    },
+    [setSitePrimary, autoState],
+  );
 
-  const handleRandom = () => {
-    const vivid = FAMILIES.filter((f) => f.group !== 'Neutrals');
-    const pick = vivid[Math.floor(Math.random() * vivid.length)] || FAMILIES[0];
-    pickSwatch(pick.hex, pick.name);
-  };
+  const handleRandom = useCallback(() => {
+    const pick = drawRandomFamily(sitePrimary);
+    pickSwatch(pick.hex, pick.name, 'random');
+  }, [sitePrimary, pickSwatch]);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key !== 'r' && e.key !== 'R') return;
+      const el = document.activeElement;
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable)) {
+        return;
+      }
+      handleRandom();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handleRandom]);
+
+  const colorTransitionDuration = siteSource === 'auto' ? '900ms' : '400ms';
 
   return (
-    <section aria-label="Still life hero" className="mx-auto w-full max-w-[1280px] px-4 pt-4 lg:px-6">
+    <section ref={heroRef} aria-label="Still life hero" className="mx-auto w-full max-w-[1280px] px-4 pt-4 lg:px-6">
       <div aria-live="polite" className="sr-only">
         {sceneAnnounce}
       </div>
 
       <div
+        onPointerDown={() => {
+          if (isDraggingRef) isDraggingRef.current = true;
+          autoState?.notifyInteraction?.();
+        }}
+        onPointerUp={() => {
+          if (isDraggingRef) isDraggingRef.current = false;
+        }}
+        onPointerCancel={() => {
+          if (isDraggingRef) isDraggingRef.current = false;
+        }}
         onPointerEnter={() => {
           import('./StillLifeScene').catch(() => {});
         }}
@@ -163,7 +216,7 @@ export function HeroStillLifeV11() {
             ref={mountRef}
             role="img"
             aria-label="A studio still life of six objects. A lens turns the grey scene into color."
-            className={`absolute inset-0 h-full w-full transition-opacity duration-[400ms] ${sceneReady ? 'opacity-100' : 'opacity-0'}`}
+            className={`absolute inset-0 h-full w-full ${sceneReady ? 'opacity-100' : 'opacity-0 transition-opacity duration-[400ms]'}`}
           />
         )}
 
@@ -190,7 +243,16 @@ export function HeroStillLifeV11() {
             style={{ fontSize: 'clamp(2.6rem, 6vw, 5.4rem)', lineHeight: 1.08 }}
           >
             Color is what they{' '}
-            <span style={{ color: 'var(--p-text)' }}>remember.</span>
+            <span
+              style={{
+                color: 'var(--p-ui)',
+                transitionProperty: 'color',
+                transitionDuration: colorTransitionDuration,
+                transitionTimingFunction: 'cubic-bezier(.65,0,.25,1)',
+              }}
+            >
+              remember.
+            </span>
           </h1>
 
           <p className="max-w-[46ch] text-base leading-[1.55] text-ink sm:text-lg">
@@ -200,8 +262,14 @@ export function HeroStillLifeV11() {
           <div className="flex flex-wrap gap-3 pt-1">
             <Link
               to={`/studio?p=${encodeURIComponent(sitePrimary.slice(1))}`}
-              className="inline-flex h-[52px] items-center justify-center rounded-chip px-6 text-sm font-semibold transition-colors duration-300 focus-ring"
-              style={{ backgroundColor: 'var(--p)', color: 'var(--p-ink)' }}
+              className="inline-flex h-[52px] items-center justify-center rounded-chip px-6 text-sm font-semibold focus-ring"
+              style={{
+                backgroundColor: 'var(--p-ui)',
+                color: 'var(--p-ui-ink)',
+                transitionProperty: 'background-color, color',
+                transitionDuration: colorTransitionDuration,
+                transitionTimingFunction: 'cubic-bezier(.65,0,.25,1)',
+              }}
             >
               Open studio
             </Link>
@@ -275,33 +343,78 @@ export function HeroStillLifeV11() {
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-ink-muted">
-              <span>{activeFamily ? `${activeFamily.name}, ${sitePrimary}` : sitePrimary}</span>
-              {hexErr && <span className="text-red-600">{hexErr}</span>}
+            <div className="flex min-h-[22px] flex-wrap items-center gap-3">
+              <span
+                className={`inline-block min-w-[140px] font-sans text-[14px] font-medium text-ink transition-opacity ${
+                  captionVisible ? 'opacity-100 duration-300' : 'opacity-0 duration-200'
+                }`}
+              >
+                {displayName || resolvedName}
+              </span>
+              {hexErr && <span className="font-mono text-xs text-red-600">{hexErr}</span>}
             </div>
           </div>
 
-          <div role="group" aria-label="Lens display mode" className="inline-flex w-fit shrink-0 self-start rounded-chip border border-line bg-surface-2 p-0.5 sm:self-auto">
-            {[
-              ['lens', 'Lens'],
-              ['grey', 'Grey'],
-              ['color', 'Color'],
-            ].map(([id, label]) => (
+          <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+            {autoState && (
               <button
-                key={id}
                 type="button"
-                aria-pressed={mode === id}
-                onClick={() => setMode(id)}
-                className={`min-h-10 rounded-chip px-3.5 font-mono text-xs font-medium focus-ring ${
-                  mode === id ? 'bg-ink text-bg' : 'text-ink-muted hover:text-ink'
+                role="switch"
+                aria-checked={autoState.autoEnabled}
+                onClick={() => autoState.setAutoEnabled((v) => !v)}
+                className={`min-h-10 rounded-chip border px-3.5 font-sans text-[14px] font-medium focus-ring ${
+                  autoState.autoEnabled
+                    ? 'border-ink bg-ink text-bg'
+                    : 'border-line bg-surface-2 text-ink-muted hover:text-ink'
                 }`}
               >
-                {label}
+                Auto
               </button>
-            ))}
+            )}
+
+            <div role="group" aria-label="Lens display mode" className="inline-flex w-fit shrink-0 rounded-chip border border-line bg-surface-2 p-0.5">
+              {[
+                ['lens', 'Lens'],
+                ['grey', 'Grey'],
+                ['color', 'Color'],
+              ].map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={mode === id}
+                  onClick={() => {
+                    setMode(id);
+                    autoState?.notifyInteraction?.();
+                  }}
+                  className={`min-h-10 rounded-chip px-3.5 font-mono text-xs font-medium focus-ring ${
+                    mode === id ? 'bg-ink text-bg' : 'text-ink-muted hover:text-ink'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
+
+          {autoState?.isRunning && !reduceMotion && (
+            <div
+              key={autoState.cycleKey}
+              aria-hidden="true"
+              className="cu-auto-countdown pointer-events-none absolute bottom-0 left-0 right-0 h-[2px]"
+              style={{
+                backgroundColor: 'var(--p-ui)',
+                animationDuration: `${autoState.autoMs}ms`,
+              }}
+            />
+          )}
         </div>
       </div>
     </section>
   );
 }
+
+HeroStillLifeV11.propTypes = {
+  heroRef: PropTypes.object,
+  autoState: PropTypes.object,
+  isDraggingRef: PropTypes.object,
+};

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { createContactShadowTexture, createCycloramaGeometry } from './cycloramaGeometry';
-import { anchoredScale, deriveRoles } from '../../lib/color';
+import { anchoredScale, contrastRatio, deriveRoles, hexToOklch, oklchToHex } from '../../lib/color';
 
 const LENS_VERT = `
 varying vec2 vUv;
@@ -50,8 +50,9 @@ void main() {
   col *= mix(0.92, 1.0, vig);
   col += (hash(gl_FragCoord.xy) - 0.5) * 0.02;
 
-  // 1px lens edge ring at 35% white when in lens range
-  float ring = smoothstep(0.004, 0.0, abs(dist - uRadius)) * step(0.02, uRadius) * step(uRadius, 0.9);
+  // Smoothly fade the 1px lens ring out when expanding to Color or collapsing to Grey
+  float ringFade = smoothstep(0.45, 0.28, uRadius) * smoothstep(0.02, 0.06, uRadius);
+  float ring = smoothstep(0.004, 0.0, abs(dist - uRadius)) * ringFade;
   col = mix(col, vec3(1.0), ring * 0.35);
 
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
@@ -193,18 +194,47 @@ export function createStillLifeScene({
 
   let curPrimary = initialPrimary;
   let curTheme = initialTheme;
+  let colorLerpRate = 0.08;
+
+  const clampMaterialHex = (hex) => {
+    const ok = hexToOklch(hex);
+    const l = Math.min(0.92, Math.max(0.25, ok.l || 0.5));
+    if (Math.abs(l - (ok.l || 0.5)) < 0.005) return hex;
+    return oklchToHex({ l, c: ok.c || 0, h: ok.h || 0 });
+  };
 
   const syncTargets = (hex, theme) => {
     const roles = deriveRoles(hex);
     const scale = anchoredScale(hex);
+    const ok = hexToOklch(hex);
     const dark = theme === 'dark';
-    targets.wall.set(dark ? scale[9].hex : scale[1].hex);
-    targets.primary.set(scale[5].hex);
-    targets.secondary.set(roles.secondary);
-    targets.accent.set(roles.accent);
-    targets.step300.set(scale[3].hex);
-    targets.step700.set(scale[7].hex);
-    targets.neutral.set(roles.neutral);
+
+    let wallHex = dark ? scale[9].hex : scale[1].hex;
+    if ((ok.l || 0.5) < 0.22 || (ok.l || 0.5) > 0.9) {
+      const nOk = hexToOklch(roles.neutral);
+      wallHex = oklchToHex({
+        l: dark ? 0.22 : 0.93,
+        c: Math.min(0.015, nOk.c || 0.01),
+        h: Number.isFinite(nOk.h) ? nOk.h : 260,
+      });
+    }
+    const primaryMatHex = clampMaterialHex(hex);
+    if (contrastRatio(wallHex, primaryMatHex) < 1.5) {
+      const wOk = hexToOklch(wallHex);
+      wallHex = oklchToHex({
+        l: dark ? 0.16 : 0.96,
+        c: wOk.c || 0.01,
+        h: Number.isFinite(wOk.h) ? wOk.h : 260,
+      });
+    }
+
+    targets.wall.set(wallHex);
+    targets.primary.set(primaryMatHex);
+    targets.secondary.set(clampMaterialHex(roles.secondary));
+    targets.accent.set(clampMaterialHex(roles.accent));
+    targets.step300.set(clampMaterialHex(scale[3].hex));
+    targets.step700.set(clampMaterialHex(scale[7].hex));
+    targets.neutral.set(clampMaterialHex(roles.neutral));
   };
   syncTargets(curPrimary, curTheme);
   cycMat.color.copy(targets.wall);
@@ -265,6 +295,25 @@ export function createStillLifeScene({
   setSize();
   window.addEventListener('resize', setSize, { passive: true });
 
+  // Cubic-bezier(.65, 0, .25, 1) evaluator for smooth 500ms mode transitions
+  const cubicEase = (t) => {
+    if (t <= 0) return 0;
+    if (t >= 1) return 1;
+    // Fast Newton-Raphson for x(s) = t on (0.65, 0, 0.25, 1)
+    let s = t;
+    for (let i = 0; i < 5; i += 1) {
+      const inv = 1 - s;
+      const x = 3 * inv * inv * s * 0.65 + 3 * inv * s * s * 0.25 + s * s * s;
+      const dx = 3 * inv * inv * 0.65 + 6 * inv * s * (0.25 - 0.65) + 3 * s * s * (1 - 0.25);
+      if (Math.abs(dx) < 1e-5) break;
+      s = Math.min(1, Math.max(0, s - (x - t) / dx));
+    }
+    const inv = 1 - s;
+    return 3 * inv * s * s * 1.0 + s * s * s;
+  };
+
+  const targetRadiusForMode = (m) => (m === 'grey' ? 0.0 : m === 'color' ? 2.1 : baseRadius);
+
   // Lens physics + interaction
   let lensMode = initialMode;
   let holding = false;
@@ -272,7 +321,27 @@ export function createStillLifeScene({
   let pointerCur = { x: 0.65, y: 0.48 };
   let pointerVel = { x: 0, y: 0 };
   let lastMoveMs = performance.now() - 2500;
-  let curRadius = postMat.uniforms.uRadius.value;
+  let curRadius = targetRadiusForMode(initialMode);
+  let radiusAnim = {
+    from: curRadius,
+    to: curRadius,
+    startMs: performance.now(),
+    duration: 500,
+  };
+  const startRadiusAnim = (nextTo) => {
+    if (Math.abs(nextTo - radiusAnim.to) < 1e-4) return;
+    if (reduceMotion) {
+      curRadius = nextTo;
+      radiusAnim = { from: nextTo, to: nextTo, startMs: performance.now(), duration: 0 };
+      return;
+    }
+    radiusAnim = {
+      from: curRadius,
+      to: nextTo,
+      startMs: performance.now(),
+      duration: 500,
+    };
+  };
   let isVisible = true;
   let rafId = 0;
   let slowMs = 0;
@@ -294,8 +363,13 @@ export function createStillLifeScene({
   const onPointerDown = (e) => {
     holding = true;
     updateLensPointer(e.clientX, e.clientY);
+    startRadiusAnim(2.1);
   };
-  const onPointerUp = () => { holding = false; };
+  const onPointerUp = () => {
+    if (!holding) return;
+    holding = false;
+    startRadiusAnim(targetRadiusForMode(lensMode));
+  };
 
   container.addEventListener('pointermove', onPointerMove, { passive: true });
   container.addEventListener('pointerdown', onPointerDown, { passive: true });
@@ -303,7 +377,14 @@ export function createStillLifeScene({
 
   let prevMs = performance.now();
   const tick = (now) => {
-    rafId = requestAnimationFrame(tick);
+    renderer.setClearColor(cycMat.color, 1);
+  renderer.compile(scene, camera);
+  renderer.compile(postScene, postCam);
+  renderer.setRenderTarget(rt);
+  renderer.render(scene, camera);
+  renderer.setRenderTarget(null);
+  renderer.render(postScene, postCam);
+  rafId = requestAnimationFrame(tick);
     if (!isVisible || document.hidden) {
       prevMs = now;
       return;
@@ -312,8 +393,8 @@ export function createStillLifeScene({
     const dt = Math.min(0.05, (now - prevMs) * 0.001);
     prevMs = now;
 
-    // Color lerp (8% per frame ~ 400ms)
-    const lerpRate = reduceMotion ? 1 : 0.08;
+    // Color lerp (8% per frame ~ 400ms manual, 4% per frame ~ 900ms auto)
+    const lerpRate = reduceMotion ? 1 : colorLerpRate;
     cycMat.color.lerp(targets.wall, lerpRate);
     sphereMat.color.lerp(targets.primary, lerpRate);
     cylMat.color.lerp(targets.secondary, lerpRate);
@@ -324,9 +405,11 @@ export function createStillLifeScene({
 
     // Light transitions per theme
     const dark = curTheme === 'dark';
-    scene.environmentIntensity += ((dark ? 0.3 : 0.55) - scene.environmentIntensity) * 0.08;
-    keyLight.intensity += ((dark ? 1.55 : 2.4) - keyLight.intensity) * 0.08;
+    scene.environmentIntensity += ((dark ? 0.28 : 0.55) - scene.environmentIntensity) * 0.08;
+    hemiLight.intensity += ((dark ? 0.14 : 0.35) - hemiLight.intensity) * 0.08;
+    keyLight.intensity += ((dark ? 0.9 : 2.4) - keyLight.intensity) * 0.08;
     rimLight.intensity += ((dark ? 1.15 : 0.6) - rimLight.intensity) * 0.08;
+    renderer.setClearColor(cycMat.color, 1);
 
     // Idle object bobbing & slow rotation
     if (!reduceMotion) {
@@ -359,8 +442,12 @@ export function createStillLifeScene({
     pointerCur.y += pointerVel.y * dt;
     postMat.uniforms.uLens.value.set(pointerCur.x, pointerCur.y);
 
-    const targetR = holding || lensMode === 'color' ? 1.6 : lensMode === 'grey' ? 0.0 : baseRadius;
-    curRadius += (targetR - curRadius) * (reduceMotion ? 1 : Math.min(1, dt * 6));
+    if (radiusAnim.duration > 0) {
+      const p = Math.min(1, Math.max(0, (now - radiusAnim.startMs) / radiusAnim.duration));
+      curRadius = radiusAnim.from + (radiusAnim.to - radiusAnim.from) * cubicEase(p);
+    } else {
+      curRadius = radiusAnim.to;
+    }
     postMat.uniforms.uRadius.value = curRadius;
     postMat.uniforms.uTime.value = now * 0.001;
 
@@ -387,24 +474,29 @@ export function createStillLifeScene({
       if (window.__stillLifeFrames.length > 90) window.__stillLifeFrames.shift();
     }
   };
+  renderer.setClearColor(cycMat.color, 1);
+  renderer.compile(scene, camera);
+  renderer.compile(postScene, postCam);
+  renderer.setRenderTarget(rt);
+  renderer.render(scene, camera);
+  renderer.setRenderTarget(null);
+  renderer.render(postScene, postCam);
   rafId = requestAnimationFrame(tick);
 
   return {
-    updatePrimary(hex) {
+    updatePrimary(hex, opts = {}) {
       curPrimary = hex;
+      colorLerpRate = opts.durationMs && opts.durationMs >= 700 ? 0.04 : 0.08;
       syncTargets(curPrimary, curTheme);
     },
     updateTheme(nextTheme) {
       curTheme = nextTheme;
-      const dark = nextTheme === 'dark';
-      scene.environmentIntensity = dark ? 0.28 : 0.55;
-      hemiLight.intensity = dark ? 0.14 : 0.35;
-      keyLight.intensity = dark ? 0.9 : 2.4;
-      rimLight.intensity = dark ? 1.15 : 0.6;
       syncTargets(curPrimary, curTheme);
     },
     setMode(mode) {
+      if (mode === lensMode) return;
       lensMode = mode;
+      if (!holding) startRadiusAnim(targetRadiusForMode(mode));
     },
     dispose() {
       cancelAnimationFrame(rafId);

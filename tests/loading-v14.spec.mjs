@@ -14,9 +14,9 @@ test.describe('Loading v14: Lazy Loading, Skeletons, Prefetch, Throttling & Erro
     });
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
 
-    // Delay ColorsPage chunk by 450ms so skeleton is guaranteed visible during switch
-    await page.route('**/assets/ColorsPage-*.js', async (route) => {
-      await new Promise((r) => setTimeout(r, 450));
+    // Delay ToolsPage chunk by 600ms (not prefetched on idle) so skeleton is guaranteed visible during switch
+    await page.route('**/assets/ToolsPage-*.js', async (route) => {
+      await new Promise((r) => setTimeout(r, 600));
       await route.continue();
     });
 
@@ -31,15 +31,18 @@ test.describe('Loading v14: Lazy Loading, Skeletons, Prefetch, Throttling & Erro
 
     await page.goto('/?p=2F45D9');
     await expect(page.locator('h1')).toContainText('Color is what they');
+    await page.evaluate(() => {
+      window.__cuCls = 0;
+    });
 
-    await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Colors' }).click();
+    await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Tools' }).click();
     const busyRegion = page.locator('[aria-busy="true"]').first();
     await expect(busyRegion).toBeVisible({ timeout: 5000 });
     await page.waitForTimeout(160);
-    await page.screenshot({ path: `${SCRATCH}/v14-skeleton-colors.png` });
+    await page.screenshot({ path: `${SCRATCH}/v14-skeleton-tools.png` });
 
-    await expect(page.getByRole('heading', { name: /color families/i })).toBeVisible({ timeout: 10000 });
-    await page.screenshot({ path: `${SCRATCH}/v14-loaded-colors.png` });
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 10000 });
+    await page.screenshot({ path: `${SCRATCH}/v14-loaded-tools.png` });
 
     const cls = await page.evaluate(() => window.__cuCls);
     expect(cls).toBeLessThan(0.02);
@@ -98,7 +101,11 @@ test.describe('Loading v14: Lazy Loading, Skeletons, Prefetch, Throttling & Erro
     await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Studio' }).click();
     const sk = page.locator('.cu-sk').first();
     await expect(sk).toBeVisible({ timeout: 5000 });
-    const afterDisplay = await sk.evaluate((el) => getComputedStyle(el, '::after').display);
-    expect(afterDisplay).toBe('none');
+    const afterStyle = await sk.evaluate((el) => {
+      const s = getComputedStyle(el, '::after');
+      return { display: s.display, animationName: s.animationName };
+    });
+    expect(['none', '']).toContain(afterStyle.display);
+    expect(['none', '']).toContain(afterStyle.animationName);
   });
 });

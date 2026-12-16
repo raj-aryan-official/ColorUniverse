@@ -391,6 +391,22 @@ html.dark {
   }
 }
 
+@keyframes cu-auto-countdown {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.cu-auto-countdown {
+  transform-origin: left;
+  animation-name: cu-auto-countdown;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
 /* Split disc logo animations */
 @keyframes cu-split-left-enter {
   from {

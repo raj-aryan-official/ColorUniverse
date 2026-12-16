@@ -63,7 +63,7 @@ test.describe('Home v11: 3D Still Life, Lens, Swatch Rail & Compare Slider', () 
     await page.reload();
     await expect(page.locator('canvas').first()).toBeVisible({ timeout: 10000 });
     expect(page.url()).toContain('p=0F52BA');
-    await expect(page.getByText('0F52BA').first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Open studio' })).toHaveAttribute('href', /0F52BA/);
 
     // Compare slider keyboard interaction
     const slider = page.getByRole('slider').first();
