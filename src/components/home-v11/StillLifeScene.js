@@ -38,21 +38,29 @@ void main() {
 
   vec2 d = vec2((vUv.x - uLens.x) * uAspect, vUv.y - uLens.y);
   float dist = length(d);
-  float mask = smoothstep(uRadius, max(0.0, uRadius - uSoft), dist);
+  float mask = 0.0;
+  float ring = 0.0;
+  if (uRadius >= 0.0005) {
+    float inner = max(0.0, uRadius - uSoft);
+    mask = 1.0 - smoothstep(inner, uRadius, dist);
+    if (uRadius < uSoft) {
+      mask *= uRadius / uSoft;
+    }
+    float ringFade = smoothstep(0.45, 0.28, uRadius) * smoothstep(0.02, 0.06, uRadius);
+    ring = (1.0 - smoothstep(0.0, 0.004, abs(dist - uRadius))) * ringFade;
+  }
   vec3 mixed = mix(grey, lin, mask);
 
   // ACES filmic + sRGB transfer
   vec3 col = acesToneMap(mixed);
   col = pow(col, vec3(1.0 / 2.2));
 
-  // Subtle 8% edge vignette + 2% static film grain
+  // Subtle 8% edge vignette + 2% static film grain (neutral scalar math)
   float vig = smoothstep(1.15, 0.35, length(vUv - 0.5));
   col *= mix(0.92, 1.0, vig);
   col += (hash(gl_FragCoord.xy) - 0.5) * 0.02;
 
   // Smoothly fade the 1px lens ring out when expanding to Color or collapsing to Grey
-  float ringFade = smoothstep(0.45, 0.28, uRadius) * smoothstep(0.02, 0.06, uRadius);
-  float ring = smoothstep(0.004, 0.0, abs(dist - uRadius)) * ringFade;
   col = mix(col, vec3(1.0), ring * 0.35);
 
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
@@ -374,17 +382,11 @@ export function createStillLifeScene({
   container.addEventListener('pointermove', onPointerMove, { passive: true });
   container.addEventListener('pointerdown', onPointerDown, { passive: true });
   window.addEventListener('pointerup', onPointerUp, { passive: true });
+  window.addEventListener('pointercancel', onPointerUp, { passive: true });
 
   let prevMs = performance.now();
   const tick = (now) => {
-    renderer.setClearColor(cycMat.color, 1);
-  renderer.compile(scene, camera);
-  renderer.compile(postScene, postCam);
-  renderer.setRenderTarget(rt);
-  renderer.render(scene, camera);
-  renderer.setRenderTarget(null);
-  renderer.render(postScene, postCam);
-  rafId = requestAnimationFrame(tick);
+    rafId = requestAnimationFrame(tick);
     if (!isVisible || document.hidden) {
       prevMs = now;
       return;
@@ -505,6 +507,7 @@ export function createStillLifeScene({
       container.removeEventListener('pointermove', onPointerMove);
       container.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
       rt.dispose();
       envRT.dispose();
       shadowTex.dispose();

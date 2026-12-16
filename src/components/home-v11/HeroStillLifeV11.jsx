@@ -23,7 +23,7 @@ const SWATCH_RAIL = [
 // Keep WebGL scene alive for 60s across Home route switches so returning is instant
 let cachedScene = null;
 
-function HeroStillPlaceholder({ theme, visible }) {
+function HeroStillPlaceholder({ theme, visible, grey }) {
   const isDark = theme === 'dark';
   const bgUrl = isDark ? STILL_PLACEHOLDERS['still-dark'] : STILL_PLACEHOLDERS['still-light'];
   const srcDesktop = isDark ? '/still-dark.webp' : '/still-light.webp';
@@ -38,6 +38,7 @@ function HeroStillPlaceholder({ theme, visible }) {
         backgroundImage: `url(${bgUrl})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
+        filter: grey ? 'grayscale(1)' : undefined,
       }}
     >
       <picture>
@@ -59,13 +60,15 @@ function HeroStillPlaceholder({ theme, visible }) {
 HeroStillPlaceholder.propTypes = {
   theme: PropTypes.string.isRequired,
   visible: PropTypes.bool.isRequired,
+  grey: PropTypes.bool,
 };
 
 export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
-  const { sitePrimary, siteSource, siteColor, setSitePrimary, theme, reduceMotion } = useAppStore();
+  const { sitePrimary, siteSource, siteColor, setSitePrimary, theme, reduceMotion, lensMode: mode, setLensMode: setMode } = useAppStore();
+  const isGrey = mode === 'grey';
   const mountRef = useRef(null);
   const sceneRef = useRef(null);
-  const [mode, setMode] = useState('lens');
+  const modeBtnsRef = useRef([]);
   const [webglFailed, setWebglFailed] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
   const [stillRemoved, setStillRemoved] = useState(false);
@@ -120,7 +123,7 @@ export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
               container: el,
               initialPrimary: sitePrimary,
               initialTheme: theme,
-              initialMode: 'grey',
+              initialMode: mode,
               reduceMotion,
               onWebGlError: () => setWebglFailed(true),
             });
@@ -128,9 +131,6 @@ export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
             requestAnimationFrame(() => {
               if (!active) return;
               setSceneReady(true);
-              requestAnimationFrame(() => {
-                if (active) instance.setMode(mode);
-              });
             });
           })
           .catch(() => setWebglFailed(true));
@@ -259,7 +259,7 @@ export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
       >
         {/* Real 3D still image until live WebGL canvas fades in */}
         {(webglFailed || !stillRemoved) && (
-          <HeroStillPlaceholder theme={theme} visible={webglFailed || !sceneReady} />
+          <HeroStillPlaceholder theme={theme} visible={webglFailed || !sceneReady} grey={isGrey} />
         )}
         {!webglFailed && (
           <div
@@ -280,14 +280,18 @@ export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 sm:hidden"
           style={{
-            background: 'linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 78%, transparent) 46%, transparent 76%)',
+            background: isGrey
+              ? `linear-gradient(180deg, ${theme === 'dark' ? '#141414' : '#F4F4F4'} 0%, ${theme === 'dark' ? 'rgba(20,20,20,0.78)' : 'rgba(244,244,244,0.78)'} 46%, transparent 76%)`
+              : 'linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 78%, transparent) 46%, transparent 76%)',
           }}
         />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 hidden sm:block"
           style={{
-            background: 'linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 72%, transparent) 36%, transparent 66%)',
+            background: isGrey
+              ? `linear-gradient(90deg, ${theme === 'dark' ? '#141414' : '#F4F4F4'} 0%, ${theme === 'dark' ? 'rgba(20,20,20,0.72)' : 'rgba(244,244,244,0.72)'} 36%, transparent 66%)`
+              : 'linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 72%, transparent) 36%, transparent 66%)',
           }}
         />
 
@@ -300,7 +304,7 @@ export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
             Color is what they{' '}
             <span
               style={{
-                color: 'var(--p-ui)',
+                color: isGrey ? 'var(--ink)' : 'var(--p-ui)',
                 transitionProperty: 'color',
                 transitionDuration: colorTransitionDuration,
                 transitionTimingFunction: 'cubic-bezier(.65,0,.25,1)',
@@ -319,8 +323,8 @@ export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
               to={`/studio?p=${encodeURIComponent(sitePrimary.slice(1))}`}
               className="inline-flex h-[52px] items-center justify-center rounded-chip px-6 text-sm font-semibold focus-ring"
               style={{
-                backgroundColor: 'var(--p-ui)',
-                color: 'var(--p-ui-ink)',
+                backgroundColor: isGrey ? 'var(--ink)' : 'var(--p-ui)',
+                color: isGrey ? 'var(--bg)' : 'var(--p-ui-ink)',
                 transitionProperty: 'background-color, color',
                 transitionDuration: colorTransitionDuration,
                 transitionTimingFunction: 'cubic-bezier(.65,0,.25,1)',
@@ -427,30 +431,48 @@ export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
               </button>
             )}
 
-            {!webglFailed && (
-              <div role="group" aria-label="Lens display mode" className="inline-flex w-fit shrink-0 rounded-chip border border-line bg-surface-2 p-0.5">
-                {[
-                  ['lens', 'Lens'],
-                  ['grey', 'Grey'],
-                  ['color', 'Color'],
-                ].map(([id, label]) => (
-                  <button
-                    key={id}
-                    type="button"
-                    aria-pressed={mode === id}
-                    onClick={() => {
-                      setMode(id);
-                      autoState?.notifyInteraction?.();
-                    }}
-                    className={`min-h-10 rounded-chip px-3.5 font-mono text-xs font-medium focus-ring ${
-                      mode === id ? 'bg-ink text-bg' : 'text-ink-muted hover:text-ink'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            )}
+            <div
+              role="group"
+              aria-label="Lens display mode"
+              onKeyDown={(e) => {
+                const order = ['lens', 'grey', 'color'];
+                const curIdx = order.indexOf(mode);
+                let nextIdx = -1;
+                if (e.key === 'ArrowRight') nextIdx = (curIdx + 1) % order.length;
+                else if (e.key === 'ArrowLeft') nextIdx = (curIdx - 1 + order.length) % order.length;
+                else if (e.key === 'Home') nextIdx = 0;
+                else if (e.key === 'End') nextIdx = order.length - 1;
+                if (nextIdx >= 0) {
+                  e.preventDefault();
+                  setMode(order[nextIdx]);
+                  autoState?.notifyInteraction?.();
+                  modeBtnsRef.current[nextIdx]?.focus();
+                }
+              }}
+              className="inline-flex w-fit shrink-0 rounded-chip border border-line bg-surface-2 p-0.5"
+            >
+              {[
+                ['lens', 'Lens'],
+                ['grey', 'Grey'],
+                ['color', 'Color'],
+              ].map(([id, label], idx) => (
+                <button
+                  key={id}
+                  ref={(el) => { modeBtnsRef.current[idx] = el; }}
+                  type="button"
+                  aria-pressed={mode === id}
+                  onClick={() => {
+                    setMode(id);
+                    autoState?.notifyInteraction?.();
+                  }}
+                  className={`min-h-10 rounded-chip px-3.5 font-mono text-xs font-medium focus-ring ${
+                    mode === id ? 'bg-ink text-bg' : 'text-ink-muted hover:text-ink'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
 
           {autoState?.isRunning && !reduceMotion && (
@@ -459,7 +481,7 @@ export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
               aria-hidden="true"
               className="cu-auto-countdown pointer-events-none absolute bottom-0 left-0 right-0 h-[2px]"
               style={{
-                backgroundColor: 'var(--p-ui)',
+                backgroundColor: isGrey ? 'var(--ink)' : 'var(--p-ui)',
                 animationDuration: `${autoState.autoMs}ms`,
               }}
             />
