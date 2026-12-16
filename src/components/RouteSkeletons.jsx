@@ -181,15 +181,12 @@ export function PackDetailSkeleton() {
 export function ToolsSkeleton() {
   return (
     <LoadingRegion busy label="tools">
-      <div className="cu-skeleton-region mx-auto w-full max-w-[1360px] space-y-6 px-4 py-10 sm:px-6 lg:px-8">
-        <div className="space-y-2">
-          <SkLine width="40%" height="2.5rem" index={0} />
-          <SkLine width="64%" height="1rem" index={1} />
-        </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {Array.from({ length: 8 }, (_, i) => (
-            <SkBlock key={i} className="h-40 rounded-[16px]" index={i} />
-          ))}
+      <div className="cu-skeleton-region mx-auto w-full max-w-[1440px] space-y-4 px-4 py-6 sm:px-6 lg:px-8">
+        <SkBlock className="h-[62px] w-full rounded-[16px]" index={0} />
+        <SkBlock className="h-[96px] w-full rounded-[16px]" index={1} />
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <SkBlock className="h-[490px] rounded-[16px]" index={2} />
+          <SkBlock className="h-[490px] rounded-[16px]" index={3} />
         </div>
       </div>
     </LoadingRegion>
@@ -231,6 +228,15 @@ export function StudioSkeleton() {
 export function RouteSkeletonForPath({ pathname }) {
   if (pathname === '/') return <HomeSkeleton />;
   if (pathname === '/colors') return <ColorsSkeleton />;
+  if (pathname === '/space') {
+    return (
+      <LoadingRegion busy label="3D space">
+        <div className="cu-skeleton-region mx-auto w-full max-w-[1360px] px-4 py-6 sm:px-6 lg:px-8">
+          <SkBlock className="h-[calc(100svh-8rem)] w-full rounded-[20px]" index={0} />
+        </div>
+      </LoadingRegion>
+    );
+  }
   if (pathname.startsWith('/colors/')) return <FamilySkeleton />;
   if (pathname === '/packs') return <PacksSkeleton />;
   if (pathname.startsWith('/packs/')) return <PackDetailSkeleton />;

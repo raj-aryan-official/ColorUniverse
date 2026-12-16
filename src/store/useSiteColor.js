@@ -46,6 +46,16 @@ export function computeSiteTokens(primaryHex, theme = 'light') {
 
   const pText = contrastRatio(primary, bg) >= 4.5 ? primary : findNearestPassingLightness(primary, bg, 4.5);
 
+  let uiL = ok.l;
+  let pUi = primary;
+  let uiGuard = 0;
+  while (contrastRatio(pUi, bg) < 4.5 && uiGuard < 40) {
+    uiL = isDark ? Math.min(0.96, uiL + 0.02) : Math.max(0.14, uiL - 0.02);
+    pUi = toHexSafe(uiL, ok.c, h);
+    uiGuard += 1;
+  }
+  const pUiInk = readableOn(pUi);
+
   let logoL = ok.l;
   let logoPrimary = primary;
   let logoGuard = 0;
@@ -59,6 +69,8 @@ export function computeSiteTokens(primaryHex, theme = 'light') {
     primary,
     pInk,
     pText,
+    pUi,
+    pUiInk,
     logoInk: ink,
     logoPrimary,
     hue: h,

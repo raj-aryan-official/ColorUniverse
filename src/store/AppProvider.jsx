@@ -206,6 +206,8 @@ export function AppProvider({ children }) {
     root.setProperty('--p', tokens.primary);
     root.setProperty('--p-ink', tokens.pInk);
     root.setProperty('--p-text', tokens.pText);
+    root.setProperty('--p-ui', tokens.pUi);
+    root.setProperty('--p-ui-ink', tokens.pUiInk);
     root.setProperty('--logo-ink', tokens.logoInk);
     root.setProperty('--logo-p', tokens.logoPrimary);
     root.setProperty('--bg', tokens.bg);
@@ -222,6 +224,7 @@ export function AppProvider({ children }) {
 
   useEffect(() => {
     if (typeof window === 'undefined' || window.location.pathname !== '/') return undefined;
+    if (siteSource === 'auto') return undefined;
     const id = setTimeout(() => {
       try {
         const url = new URL(window.location.href);
@@ -232,12 +235,18 @@ export function AppProvider({ children }) {
       }
     }, 300);
     return () => clearTimeout(id);
-  }, [sitePrimary]);
+  }, [sitePrimary, siteSource]);
+
+  const lastManualPrimaryRef = useRef(sitePrimary);
 
   const setSitePrimary = useCallback((hex, source = 'picker') => {
     const clean = normalizeHex(hex);
     setSitePrimaryState(clean);
     setSiteSource(source);
+    if (source === 'auto') {
+      return;
+    }
+    lastManualPrimaryRef.current = clean;
     writeStorage(SITE_PRIMARY_KEY, clean);
     setSiteAnnouncement(`Primary is now ${clean}`);
     setSiteHistory((prev) => {
@@ -249,6 +258,13 @@ export function AppProvider({ children }) {
       return next;
     });
   }, [siteHistIdx]);
+
+  const restoreManualPrimary = useCallback(() => {
+    const manual = lastManualPrimaryRef.current;
+    if (!manual) return;
+    setSitePrimaryState(manual);
+    setSiteSource('picker');
+  }, []);
 
   const undoSiteColor = useCallback(() => {
     if (siteHistIdx <= 0) return;
@@ -291,8 +307,10 @@ export function AppProvider({ children }) {
       copyFormat,
       setCopyFormat,
       sitePrimary,
+      siteSource,
       siteColor,
       setSitePrimary,
+      restoreManualPrimary,
       undoSiteColor,
       redoSiteColor,
       canUndoSiteColor: siteHistIdx > 0,
@@ -324,8 +342,10 @@ export function AppProvider({ children }) {
       copyFormat,
       setCopyFormat,
       sitePrimary,
+      siteSource,
       siteColor,
       setSitePrimary,
+      restoreManualPrimary,
       undoSiteColor,
       redoSiteColor,
       siteHistIdx,

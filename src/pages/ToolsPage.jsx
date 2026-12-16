@@ -24,11 +24,9 @@ const TABS = [
 
 function ToolFallback() {
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-busy="true">
-      <div className="h-44 rounded-card border border-line bg-surface-2" />
-      <div className="h-44 rounded-card border border-line bg-surface-2" />
-      <div className="h-44 rounded-card border border-line bg-surface-2" />
-      <div className="h-44 rounded-card border border-line bg-surface-2" />
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2" aria-busy="true">
+      <div className="cu-sk h-[490px] rounded-[16px]" />
+      <div className="cu-sk h-[490px] rounded-[16px]" />
     </div>
   );
 }
