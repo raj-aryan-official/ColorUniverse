@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ALLOWED_FONTS = new Set([
+  'Bagel Fat One',
   'Fraunces Variable',
   'Fraunces Fallback',
   'Instrument Sans Variable',
@@ -24,7 +25,7 @@ function walkSrc(dir, out = []) {
 describe('Typography System Lint', () => {
   const files = walkSrc('src');
 
-  it('forbids any font-family outside Fraunces, Instrument Sans, and JetBrains Mono', () => {
+  it('restricts font families to the design system', () => {
     for (const file of files) {
       const content = fs.readFileSync(file, 'utf8');
       const matches = [...content.matchAll(/font-family:\s*([^;]+);/g)];

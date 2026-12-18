@@ -10,8 +10,8 @@ const VIEWPORTS = [
   { width: 1440, height: 900 },
 ];
 
-test.describe('Home v11: 3D Still Life, Lens, Swatch Rail & Compare Slider', () => {
-  test('renders 3D still life canvas, swatch rail, modes, custom hex, and URL persistence', async ({ page }) => {
+test.describe('Home v11: Jelly scene, Swatch Rail & Compare Slider', () => {
+  test('renders the jelly canvas, swatch rail, custom hex, and URL persistence', async ({ page }) => {
     test.setTimeout(60000);
     const errors = [];
     page.on('pageerror', (err) => errors.push(err.message));
@@ -20,18 +20,7 @@ test.describe('Home v11: 3D Still Life, Lens, Swatch Rail & Compare Slider', () 
     await expect(page.locator('h1')).toContainText('Color is what they');
     await expect(page.locator('canvas').first()).toBeVisible({ timeout: 10000 });
 
-    // Mode buttons: Lens (default), Grey, Color
-    const lensBtn = page.getByRole('button', { name: 'Lens', exact: true });
-    const greyBtn = page.getByRole('button', { name: 'Grey', exact: true });
-    const colorBtn = page.getByRole('button', { name: 'Color', exact: true });
-
-    await expect(lensBtn).toHaveAttribute('aria-pressed', 'true');
-    await greyBtn.click();
-    await expect(greyBtn).toHaveAttribute('aria-pressed', 'true');
-    await colorBtn.click();
-    await expect(colorBtn).toHaveAttribute('aria-pressed', 'true');
-    await lensBtn.click();
-    await expect(lensBtn).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('group', { name: 'Lens display mode' })).toHaveCount(0);
 
     // Swatch rail click updates URL ?p= and persists across reload
     const railButtons = page.getByRole('group', { name: 'Scene color swatches' }).locator('button[aria-pressed]');
@@ -79,11 +68,11 @@ test.describe('Home v11: 3D Still Life, Lens, Swatch Rail & Compare Slider', () 
     expect(errors).toEqual([]);
   });
 
-  test('renders static SVG fallback when WebGL context creation fails', async ({ page }) => {
+  test('renders a usable static jelly if the 2D context is unavailable', async ({ page }) => {
     await page.addInitScript(() => {
       const origGetContext = HTMLCanvasElement.prototype.getContext;
       HTMLCanvasElement.prototype.getContext = function patched(type, ...args) {
-        if (type === 'webgl' || type === 'webgl2' || type === 'experimental-webgl') {
+        if (type === '2d') {
           return null;
         }
         return origGetContext.call(this, type, ...args);
@@ -93,10 +82,54 @@ test.describe('Home v11: 3D Still Life, Lens, Swatch Rail & Compare Slider', () 
     await page.goto('/?p=2F45D9');
     await expect(page.locator('h1')).toContainText('Color is what they');
     await expect(page.getByTestId('still-life-fallback')).toBeVisible({ timeout: 10000 });
-    await expect(page.getByTestId('still-life-fallback').locator('img').first()).toBeVisible();
-    // Fallback renders dual-layer SVG still life instead of a WebGL canvas
+    await page.getByTestId('still-life-fallback').click();
+    await expect(page).not.toHaveURL(/p=2F45D9/);
     const canvasCount = await page.locator('canvas').count();
     expect(canvasCount).toBe(0);
+  });
+
+  test('the eyes track the pointer even above the canvas', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/?p=FF4400');
+    const canvas = page.locator('.j-sky canvas');
+    await canvas.waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    const gaze = async (x) => {
+      await page.mouse.move(x, 6);
+      return canvas.evaluate(async el => {
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const {width:w, height:h} = el;
+        const r = Math.min(h * .38, w * .208);
+        const box = el.getContext('2d').getImageData(w/2-r*.6,h/2-r*.3,r*1.2,r*.4);
+        let sum = 0, n = 0;
+        for(let k=0; k<box.data.length; k+=4) {
+          if(box.data[k]<65 && box.data[k+3]>200) {
+            sum += (k/4) % box.width;
+            n++;
+          }
+        }
+        return sum/n;
+      });
+    };
+    const left = await gaze(10);
+    const right = await gaze(page.viewportSize().width-10);
+    expect(right-left).toBeGreaterThan(5);
+  });
+
+  test('dragging previews a hue and commits it on release', async ({ page }) => {
+    await page.goto('/?p=FF4400');
+    const canvas = page.locator('.j-sky canvas');
+    const rect = await canvas.boundingBox();
+    await page.mouse.move(rect.x + rect.width / 2, rect.y + rect.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(rect.x + rect.width * .75, rect.y + rect.height / 2, { steps: 8 });
+    await expect(page).toHaveURL(/p=FF4400/);
+    await page.mouse.up();
+    await expect(page).not.toHaveURL(/p=FF4400/);
+    const chosen = new URL(page.url()).searchParams.get('p');
+    expect(chosen).toMatch(/^[0-9A-F]{6}$/);
+    await page.reload();
+    await expect(page.getByRole('link', { name: 'Open studio' })).toHaveAttribute('href', '/studio?p=' + chosen);
   });
 
   test('passes layout, typography, and Axe checks across viewports and themes', async ({ page }) => {

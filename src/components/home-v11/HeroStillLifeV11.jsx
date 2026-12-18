@@ -5,11 +5,11 @@ import familiesCatalog from '../../data/familiesCatalog';
 import { isValidHex, normalizeHex } from '../../lib/color';
 import { drawRandomFamily } from '../../lib/shuffleBag';
 import { useAppStore } from '../../store/useAppStore';
-import { STILL_PLACEHOLDERS } from './stillPlaceholders';
+import { mountJellies } from './jellyScene';
 
 const FAMILIES = familiesCatalog.families;
 
-const SWATCH_RAIL = [
+const FIRST_COLORS = [
   FAMILIES.find((f) => f.group === 'Reds'),
   FAMILIES.find((f) => f.group === 'Oranges'),
   FAMILIES.find((f) => f.group === 'Yellows'),
@@ -19,59 +19,19 @@ const SWATCH_RAIL = [
   FAMILIES.find((f) => f.group === 'Violets'),
   FAMILIES.find((f) => f.group === 'Pinks'),
 ].filter(Boolean);
-
-// Keep WebGL scene alive for 60s across Home route switches so returning is instant
-let cachedScene = null;
-
-function HeroStillPlaceholder({ theme, visible, grey }) {
-  const isDark = theme === 'dark';
-  const bgUrl = isDark ? STILL_PLACEHOLDERS['still-dark'] : STILL_PLACEHOLDERS['still-light'];
-  const srcDesktop = isDark ? '/still-dark.webp' : '/still-light.webp';
-  const srcPortrait = isDark ? '/still-dark-portrait.webp' : '/still-light-portrait.webp';
-
-  return (
-    <div
-      data-testid="still-life-fallback"
-      aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 overflow-hidden ${visible ? 'opacity-100' : 'opacity-0'}`}
-      style={{
-        backgroundImage: `url(${bgUrl})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        filter: grey ? 'grayscale(1)' : undefined,
-      }}
-    >
-      <picture>
-        <source media="(max-width: 767px)" srcSet={srcPortrait} />
-        <img
-          src={srcDesktop}
-          alt=""
-          width={1600}
-          height={1000}
-          fetchPriority="high"
-          decoding="async"
-          className="h-full w-full object-cover"
-        />
-      </picture>
-    </div>
-  );
-}
-
-HeroStillPlaceholder.propTypes = {
-  theme: PropTypes.string.isRequired,
-  visible: PropTypes.bool.isRequired,
-  grey: PropTypes.bool,
-};
+const SWATCH_RAIL = [...FIRST_COLORS,...FAMILIES.filter(f => !FIRST_COLORS.includes(f))];
 
 export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
-  const { sitePrimary, siteSource, siteColor, setSitePrimary, theme, reduceMotion, lensMode: mode, setLensMode: setMode } = useAppStore();
-  const isGrey = mode === 'grey';
+  const { sitePrimary, siteSource, siteColor, setSitePrimary, theme, reduceMotion } = useAppStore();
+  const swipe = useRef(null);
+  const [offset,setOffset] = useState(0);
+  const pageColors = direction => setOffset(old =>
+    (old + direction * 8 + SWATCH_RAIL.length) % SWATCH_RAIL.length);
+  const pickerRef = useRef(null);
   const mountRef = useRef(null);
   const sceneRef = useRef(null);
-  const modeBtnsRef = useRef([]);
-  const [webglFailed, setWebglFailed] = useState(false);
-  const [sceneReady, setSceneReady] = useState(false);
-  const [stillRemoved, setStillRemoved] = useState(false);
+  const callbacks = useRef({});
+  const [fallback, setFallback] = useState(false);
   const [customOpen, setCustomOpen] = useState(false);
   const [hexDraft, setHexDraft] = useState(sitePrimary);
   const [hexErr, setHexErr] = useState('');
@@ -97,122 +57,41 @@ export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
     return () => clearTimeout(id);
   }, [resolvedName, siteSource, reduceMotion]);
 
-  useEffect(() => {
-    let active = true;
-    const el = mountRef.current;
-    if (!el) return undefined;
-
-    if (cachedScene) {
-      clearTimeout(cachedScene.disposeTimer);
-      cachedScene.disposeTimer = null;
-      while (cachedScene.host.firstChild) {
-        el.appendChild(cachedScene.host.firstChild);
-      }
-      sceneRef.current = cachedScene.instance;
-      cachedScene.instance.updatePrimary(sitePrimary);
-      cachedScene.instance.updateTheme(theme);
-      cachedScene.instance.setMode(mode);
-      setSceneReady(true);
-      setStillRemoved(true);
-    } else {
-      const loadScene = () => {
-        import('./StillLifeScene')
-          .then(({ createStillLifeScene }) => {
-            if (!active || !el) return;
-            const instance = createStillLifeScene({
-              container: el,
-              initialPrimary: sitePrimary,
-              initialTheme: theme,
-              initialMode: mode,
-              reduceMotion,
-              onWebGlError: () => setWebglFailed(true),
-            });
-            sceneRef.current = instance;
-            requestAnimationFrame(() => {
-              if (!active) return;
-              setSceneReady(true);
-            });
-          })
-          .catch(() => setWebglFailed(true));
-      };
-
-      let idleId = 0;
-      let rafId = 0;
-      if ('requestIdleCallback' in window) {
-        idleId = window.requestIdleCallback(loadScene, { timeout: 600 });
-      } else {
-        rafId = requestAnimationFrame(loadScene);
-      }
-
-      return () => {
-        active = false;
-        if (idleId && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
-        if (rafId) cancelAnimationFrame(rafId);
-        if (sceneRef.current && el.firstChild) {
-          const holder = document.createElement('div');
-          while (el.firstChild) holder.appendChild(el.firstChild);
-          const inst = sceneRef.current;
-          cachedScene = {
-            host: holder,
-            instance: inst,
-            disposeTimer: setTimeout(() => {
-              inst.dispose();
-              cachedScene = null;
-            }, 60000),
-          };
-          sceneRef.current = null;
-        }
-      };
-    }
-
-    return () => {
-      active = false;
-      if (sceneRef.current && el.firstChild) {
-        const holder = document.createElement('div');
-        while (el.firstChild) holder.appendChild(el.firstChild);
-        const inst = sceneRef.current;
-        cachedScene = {
-          host: holder,
-          instance: inst,
-          disposeTimer: setTimeout(() => {
-            inst.dispose();
-            cachedScene = null;
-          }, 60000),
-        };
-        sceneRef.current = null;
-      }
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    sceneRef.current?.updatePrimary(sitePrimary, {
-      durationMs: siteSource === 'auto' ? 900 : 400,
-    });
-  }, [sitePrimary, siteSource]);
-
-  const prevThemeRef = useRef(theme);
-  useEffect(() => {
-    sceneRef.current?.updateTheme(theme);
-    if (prevThemeRef.current !== theme) {
-      prevThemeRef.current = theme;
-      autoState?.notifyInteraction?.();
-    }
-  }, [theme, autoState]);
-
-  useEffect(() => {
-    sceneRef.current?.setMode(mode);
-  }, [mode]);
-
   const pickSwatch = useCallback(
     (hex, name, source = 'picker') => {
       setSitePrimary(hex, source);
       setHexDraft(hex);
+      setHexErr('');
       setSceneAnnounce(`Scene color is now ${name || hex}`);
       autoState?.notifyInteraction?.();
     },
     [setSitePrimary, autoState],
   );
+
+  useEffect(() => {
+    if (!customOpen) return;
+    const close = e => {
+      if (e.key === 'Escape' || (!e.key && !pickerRef.current?.contains(e.target))) {
+        setCustomOpen(false);
+        setHexErr('');
+      }
+    };
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', close);
+    return () => {
+      document.removeEventListener('pointerdown', close);
+      document.removeEventListener('keydown', close);
+    };
+  }, [customOpen]);
+
+  const applyDraft = () => {
+    if (!isValidHex(hexDraft)) {
+      setHexErr('Use 3 or 6 hex digits');
+      return;
+    }
+    pickSwatch(normalizeHex(hexDraft));
+    setCustomOpen(false);
+  };
 
   const handleRandom = useCallback(() => {
     const pick = drawRandomFamily(sitePrimary);
@@ -233,10 +112,24 @@ export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [handleRandom]);
 
-  const colorTransitionDuration = siteSource === 'auto' ? '900ms' : '400ms';
+  useEffect(() => {
+    callbacks.current = { random: handleRandom, pick: pickSwatch };
+  }, [handleRandom, pickSwatch]);
+
+  const appearance = useMemo(() => ({
+    hex: sitePrimary, dark: theme === 'dark', reduce: reduceMotion,
+  }), [sitePrimary, theme, reduceMotion]);
+  const initial = useRef(appearance);
+  useEffect(() => {
+    const scene = mountJellies(mountRef.current, initial.current, callbacks);
+    sceneRef.current = scene;
+    setFallback(!scene);
+    return () => scene?.dispose();
+  }, []);
+  useEffect(() => { sceneRef.current?.update(appearance); }, [appearance]);
 
   return (
-    <section ref={heroRef} aria-label="Still life hero" className="mx-auto w-full max-w-[1280px] px-4 pt-4 lg:px-6">
+    <section ref={heroRef} aria-label="Still life hero" className="j-hero">
       <div aria-live="polite" className="sr-only">
         {sceneAnnounce}
       </div>
@@ -252,134 +145,119 @@ export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
         onPointerCancel={() => {
           if (isDraggingRef) isDraggingRef.current = false;
         }}
-        onPointerEnter={() => {
-          import('./StillLifeScene').catch(() => {});
-        }}
-        className="relative flex h-[clamp(620px,86svh,800px)] flex-col overflow-hidden rounded-[24px] border border-line bg-surface"
+        className="j-stage"
       >
-        {/* Real 3D still image until live WebGL canvas fades in */}
-        {(webglFailed || !stillRemoved) && (
-          <HeroStillPlaceholder theme={theme} visible={webglFailed || !sceneReady} grey={isGrey} />
-        )}
-        {!webglFailed && (
-          <div
-            ref={mountRef}
-            role="img"
-            aria-label="A studio still life of six objects. A lens turns the grey scene into color."
-            onTransitionEnd={() => {
-              if (sceneReady) setStillRemoved(true);
-            }}
-            className={`absolute inset-0 h-full w-full ${
-              sceneReady ? 'opacity-100' : 'opacity-0'
-            } ${reduceMotion ? 'transition-opacity duration-[120ms]' : 'transition-opacity duration-[300ms]'}`}
-          />
-        )}
-
-        {/* Subtle directional contrast scrim behind typography */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 sm:hidden"
-          style={{
-            background: isGrey
-              ? `linear-gradient(180deg, ${theme === 'dark' ? '#141414' : '#F4F4F4'} 0%, ${theme === 'dark' ? 'rgba(20,20,20,0.78)' : 'rgba(244,244,244,0.78)'} 46%, transparent 76%)`
-              : 'linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 78%, transparent) 46%, transparent 76%)',
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden sm:block"
-          style={{
-            background: isGrey
-              ? `linear-gradient(90deg, ${theme === 'dark' ? '#141414' : '#F4F4F4'} 0%, ${theme === 'dark' ? 'rgba(20,20,20,0.72)' : 'rgba(244,244,244,0.72)'} 36%, transparent 66%)`
-              : 'linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 72%, transparent) 36%, transparent 66%)',
-          }}
-        />
-
-        {/* Left headline & actions */}
-        <div className="relative z-10 max-w-xl space-y-4 px-5 pt-6 sm:my-auto sm:px-8 sm:pt-0">
-          <h1
-            className="py-1 font-display font-medium tracking-[-0.03em] text-ink max-w-[11ch]"
-            style={{ fontSize: 'clamp(2.6rem, 6vw, 5.4rem)', lineHeight: 1.08 }}
-          >
-            Color is what they{' '}
-            <span
-              style={{
-                color: isGrey ? 'var(--ink)' : 'var(--p-ui)',
-                transitionProperty: 'color',
-                transitionDuration: colorTransitionDuration,
-                transitionTimingFunction: 'cubic-bezier(.65,0,.25,1)',
-              }}
-            >
-              remember.
-            </span>
+        <div className="j-title">
+          <h1 aria-label="Color is what they remember.">
+            {'Color is what they remember.'.split(' ').map((word, w) => (
+              <span key={word} aria-hidden="true">
+                {w > 0 && ' '}
+                <span className="j-word">{[...word].map((letter, i) => (
+                  <span key={i} className="j-letter" style={{ '--delay': Math.abs(14 - [0,6,9,14,19][w] - i) * 12 + 'ms' }}>
+                    {letter}
+                  </span>
+                ))}</span>
+              </span>
+            ))}
           </h1>
-
-          <p className="max-w-[46ch] text-base leading-[1.55] text-ink sm:text-lg">
-            Same objects. Same light. Only the color changes. Move across the scene to see what a color does to it.
-          </p>
-
-          <div className="flex flex-wrap gap-3 pt-1">
-            <Link
-              to={`/studio?p=${encodeURIComponent(sitePrimary.slice(1))}`}
-              className="inline-flex h-[52px] items-center justify-center rounded-chip px-6 text-sm font-semibold focus-ring"
-              style={{
-                backgroundColor: isGrey ? 'var(--ink)' : 'var(--p-ui)',
-                color: isGrey ? 'var(--bg)' : 'var(--p-ui-ink)',
-                transitionProperty: 'background-color, color',
-                transitionDuration: colorTransitionDuration,
-                transitionTimingFunction: 'cubic-bezier(.65,0,.25,1)',
-              }}
-            >
-              Open studio
-            </Link>
-            <Link
-              to="/colors"
-              className="inline-flex h-[52px] items-center justify-center rounded-chip border border-line-strong bg-surface px-6 text-sm font-semibold text-ink focus-ring"
-            >
-              Browse colors
-            </Link>
-          </div>
+          <p>Same objects. Same light. Only the color changes. Move across the scene to see what a color does to it.</p>
         </div>
-
-        {/* Bottom bar: Swatch Rail + Lens/Grey/Color */}
-        <div className="cu-rail-enter relative z-10 mt-auto flex flex-col gap-3 border-t border-line bg-surface/95 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Scene color swatches">
-              {SWATCH_RAIL.map((fam) => {
-                const selected = fam.hex.toUpperCase() === sitePrimary.toUpperCase();
-                return (
-                  <button
-                    key={fam.slug}
-                    type="button"
-                    aria-label={fam.name}
-                    aria-pressed={selected}
-                    onClick={() => pickSwatch(fam.hex, fam.name)}
-                    className={`h-10 w-10 rounded-full border transition-transform hover:scale-105 focus-ring sm:h-11 sm:w-11 ${
-                      selected ? 'border-ink ring-2 ring-ink' : 'border-line'
-                    }`}
-                    style={{ backgroundColor: fam.hex }}
-                  />
-                );
-              })}
-
-              <button
-                type="button"
-                onClick={handleRandom}
-                className="min-h-10 rounded-chip border border-line bg-surface-2 px-3 font-mono text-xs text-ink focus-ring"
-              >
-                Random
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setCustomOpen((o) => !o)}
-                className="min-h-10 rounded-chip border border-line bg-surface-2 px-3 font-mono text-xs text-ink focus-ring"
-              >
-                Your color
-              </button>
-
+        <div className="j-sky">
+          <div key={sitePrimary} className="j-letters" aria-hidden="true" style={{ '--count': Math.max(5, resolvedName.length) }}>
+            {resolvedName}
+          </div>
+          <div className="j-glints" aria-hidden="true">{[0,1,2,3,4,5].map(n=><i key={n} />)}</div>
+          {fallback ? (
+            <button type="button" data-testid="still-life-fallback" className="j-static" onClick={handleRandom} aria-label="Random jelly color">
+              <span className="j-gem" aria-hidden="true" />
+            </button>
+          ) : <canvas ref={mountRef} tabIndex={0} role="button"
+            aria-label="Change jelly color. Drag sideways for the spectrum or press Enter for a random color."
+            onKeyDown={e=>{
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handleRandom();
+              }
+            }}
+          />}
+        </div>
+        <div className="j-actions">
+          <Link to={`/studio?p=${encodeURIComponent(sitePrimary.slice(1))}`} className="focus-ring">
+            Open studio <span aria-hidden="true">↗</span>
+          </Link>
+          <Link to="/colors" className="focus-ring">Browse colors</Link>
+        </div>
+        <div className="j-swarm" role="group" aria-label="Scene color swatches"
+          aria-description="Swipe or press the left and right arrows to browse all colors."
+          onKeyDown={e => {
+            if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+            e.preventDefault();
+            pageColors(e.key === 'ArrowRight' ? 1 : -1);
+          }}
+          onPointerDown={e => {
+            if (e.isPrimary && e.button === 0) {
+              swipe.current = {id:e.pointerId, x:e.clientX};
+              e.target.closest('button')?.setPointerCapture(e.pointerId);
+            }
+          }}
+          onPointerCancel={() => { swipe.current=null; }}
+          onPointerUp={e => {
+            const start = swipe.current;
+            if (!start || e.pointerId !== start.id) return;
+            const delta = e.clientX - start.x;
+            swipe.current = null;
+            if (Math.abs(delta) > 28) {
+              pageColors(delta < 0 ? 1 : -1);
+              swipe.current = { suppress:true };
+            }
+          }}
+          onClickCapture={e => {
+            if (e.detail && swipe.current?.suppress) {
+              e.stopPropagation();
+              swipe.current=null;
+            }
+          }}>
+          {Array.from({length:8},(_,i) => SWATCH_RAIL[(i+offset)%SWATCH_RAIL.length]).map((fam, index) => (
+            <button key={index} type="button" className="j-baby focus-ring"
+              aria-label={fam.name} aria-pressed={fam.hex.toUpperCase() === sitePrimary.toUpperCase()}
+              style={{ '--pigment': fam.hex, '--i': index, '--arc': Math.abs(index - 3.5) }}
+              onClick={e => {
+                sceneRef.current?.absorb(e.currentTarget, fam.hex);
+                pickSwatch(fam.hex, fam.name);
+              }}>
+              <span key={fam.slug} className="j-bean" aria-hidden="true"><i /></span>
+              <span className="j-tip" aria-hidden="true">{fam.name}</span>
+            </button>
+          ))}
+        </div>
+        <div className="j-utility">
+          <div ref={pickerRef} className="j-picker">
+            <div className="j-caption" id="j-current">
+              <span className="j-pigment" style={{ backgroundColor: sitePrimary }} />
+              <span className={captionVisible ? '' : 'opacity-50'}>
+                {displayName || resolvedName}
+                {resolvedName !== sitePrimary && <span className="j-hex">{sitePrimary}</span>}
+              </span>
+            </div>
+            <button type="button" aria-label="Your color" aria-describedby="j-current" aria-expanded={customOpen}
+              className="focus-ring" onClick={() => {
+                setHexDraft(sitePrimary);
+                setHexErr('');
+                setCustomOpen(!customOpen);
+              }}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 16 12-12a2.2 2.2 0 0 1 3 3L8 19l-5 2zM14 7l3 3"/></svg>
+            </button>
               {customOpen && (
+                <div className="j-custom" id="j-custom">
                 <input
+                  type="color"
+                  aria-label="Pick any jelly color"
+                  value={sitePrimary}
+                  onChange={e=>pickSwatch(e.target.value.toUpperCase())}
+                />
+                <input
+                  list="j-families"
+                  autoFocus
                   type="text"
                   aria-label="Custom scene hex"
                   value={hexDraft}
@@ -388,103 +266,36 @@ export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
                     setHexErr('');
                   }}
                   onKeyDown={(e) => {
-                    if (e.key === 'Enter') {
-                      if (isValidHex(hexDraft)) {
-                        pickSwatch(normalizeHex(hexDraft), normalizeHex(hexDraft));
-                        setCustomOpen(false);
-                      } else {
-                        setHexErr('Use 3 or 6 hex digits');
-                      }
-                    }
+                    if (e.key === 'Escape') { setCustomOpen(false); setHexErr(''); }
+                    if (e.key === 'Enter') applyDraft();
                   }}
                   className="h-10 w-28 rounded-control border border-line bg-surface-2 px-2.5 font-mono text-xs text-ink focus-ring"
                 />
+                <datalist id="j-families">
+                  {FAMILIES.map(f => <option key={f.slug} value={f.hex} label={f.name} />)}
+                </datalist>
+                <button type="button" aria-label="Apply color" onClick={applyDraft}>✓</button>
+                {hexErr && <span role="alert" className="j-error">{hexErr}</span>}
+                </div>
               )}
-            </div>
-
-            <div className="flex min-h-[22px] flex-wrap items-center gap-3">
-              <span
-                className={`inline-block min-w-[140px] font-sans text-[14px] font-medium text-ink transition-opacity ${
-                  captionVisible ? 'opacity-100 duration-300' : 'opacity-0 duration-200'
-                }`}
-              >
-                {displayName || resolvedName}
-              </span>
-              {hexErr && <span className="font-mono text-xs text-red-600">{hexErr}</span>}
-            </div>
           </div>
-
-          <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
-            {autoState && (
-              <button
-                type="button"
-                role="switch"
-                aria-checked={autoState.autoEnabled}
-                onClick={() => autoState.setAutoEnabled((v) => !v)}
-                className={`min-h-10 rounded-chip border px-3.5 font-sans text-[14px] font-medium focus-ring ${
-                  autoState.autoEnabled
-                    ? 'border-ink bg-ink text-bg'
-                    : 'border-line bg-surface-2 text-ink-muted hover:text-ink'
-                }`}
-              >
-                Auto
-              </button>
-            )}
-
-            <div
-              role="group"
-              aria-label="Lens display mode"
-              onKeyDown={(e) => {
-                const order = ['lens', 'grey', 'color'];
-                const curIdx = order.indexOf(mode);
-                let nextIdx = -1;
-                if (e.key === 'ArrowRight') nextIdx = (curIdx + 1) % order.length;
-                else if (e.key === 'ArrowLeft') nextIdx = (curIdx - 1 + order.length) % order.length;
-                else if (e.key === 'Home') nextIdx = 0;
-                else if (e.key === 'End') nextIdx = order.length - 1;
-                if (nextIdx >= 0) {
-                  e.preventDefault();
-                  setMode(order[nextIdx]);
-                  autoState?.notifyInteraction?.();
-                  modeBtnsRef.current[nextIdx]?.focus();
-                }
-              }}
-              className="inline-flex w-fit shrink-0 rounded-chip border border-line bg-surface-2 p-0.5"
-            >
-              {[
-                ['lens', 'Lens'],
-                ['grey', 'Grey'],
-                ['color', 'Color'],
-              ].map(([id, label], idx) => (
-                <button
-                  key={id}
-                  ref={(el) => { modeBtnsRef.current[idx] = el; }}
-                  type="button"
-                  aria-pressed={mode === id}
-                  onClick={() => {
-                    setMode(id);
-                    autoState?.notifyInteraction?.();
-                  }}
-                  className={`min-h-10 rounded-chip px-3.5 font-mono text-xs font-medium focus-ring ${
-                    mode === id ? 'bg-ink text-bg' : 'text-ink-muted hover:text-ink'
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {autoState?.isRunning && !reduceMotion && (
-            <div
-              key={autoState.cycleKey}
-              aria-hidden="true"
-              className="cu-auto-countdown pointer-events-none absolute bottom-0 left-0 right-0 h-[2px]"
-              style={{
-                backgroundColor: isGrey ? 'var(--ink)' : 'var(--p-ui)',
-                animationDuration: `${autoState.autoMs}ms`,
-              }}
-            />
+          <button type="button" className="focus-ring" onClick={handleRandom}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-4m4-5c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg>
+            Random
+          </button>
+          {autoState && (
+            <button type="button" className="focus-ring" role="switch" aria-checked={autoState.autoEnabled}
+              onClick={() => autoState.setAutoEnabled(v => !v)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d={autoState.autoEnabled ? 'M9 8v8m6-8v8' : 'M10 8l6 4-6 4z'} />
+              </svg>
+              Auto
+              {autoState.isRunning && !reduceMotion && (
+                <i key={autoState.cycleKey} className="cu-auto-countdown" aria-hidden="true"
+                  style={{ animationDuration: autoState.autoMs + 'ms' }} />
+              )}
+            </button>
           )}
         </div>
       </div>

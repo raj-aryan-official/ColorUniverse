@@ -40,16 +40,6 @@ export function AppProvider({ children }) {
     return ['hex', 'rgb', 'hsl', 'oklch'].includes(saved) ? saved : 'hex';
   });
 
-  const [lensMode, setLensModeState] = useState(() => {
-    const saved = readStorage('cu-lens-mode', 'lens');
-    return saved === 'lens' || saved === 'grey' || saved === 'color' ? saved : 'lens';
-  });
-  const setLensMode = useCallback((next) => {
-    const valid = next === 'lens' || next === 'grey' || next === 'color' ? next : 'lens';
-    setLensModeState(valid);
-    writeStorage('cu-lens-mode', valid);
-  }, []);
-
   const initialSite = useMemo(
     () => parseInitialPrimaryFromUrl(typeof window !== 'undefined' ? window.location.search : '') || pickVividFamilyPrimary(),
     [],
@@ -317,8 +307,6 @@ export function AppProvider({ children }) {
       toggleTheme,
       copyFormat,
       setCopyFormat,
-      lensMode,
-      setLensMode,
       sitePrimary,
       siteSource,
       siteColor,
@@ -355,8 +343,6 @@ export function AppProvider({ children }) {
       toggleTheme,
       copyFormat,
       setCopyFormat,
-      lensMode,
-      setLensMode,
       sitePrimary,
       siteSource,
       siteColor,

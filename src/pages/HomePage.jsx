@@ -1,4 +1,6 @@
 import { lazy, useEffect, useRef } from 'react';
+import { mountHomeMotion } from '../components/home-v11/homeMotion';
+import { drawRandomFamily } from '../lib/shuffleBag';
 import { HeroStillLifeV11 } from '../components/home-v11/HeroStillLifeV11';
 import { LazySection } from '../components/LazySection';
 import { SkBlock, SkLine } from '../components/Skeleton';
@@ -37,11 +39,29 @@ export default function HomePage() {
   const heroRef = useRef(null);
   const bandRef = useRef(null);
   const isDraggingRef = useRef(false);
-  const { siteSource, restoreManualPrimary } = useAppStore();
+  const home = useRef(null);
+  const { siteSource, restoreManualPrimary, sitePrimary, setSitePrimary, reduceMotion } = useAppStore();
   const sourceRef = useRef(siteSource);
   sourceRef.current = siteSource;
 
   const autoState = useAutoColor({ heroRef, bandRef, isDraggingRef });
+
+  useEffect(() => {
+    if (!reduceMotion) return mountHomeMotion(home.current);
+  }, [reduceMotion]);
+
+  const leap = () => {
+    const next = drawRandomFamily(sitePrimary);
+    setSitePrimary(next.hex,'random');
+    autoState.notifyInteraction();
+  };
+  const landing = (
+    <div className="j-stop">
+      <button type="button" onClick={leap} aria-label="Choose another jelly color" className="focus-ring">
+        <span key={sitePrimary} className="j-bean" aria-hidden="true"><i /></span>
+      </button>
+    </div>
+  );
 
   useEffect(() => () => {
     if (sourceRef.current === 'auto') {
@@ -50,23 +70,29 @@ export default function HomePage() {
   }, [restoreManualPrimary]);
 
   return (
-    <div className="space-y-8 lg:space-y-12">
+    <div ref={home} className="j-home">
       <HeroStillLifeV11 heroRef={heroRef} autoState={autoState} isDraggingRef={isDraggingRef} />
+      {landing}
       <LazySection minHeight={480} fallback={<SectionBlockFallback height={420} />}>
         <CompareSliderV11 />
       </LazySection>
+      {landing}
       <LazySection minHeight={720} fallback={<SectionBlockFallback height={620} />}>
         <LivePreview compact />
       </LazySection>
+      {landing}
       <LazySection minHeight={620} fallback={<SectionBlockFallback height={540} />}>
         <PacksGridV10 />
       </LazySection>
+      {landing}
       <LazySection minHeight={420} fallback={<SectionBlockFallback height={320} />}>
         <SpectrumBarV10 />
       </LazySection>
+      {landing}
       <LazySection minHeight={260} fallback={<SectionBlockFallback height={180} />}>
         <ToolsTilesV10 />
       </LazySection>
+      {landing}
       <LazySection minHeight={200} fallback={<SectionBlockFallback height={150} />}>
         <ClosingBandV10 bandRef={bandRef} autoState={autoState} />
       </LazySection>
