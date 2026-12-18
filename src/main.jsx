@@ -4,6 +4,8 @@ import '@fontsource-variable/fraunces';
 import '@fontsource-variable/instrument-sans';
 import '@fontsource-variable/jetbrains-mono';
 import './index.css';
+import './jelly.css';
+import './polish.css';
 import App from './App.jsx';
 
 const rootEl = document.getElementById('root');

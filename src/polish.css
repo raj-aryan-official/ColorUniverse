@@ -1,0 +1,112 @@
+/* Center the reading axis and keep data entry and code in their native alignment. */
+.j-universe main,
+.j-universe main :is(h1,h2,h3,h4,p),
+.j-universe :is(nav,footer) { text-align:center }
+.j-universe main :is(pre,code,textarea,table,input:not([type="button"])) {text-align:start}
+.j-universe main :is(h1,h2,h3){text-wrap:balance;overflow-wrap:anywhere}
+.j-universe main :is(header.border-b,header:has(nav[aria-label="Tool tabs"])),
+.j-universe main :is(section,header)>div.flex:has(>div>h1),
+.j-home section>div:first-child.flex:has(h2),
+.j-home section[aria-label="UI packs"]>div:nth-child(2),
+.j-universe main div.flex:has(>[aria-label="Filter packs by primary color group"]){
+  align-items:center;justify-content:center;flex-direction:column;text-align:center
+}
+.j-universe main :is(header.border-b,.rounded-card:has(h1)) .flex-wrap,
+.j-universe main [role=group][aria-label^="Filter"],
+.j-universe main nav[aria-label="Tool tabs"],
+.j-home section[aria-label="Start with one color"] .flex-wrap,
+.j-universe footer nav {justify-content:center}
+.j-universe main header:has(nav[aria-label="Tool tabs"])>div{justify-content:center;flex-direction:column}
+.j-universe main header.border-b>*{max-width:100%}
+.j-universe main header.border-b :is(input,select){max-width:100%;text-align:center}
+.j-universe .j-card-info{position:relative;padding:38px 8px 14px;min-height:176px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.j-universe .j-card-info .j-gem{position:relative;inset:auto;width:48px;order:4;margin:8px auto 0}
+.j-card-info .j-gem:before{font-size:48px}
+.j-universe main .j-card-info h2{line-height:1.1}
+.j-universe .j-picker .j-caption{text-align:center}
+.j-universe>footer>div{justify-content:center;align-items:center;flex-wrap:wrap}
+.j-universe>header:has(#mobile-navigation){animation:none}
+.j-universe>header #mobile-navigation a{justify-content:center;text-align:center;box-shadow:var(--rim);font-size:18px;min-height:54px}
+@media(max-width:699px){
+  body:has(#mobile-navigation){overflow:hidden}
+  .j-universe>header>div.fixed{top:72px;overscroll-behavior:contain;background:var(--paper);padding:22px 16px}
+  #mobile-navigation{gap:12px;max-width:480px;margin-inline:auto}
+  .j-universe main header.border-b input[type=search]{width:min(100%,380px)}
+  .j-universe main :is(input,textarea):focus{font-size:16px}
+}
+.cu-spectrum{color:var(--juice);text-align:center;scroll-margin-top:86px}
+.j-home section{scroll-margin-top:86px}
+.j-universe main :is(.cu-ribbon,.cu-readout button,.cu-filters button){scroll-margin-block:94px}
+@media(min-width:550px) and (max-width:729px){.cu-spectrum .cu-filters{max-width:490px}.cu-spectrum .cu-filters button{flex:0 0 30%}}
+@media(min-width:730px) and (max-width:1279px){.cu-spectrum .cu-filters{max-width:735px}}
+@media(min-width:1280px){.cu-spectrum .cu-filters button{padding-inline:10px;font-size:13px}}
+@media(max-width:359px){.cu-options>*{flex-grow:1}.cu-readout button{width:40px}.j-utility button{padding-inline:1px}}
+.cu-filters,.cu-options,.cu-summary,.cu-readout{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+.cu-filters{margin:24px auto 20px}
+.cu-filters button,.cu-summary a,.cu-options>*,.cu-readout button{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--frost);color:var(--juice);
+  border:1px solid var(--line);border-radius:999px;min-height:42px;padding:0 13px;
+  font-size:14px;font-weight:650;box-shadow:var(--rim)
+}
+.cu-filters button[aria-pressed=true],.cu-options a{background:var(--juice);color:var(--frost);box-shadow:inset 0 2px 3px #fff5}
+.cu-filters i,.cu-summary i{width:12px;height:12px;border-radius:100%;box-shadow:inset 1px 2px 3px #fff9,inset 0 -2px 3px #0002}
+.cu-ribbon{position:relative;height:clamp(170px,26svh,302px);isolation:isolate;cursor:crosshair;touch-action:pan-y;user-select:none;border-radius:36px;overflow:hidden;contain:layout paint}
+.cu-bands,.cu-ribbon:after{position:absolute;inset:0;pointer-events:none}
+.cu-ribbon:after{content:"";border-radius:inherit;box-shadow:inset 0 5px 9px #fff6,inset 0 -8px 14px #19042b29,inset 0 0 0 2px #fff5}
+.cu-cursor{position:absolute;inset:0;pointer-events:none;transform:translateX(var(--pos));z-index:1}
+.cu-cursor:after{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;background:white;box-shadow:0 0 0 1px #0005,0 0 9px #0004}
+.cu-cursor .j-bean{--pigment:var(--sample);width:clamp(46px,6vw,76px);position:absolute;left:clamp(39px - var(--pos),0px,100% - var(--pos) - 39px);top:50%;translate:-50% -50%;z-index:2;outline:3px solid white;box-shadow:0 8px 18px #210a3840,inset 0 0 10px #fff9}
+.cu-readout{gap:14px;margin:15px auto 12px;flex-wrap:nowrap}
+.cu-readout button{height:44px;width:44px;flex:none;font:600 32px/1 system-ui;padding:0 0 4px}
+.cu-selection{width:min(310px,60vw);display:grid;justify-items:center;gap:4px}
+.cu-selection strong{font:400 clamp(20px,2.1vw,28px)/1.16 'Bagel Fat One',system-ui;overflow-wrap:anywhere;max-width:100%}
+.cu-selection span{font:500 13px/1.5 'JetBrains Mono Variable',monospace}
+.cu-selection>div{display:flex;width:min(170px,100%);gap:3px}
+.cu-selection i{flex:1;height:10px;border-radius:6px;box-shadow:inset 0 0 0 1px #0001}
+.cu-options>*{padding:0 24px;min-height:44px;font-size:16px}
+.cu-summary{margin-top:18px;font-size:14px;font-weight:540}
+.cu-summary a{min-height:36px}
+@media(max-width:640px){
+  .cu-filters{gap:6px;margin:18px auto}
+  .cu-filters button{font-size:13px;padding:0 9px;min-height:40px;gap:4px}
+  .cu-filters i{width:9px;height:9px}
+  .cu-ribbon{border-radius:26px}
+  .cu-readout{gap:6px}
+  .cu-selection strong{min-height:2.32em;display:grid;align-items:center;text-wrap:balance}
+  .cu-options>*{padding-inline:18px}
+  .cu-summary{text-wrap:balance}
+}
+@media(prefers-reduced-motion:no-preference){
+  #mobile-navigation a{animation:cu-land .46s var(--squish) backwards}
+  #mobile-navigation a:nth-child(2){animation-delay:45ms}
+  #mobile-navigation a:nth-child(3){animation-delay:90ms}
+  #mobile-navigation a:nth-child(4){animation-delay:135ms}
+  .j-universe>header>div:has(#mobile-navigation){animation:cu-fade .18s ease-out both}
+  .j-universe main:not(:has(.j-home)) :is(header,h1){animation:cu-land .52s cubic-bezier(.18,.86,.25,1.08) backwards}
+  .j-universe main:not(:has(.j-home)) :is(section:not([style]),[role=tabpanel]){animation:cu-fade .4s ease-out backwards}
+  .j-universe :is(button,a,summary):not(.j-baby,.j-actions a,.j-utility button,.j-stop button,[style*="transform"]){
+    transition:translate .24s ease-out,scale .32s var(--squish),box-shadow .25s,border-color .24s,background-color .24s,color .2s,opacity .2s
+  }
+  .j-universe :is(button,a,summary):not(.j-baby,.j-stop button):active{scale:.97 .93}
+  .cu-bands{animation:cu-bloom .48s cubic-bezier(.15,.8,.28,1) both}
+  .cu-cursor{transition:transform .115s cubic-bezier(.17,.75,.24,1)}
+  .cu-ribbon:active .cu-cursor{transition-duration:.06s}
+  .cu-filters button i{transition:scale .36s var(--squish)}
+  .cu-filters button:is(:hover,[aria-pressed=true]) i{scale:1.2}
+  .cu-cursor .j-bean{transition:scale .38s var(--squish),background-color .1s}
+  .cu-ribbon:is(:hover,:focus-visible) .j-bean{scale:1.08 1.1}
+  .cu-ribbon:active .j-bean{scale:1.12 .86}
+  .cu-selection i{transition:background-color .1s}
+  @media(hover:hover){
+    .j-universe :is(.rounded-control,.rounded-chip,.cu-filters button,.cu-readout button,.cu-options>*,#mobile-navigation a,footer a):is(button,a,summary):hover{translate:0 -2px;scale:1.025}
+    .j-universe main a.rounded-card:hover{translate:0 -3px;box-shadow:var(--rim),0 9px 23px #1c103618}
+  }
+  @supports(animation-timeline:view()){
+    .j-universe main:not(:has(.j-home)) :is(.grid>div>.group.rounded-card,section>h2,section>h3){
+      animation:cu-land linear both;animation-timeline:view();animation-range:entry 0% entry 85%
+    }
+  }
+}
+@keyframes cu-fade{from{opacity:0}to{opacity:1}}
+@keyframes cu-land{from{opacity:0;translate:0 14px;scale:.985}to{opacity:1;translate:0 0;scale:1}}
+@keyframes cu-bloom{from{opacity:.35;scale:1 .82}to{opacity:1;scale:1}}

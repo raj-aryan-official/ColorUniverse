@@ -193,7 +193,8 @@ export default function ColorsPage() {
                         color: textInk,
                       }}
                     >
-                      <div className="space-y-1 p-5 pb-10">
+                      <div className="j-card-info space-y-1 p-5 pb-10">
+                        <span aria-hidden="true" className="j-gem" style={{ backgroundColor: fam.hex }} />
                         <p className="text-xs font-medium">{fam.group}</p>
                         <h2 className="font-display text-2xl font-bold leading-tight">
                           {fam.name}

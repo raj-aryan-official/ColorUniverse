@@ -87,7 +87,7 @@ export function Layout({ children }) {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-bg text-ink transition-colors duration-300">
+    <div className="j-universe flex min-h-screen flex-col bg-bg text-ink transition-colors duration-300">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-bg"
@@ -151,7 +151,7 @@ export function Layout({ children }) {
             <button
               type="button"
               aria-expanded={menuOpen}
-              aria-label="Open menu"
+              aria-controls={menuOpen ? "mobile-navigation" : undefined} aria-label="Open menu"
               onClick={() => setMenuOpen((o) => !o)}
               className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-[12px] border border-line bg-surface px-3 font-sans text-xs font-medium text-ink transition-colors hover:border-line-strong hover:bg-surface-2 focus-ring min-[700px]:hidden"
             >
@@ -162,13 +162,13 @@ export function Layout({ children }) {
 
         {menuOpen && (
           <div className="fixed inset-x-0 top-14 bottom-0 z-40 overflow-y-auto border-t border-line bg-bg px-4 py-6 min-[700px]:hidden">
-            <nav aria-label="Mobile navigation" className="grid grid-cols-1 gap-2">
+            <nav id="mobile-navigation" aria-label="Mobile navigation" className="grid grid-cols-1 gap-2">
               {PRIMARY_LINKS.map((item) => (
                 <Link
                   key={item.to}
                   to={item.to}
                   onClick={() => setMenuOpen(false)}
-                  className="flex min-h-12 items-center rounded-control border border-line bg-surface px-4 text-base font-medium text-ink focus-ring"
+                  className="flex min-h-12 items-center justify-center text-center rounded-control border border-line bg-surface px-4 text-base font-medium text-ink focus-ring"
                 >
                   {item.label}
                 </Link>
