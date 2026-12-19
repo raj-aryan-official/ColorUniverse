@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import UI_PACKS from '../data/packsCatalog';
 import { anchoredScale, contrastRatio, deriveRoles, formatColor, readableOn } from '../lib/color';
 import { findSimilarPacks } from '../lib/packMetadata';
 import { useAppStore } from '../store/useAppStore';
-import { usePaletteState } from '../store/usePaletteState';
+import { deriveSurfacesFromRoles } from '../lib/paletteDesign';
+import { usePackPreview } from '../store/usePaletteState';
 import { LivePreview } from '../components/live-preview/LivePreview';
 
 const ROLE_KEYS = ['primary', 'secondary', 'accent', 'neutral', 'success', 'warning', 'danger', 'info'];
@@ -12,8 +13,12 @@ const FORMATS = ['hex', 'rgb', 'hsl', 'oklch'];
 
 export default function PackDetailPage() {
   const { slug } = useParams();
+  return <PackDetails key={slug} />;
+}
+
+function PackDetails() {
+  const { slug } = useParams();
   const { copyFormat, setCopyFormat, copyColorValue, copyPlainText } = useAppStore();
-  const { applyPack } = usePaletteState();
 
   const packIdx = useMemo(() => {
     const i = UI_PACKS.findIndex((p) => p.slug === slug);
@@ -29,20 +34,15 @@ export default function PackDetailPage() {
   const [history, setHistory] = useState([basePrimary]);
   const [exportTab, setExportTab] = useState('css');
 
-  useEffect(() => {
-    setPrimary(pack.primary);
-    setHistory([pack.primary]);
-    applyPack(pack);
-  }, [pack, slug, applyPack]);
-
   const roles = useMemo(() => {
-    const derived = deriveRoles(primary);
+    const colors = primary === pack.primary ? pack : deriveRoles(primary);
     return {
-      ...derived,
-      danger: derived.error || '#DC2626',
-      info: derived.info || '#2563EB',
+      ...colors,
+      ...deriveSurfacesFromRoles(colors, false),
+      danger: colors.error || colors.danger || '#DC2626',
     };
-  }, [primary]);
+  }, [pack, primary]);
+  usePackPreview(roles);
 
   const selectPrimary = (hex) => {
     setHistory((h) => [...h.slice(-19), hex]);
@@ -157,7 +157,7 @@ export default function PackDetailPage() {
               <button
                 key={k}
                 type="button"
-                onClick={() => copyColorValue(hex)}
+                onClick={() => copyColorValue({ hex })}
                 className="flex min-h-12 flex-col justify-between rounded-control border border-line p-2 text-left focus-ring"
                 style={{ backgroundColor: hex, color: readableOn(hex) }}
               >
@@ -276,7 +276,7 @@ export default function PackDetailPage() {
           <div className="flex gap-2">
             <button
               type="button"
-              onClick={() => copyPlainText(exportCode, primary, exportTab.toUpperCase())}
+              onClick={() => copyPlainText({ text: exportCode, hex: primary, label: exportTab.toUpperCase() })}
               className="min-h-10 rounded-control bg-ink px-4 font-mono text-xs font-semibold text-bg focus-ring"
             >
               Copy

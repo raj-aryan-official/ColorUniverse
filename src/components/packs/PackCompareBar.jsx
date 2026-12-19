@@ -6,14 +6,14 @@ export function PackCompareBar({ comparePacks, onClear }) {
   return (
     <aside
       aria-label="Compare UI packs"
-      className="fixed bottom-4 left-4 right-4 z-40 mx-auto max-w-[1100px] rounded-card border border-line bg-surface p-4 shadow-xl"
+      className="cu-pack-tray fixed bottom-4 left-4 right-4 z-40 mx-auto max-w-[1100px] rounded-card border border-line bg-surface p-4 shadow-xl"
     >
       <div className="flex items-center justify-between border-b border-line pb-2 text-xs">
         <span className="font-semibold text-ink">Compare packs ({comparePacks.length}/3)</span>
         <button
           type="button"
           onClick={onClear}
-          className="rounded border border-line px-2.5 py-1 text-ink focus-ring"
+          className="min-h-10 rounded-chip border border-line px-4 py-1 text-ink focus-ring"
         >
           Clear
         </button>

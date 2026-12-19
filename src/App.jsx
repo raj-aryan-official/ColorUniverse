@@ -64,12 +64,15 @@ function AppRoutes() {
     return prefetchIdleRoutes();
   }, []);
 
+  // Keep the route shell mounted between packs so Prev/Next never target an exiting pack.
+  const transitionPath = location.pathname.startsWith('/packs/') ? '/packs/:slug' : location.pathname;
+
   return (
     <Layout>
       <RouteProgressBar active={routeLoading} />
       <ScrollManager />
       <AnimatePresence mode="wait" initial={false}>
-        <PageTransition key={`${location.pathname}-${retryTick}`} skipEnter={location.pathname === '/'}>
+        <PageTransition key={`${transitionPath}-${retryTick}`} skipEnter={location.pathname === '/'}>
           <RouteErrorBoundary
             pathname={location.pathname}
             onRetry={() => setRetryTick((t) => t + 1)}

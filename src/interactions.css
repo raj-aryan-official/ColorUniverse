@@ -87,5 +87,23 @@
   .cu-family-grid .group:hover .j-gem{animation:cu-float 1.35s ease-in-out infinite}
 }
 @media(prefers-reduced-motion:no-preference){
-  .cu-pack-grid>div{animation:cu-lift .35s var(--squish) backwards}
+  .cu-pack-grid>article{animation:cu-lift .35s var(--squish) backwards}
+}
+
+.cu-pack-grid .cu-pack-link:focus-visible{outline-offset:-4px}
+.cu-pack-actions :is(a,button,label){display:inline-flex;align-items:center;justify-content:center;min-height:44px;cursor:pointer}
+.cu-pack-actions input{width:17px;height:17px;accent-color:var(--juice)}
+.cu-pack-actions label:has(:disabled){opacity:.55;cursor:not-allowed}
+.cu-pack-link span[title]{transition:translate .4s var(--squish),scale .4s var(--squish)}
+.cu-pack-link:is(:hover,:focus-visible) h2{text-decoration:underline;text-underline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+  .cu-pack-link:is(:hover,:focus-visible) span[title]{translate:0 -4px;scale:1.1 .95}
+  .cu-pack-link:is(:hover,:focus-visible) span[title]:nth-child(even){translate:0 3px;scale:.94 1.12}
+}
+
+.cu-pack-tray{max-height:42svh;overflow:auto;overscroll-behavior:contain}
+.cu-pack-tray>div:first-child{position:sticky;top:-1rem;background:var(--surface);padding-block:8px}
+@media(max-width:639px){
+  .cu-pack-tray>div:last-child{display:flex;overflow-x:auto;scroll-snap-type:x proximity}
+  .cu-pack-tray>div:last-child>div{flex:0 0 76%;scroll-snap-align:start}
 }

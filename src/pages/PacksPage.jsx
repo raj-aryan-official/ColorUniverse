@@ -3,7 +3,6 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import uiPacks from '../data/packsCatalog';
 import { readableOn } from '../lib/color';
 import { FESTIVE_PACKS, getPackOfTheWeek } from '../lib/packMetadata';
-import { TiltCard } from '../components/MotionPrimitives';
 import { PackCompareBar } from '../components/packs/PackCompareBar';
 import { useAppStore } from '../store/useAppStore';
 
@@ -13,7 +12,7 @@ let lastList;
 
 export default function PacksPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { savePack } = useAppStore();
+  const { savePack, savedPacks } = useAppStore();
   const query = searchParams.get('q') ?? '';
   const group = searchParams.get('group') ?? 'All';
   const useCase = searchParams.get('useCase') ?? 'All';
@@ -100,6 +99,7 @@ export default function PacksPage() {
     [compareSlugs],
   );
 
+  const saved = new Set(savedPacks.map(entry => entry.roles?.slug));
   const toggleCompare = (slug) => {
     setCompareSlugs((prev) =>
       prev.includes(slug) ? prev.filter((s) => s !== slug) : prev.length < 3 ? [...prev, slug] : prev,
@@ -243,8 +243,8 @@ export default function PacksPage() {
         <div className="space-y-6">
           <div className="cu-pack-grid grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.slice(0, limit).map((pack) => (
-              <TiltCard key={pack.slug} className="rounded-card">
-                <article className="flex h-full flex-col justify-between overflow-hidden rounded-card border border-line bg-surface transition-shadow hover:shadow-md">
+              <article key={pack.slug} className="flex h-full flex-col justify-between overflow-hidden rounded-card border border-line bg-surface transition-shadow hover:shadow-md">
+                <Link to={`/packs/${pack.slug}`} aria-label={pack.name} className="cu-pack-link flex flex-1 flex-col focus-ring">
                   <div className="flex h-16 items-center justify-center gap-3 border-b border-line"
                     style={{ backgroundColor: `color-mix(in srgb, ${pack.primary} 9%, white)` }}>
                     {['primary', 'secondary', 'accent', 'neutral'].map(role => (
@@ -253,45 +253,43 @@ export default function PacksPage() {
                     ))}
                   </div>
 
-                  <div className="flex flex-1 flex-col justify-between gap-3 p-4">
-                    <div className="space-y-1">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <Link to={`/packs/${pack.slug}`} className="font-display text-xl font-bold text-ink hover:underline focus-ring rounded">
-                          {pack.name}
-                        </Link>
-                        <div className="flex items-center gap-1 font-mono text-xs">
-                          {pack.passesAA && <span className="rounded border border-line bg-surface-2 px-1.5 py-0.5">AA</span>}
-                          {pack.cvdSafe && <span className="rounded border border-line bg-surface-2 px-1.5 py-0.5">CVD</span>}
-                        </div>
+                  <div className="space-y-1 p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h2 className="font-display text-xl font-bold text-ink">
+                        {pack.name}
+                      </h2>
+                      <div className="flex items-center gap-1 font-mono text-xs">
+                        {pack.passesAA && <span className="rounded border border-line bg-surface-2 px-1.5 py-0.5">AA</span>}
+                        {pack.cvdSafe && <span className="rounded border border-line bg-surface-2 px-1.5 py-0.5">CVD</span>}
                       </div>
-                      <p className="text-xs text-ink-muted">{pack.useCase} · {pack.mood} · {pack.description}</p>
                     </div>
-
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2.5 text-xs">
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => savePack({ name: pack.name, primary: pack.primary, roles: pack })}
-                          className="rounded border border-line px-2.5 py-1 font-medium text-ink hover:bg-surface-2 focus-ring"
-                        >
-                          Save
-                        </button>
-                        <label className="inline-flex items-center gap-1 text-ink-muted">
-                          <input
-                            type="checkbox"
-                            checked={compareSlugs.includes(pack.slug)}
-                            onChange={() => toggleCompare(pack.slug)}
-                          />
-                          <span>Compare</span>
-                        </label>
-                      </div>
-                      <Link to={`/studio?pack=${pack.slug}`} className="font-semibold text-ink underline focus-ring rounded">
-                        Open
-                      </Link>
-                    </div>
+                    <p className="text-xs text-ink-muted">{pack.useCase} · {pack.mood} · {pack.description}</p>
                   </div>
-                </article>
-              </TiltCard>
+                </Link>
+                <div className="cu-pack-actions mx-3 flex flex-wrap items-center justify-between gap-1 border-t border-line py-2 text-xs">
+                  <button
+                    type="button"
+                    disabled={saved.has(pack.slug)}
+                    onClick={() => savePack({ name: pack.name, primary: pack.primary, roles: pack })}
+                    className="rounded-chip border border-line px-3 text-ink hover:bg-surface-2 focus-ring"
+                  >
+                    {saved.has(pack.slug) ? 'Saved ✓' : 'Save'}
+                  </button>
+                  <label className="inline-flex items-center gap-1.5 text-ink">
+                    <input
+                      type="checkbox"
+                      disabled={compareSlugs.length >= 3 && !compareSlugs.includes(pack.slug)}
+                      checked={compareSlugs.includes(pack.slug)}
+                      onChange={() => toggleCompare(pack.slug)}
+                    />
+                    Compare
+                  </label>
+                  <Link to={`/studio?pack=${pack.slug}`} aria-label={`Open ${pack.name} in Studio`}
+                    className="rounded-chip bg-ink px-4 text-bg focus-ring">
+                    Open ↗
+                  </Link>
+                </div>
+              </article>
             ))}
           </div>
 
