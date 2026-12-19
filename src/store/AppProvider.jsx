@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
-import { flushSync } from 'react-dom';
 import { formatColor, normalizeHex } from '../lib/color';
 import { AppContext } from './useAppStore';
 import { PaletteProvider } from './usePaletteState.jsx';
@@ -8,9 +7,7 @@ import {
   APPLY_SITE_KEY,
   FORMAT_KEY,
   SITE_PRIMARY_KEY,
-  THEME_KEY,
   applyAccentDom,
-  applyThemeDom,
   readStorage,
   writeStorage,
 } from './themePersistence';
@@ -25,16 +22,7 @@ import {
 import { useSavedCollections } from './useSavedCollections';
 
 export function AppProvider({ children }) {
-  const [theme, setThemeState] = useState(() => {
-    const saved = readStorage(THEME_KEY);
-    if (saved === 'light' || saved === 'dark') return saved;
-    try {
-      return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    } catch {
-      return 'light';
-    }
-  });
-
+  const theme = 'light';
   const [copyFormat, setCopyFormatState] = useState(() => {
     const saved = readStorage(FORMAT_KEY, 'hex');
     return ['hex', 'rgb', 'hsl', 'oklch'].includes(saved) ? saved : 'hex';
@@ -77,7 +65,6 @@ export function AppProvider({ children }) {
   }, []);
 
   useLayoutEffect(() => {
-    applyThemeDom(theme);
     applyAccentDom(sitePrimary, applySiteAccent, theme);
   }, [theme, sitePrimary, applySiteAccent]);
 
@@ -105,36 +92,6 @@ export function AppProvider({ children }) {
     setSitePrimaryState(clean);
     setApplySiteAccentState(Boolean(enabled));
   }, []);
-
-  const reveal = useRef(null);
-  const toggleTheme = useCallback((event) => {
-    if (reveal.current) return;
-    const next = theme === 'dark' ? 'light' : 'dark';
-    const root = document.documentElement;
-    const apply = () => {
-      writeStorage(THEME_KEY, next);
-      flushSync(() => setThemeState(next));
-    };
-    if (reduceMotion || !document.startViewTransition) {
-      apply();
-      return;
-    }
-    const rect = event?.currentTarget?.getBoundingClientRect?.();
-    const x = rect ? rect.left + rect.width/2 : window.innerWidth - 48;
-    const y = rect ? rect.top + rect.height/2 : 32;
-    root.style.setProperty('--switch-x', x+'px');
-    root.style.setProperty('--switch-y', y+'px');
-    // Freeze old color transitions before either snapshot is captured.
-    root.classList.add('cu-switching');
-    const transition = document.startViewTransition(apply);
-    reveal.current = transition;
-    transition.ready.catch(() => {}); // Hidden tabs can skip the snapshot.
-    const clear = () => {
-      root.classList.remove('cu-switching');
-      reveal.current = null;
-    };
-    transition.finished.then(clear, clear);
-  }, [reduceMotion, theme]);
 
   const showToast = useCallback((payload, durationMs = 1800) => {
     clearTimeout(toastTimerRef.current);
@@ -302,7 +259,6 @@ export function AppProvider({ children }) {
   const value = useMemo(
     () => ({
       theme,
-      toggleTheme,
       copyFormat,
       setCopyFormat,
       sitePrimary,
@@ -338,7 +294,6 @@ export function AppProvider({ children }) {
     }),
     [
       theme,
-      toggleTheme,
       copyFormat,
       setCopyFormat,
       sitePrimary,

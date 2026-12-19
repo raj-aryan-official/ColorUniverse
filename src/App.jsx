@@ -21,7 +21,6 @@ function createLazyPages() {
     StudioPage: lazy(() => import('./pages/StudioPage')),
     ToolsPage: lazy(() => import('./pages/ToolsPage')),
     SavedPage: lazy(() => import('./pages/SavedPage')),
-    DevTogglesPage: lazy(() => import('./pages/DevTogglesPage')),
     NotFoundPage: lazy(() => import('./pages/NotFoundPage')),
   };
 }
@@ -56,7 +55,6 @@ function AppRoutes() {
     StudioPage,
     ToolsPage,
     SavedPage,
-    DevTogglesPage,
     NotFoundPage,
   // eslint-disable-next-line react-hooks/exhaustive-deps
   } = useMemo(() => createLazyPages(), [retryTick]);
@@ -104,7 +102,6 @@ function AppRoutes() {
                 <Route path="/learn" element={<RedirectWithSearch to="/tools/generate" />} />
                 <Route path="/learn/:topic" element={<RedirectWithSearch to="/tools/generate" />} />
                 <Route path="/saved" element={<SavedPage />} />
-                <Route path="/dev/toggles" element={<DevTogglesPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>

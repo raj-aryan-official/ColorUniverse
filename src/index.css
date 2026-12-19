@@ -46,50 +46,6 @@
     --dot-neutrals: #6E6A5F;
   }
 
-  :root[data-theme='dark'],
-  .dark {
-    --bg: #0B0B0F;
-    --bg-2: #111116;
-    --surface-1: #14141A;
-    --surface-2: #1C1C24;
-    --surface-3: #252530;
-    --ink: #EDEAE2;
-    --ink-2: #CFCCC3;
-    --muted: #A9A69D;
-    --faint: #77746C;
-    --line: rgba(237, 234, 226, 0.14);
-    --line-strong: rgba(237, 234, 226, 0.34);
-    --accent: #8C9BFF;
-    --accent-hover: #AEB9FF;
-    --accent-soft: color-mix(in oklab, var(--accent) 14%, var(--bg));
-    --on-accent: #0B0B0F;
-    --ambient: var(--accent);
-    --shadow: rgba(0, 0, 0, 0.6);
-    --gap: 12px;
-
-    --bg-rgb: 11 11 15;
-    --surface-rgb: 20 20 26;
-    --surface-2-rgb: 28 28 36;
-    --surface-3-rgb: 37 37 48;
-    --ink-rgb: 237 234 226;
-    --ink-muted-rgb: 169 166 157;
-    --cu-accent-rgb: 140 155 255;
-    --cu-accent: #8C9BFF;
-    --cu-accent-ink-rgb: 11 11 15;
-
-    /* 10 fixed group dots tuned for dark background */
-    --dot-reds: #FF6B74;
-    --dot-oranges: #FF8A4C;
-    --dot-yellows: #F5C33B;
-    --dot-greens: #43C97D;
-    --dot-teals: #32C9BC;
-    --dot-blues: #93A2FF;
-    --dot-violets: #B88BFF;
-    --dot-pinks: #F56CA3;
-    --dot-browns: #C48D66;
-    --dot-neutrals: #A9A69D;
-  }
-
   @font-face {
     font-family: 'Instrument Sans Fallback';
     src: local('Arial'), local('Helvetica Neue');
@@ -166,14 +122,6 @@
     font-optical-sizing: auto;
     font-variation-settings: 'SOFT' 40;
     font-weight: 490;
-  }
-
-  .dark h1,
-  .dark h2,
-  .dark h3,
-  .dark .font-display {
-    font-weight: 470;
-    letter-spacing: 0.005em;
   }
 
   code,
@@ -313,10 +261,6 @@ h2:focus,
 /* Skeleton shimmer & shared timeline */
 :root {
   --sk-highlight: rgba(255, 255, 255, 0.55);
-}
-
-html.dark {
-  --sk-highlight: rgba(255, 255, 255, 0.06);
 }
 
 @keyframes cu-shimmer {
@@ -509,12 +453,6 @@ html.dark {
 .tile-intro {
   background-color: var(--ink);
   color: var(--bg);
-}
-
-:root[data-theme='dark'] .tile-intro,
-.dark .tile-intro {
-  background-color: var(--surface-3);
-  color: var(--ink);
 }
 
 .tile-lift {

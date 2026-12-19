@@ -20,7 +20,6 @@ const canHydrate =
   rootEl.hasChildNodes() &&
   window.location.pathname === '/' &&
   !window.location.search &&
-  !document.documentElement.classList.contains('dark') &&
   !localStorage.getItem('cu3d-site-primary');
 
 if (canHydrate) {

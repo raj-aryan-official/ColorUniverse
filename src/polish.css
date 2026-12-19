@@ -103,11 +103,12 @@
   }
   @supports(animation-timeline:view()){
     .j-universe main:not(:has(.j-home)) :is(.grid>div>.group.rounded-card,section>h2,section>h3){
-      animation:cu-land linear both;animation-timeline:view();animation-range:entry 0% entry 85%
+      animation:cu-lift linear both;animation-timeline:view();animation-range:entry 0% entry 85%
     }
   }
 }
 @keyframes cu-fade{from{opacity:0}to{opacity:1}}
+@keyframes cu-lift{from{translate:0 12px;scale:.985}to{translate:0 0;scale:1}}
 @keyframes cu-land{from{opacity:0;translate:0 14px;scale:.985}to{opacity:1;translate:0 0;scale:1}}
 @keyframes cu-bloom{from{opacity:.35;scale:1 .82}to{opacity:1;scale:1}}
 

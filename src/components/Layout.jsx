@@ -4,7 +4,6 @@ import PropTypes from 'prop-types';
 import { JellyNavSkin } from './JellyNavSkin';
 import { Logo } from './Logo';
 import { SearchButton } from './SearchButton';
-import { ThemeSwitch } from './ThemeSwitch';
 import { CompareTray } from './CompareTray';
 import { ShortcutSheet } from './ShortcutSheet';
 import { useAppStore } from '../store/useAppStore';
@@ -23,7 +22,7 @@ const PRIMARY_LINKS = [
 
 export function Layout({ children }) {
   const location = useLocation();
-  const { theme, toggleTheme, toast, cmdOpen, setCmdOpen, siteAnnouncement, reduceMotion } = useAppStore();
+  const { toast, cmdOpen, setCmdOpen, siteAnnouncement, reduceMotion } = useAppStore();
   const [offline, setOffline] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -171,8 +170,6 @@ export function Layout({ children }) {
               onClick={() => setCmdOpen(true)}
               onPrefetch={prefetchSearch}
             />
-
-            <ThemeSwitch theme={theme} onToggle={toggleTheme} />
 
             <button
               type="button"

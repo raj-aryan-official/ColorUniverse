@@ -1,6 +1,5 @@
 import { normalizeHex } from '../lib/color';
 
-export const THEME_KEY = 'cu3d-theme';
 export const FORMAT_KEY = 'cu3d-format';
 export const SITE_PRIMARY_KEY = 'cu3d-site-primary';
 export const APPLY_SITE_KEY = 'cu3d-apply-site';
@@ -49,17 +48,6 @@ export function writeSavedPacks(list) {
     window.localStorage.setItem(SAVED_PACKS_KEY, JSON.stringify(list));
   } catch {
     // Ignore quota or storage restriction errors
-  }
-}
-
-export function applyThemeDom(mode) {
-  const isDark = mode === 'dark';
-  const root = document.documentElement;
-  root.classList.toggle('dark', isDark);
-  root.dataset.theme = mode;
-  root.style.colorScheme = mode;
-  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
-    meta.setAttribute('content', isDark ? '#0B0B0F' : '#F6F4EE');
   }
 }
 

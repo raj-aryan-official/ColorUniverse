@@ -2,26 +2,28 @@ import { test, expect } from '@playwright/test';
 
 test.use({viewport:{width:375,height:780},colorScheme:'light'});
 
-test('theme survives reload, switches both directions and respects reduced motion', async ({page}) => {
-  await page.goto('/colors');
-  const toggle = page.getByRole('switch',{name:'Dark mode'});
-  const root = page.locator('html');
-  await expect(page.locator('.cu-family-grid a')).toHaveCount(634);
-  for (const theme of ['dark','light']) {
-    await toggle.click();
-    await expect(root).toHaveAttribute('data-theme',theme);
-    await expect(root).not.toHaveClass(/cu-switching/);
-    const colors = await page.locator('meta[name="theme-color"]').evaluateAll(list=>list.map(m=>m.content));
-    expect(new Set(colors).size).toBe(1);
-    await page.reload();
-    await expect(toggle).toHaveAttribute('aria-checked',String(theme==='dark'));
-    await expect(root).toHaveAttribute('data-theme',theme);
+test('packs append automatically, reset on search and stop at the last pack', async ({page})=>{
+  test.setTimeout(60000);
+  await page.goto('/packs');
+  const packs = page.locator('.cu-pack-grid article');
+  await expect(packs).toHaveCount(24);
+  await expect(page.getByRole('button',{name:/Load more/i})).toHaveCount(0);
+  const scroll = () => page.evaluate(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'instant'}));
+  await scroll();
+  await expect(packs).toHaveCount(48);
+  const search = page.getByLabel('Search UI packs');
+  await search.fill('zzzzzzz');
+  await expect(packs).toHaveCount(0);
+  await search.clear();
+  await expect(packs).toHaveCount(24);
+  for(let count=24;count<477;count+=24){
+    await scroll();
+    await expect(packs).toHaveCount(Math.min(477,count+24));
   }
-  await page.emulateMedia({reducedMotion:'reduce'});
-  await page.reload();
-  await toggle.click();
-  await expect(root).toHaveAttribute('data-theme','dark');
-  await expect(root).not.toHaveClass(/cu-switching/);
+  const paths = await packs.locator('a[href^="/packs/"]').evaluateAll(links=>links.map(a=>a.pathname));
+  expect(new Set(paths).size).toBe(477);
+  await scroll();
+  await expect(page.locator('footer')).toBeInViewport();
 });
 
 test('grouping, filters, sorting, comparison and family detail', async ({page})=>{

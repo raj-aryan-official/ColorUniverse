@@ -1,11 +1,15 @@
-import { useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import uiPacks from '../data/packsCatalog';
 import { readableOn } from '../lib/color';
 import { FESTIVE_PACKS, getPackOfTheWeek } from '../lib/packMetadata';
 import { TiltCard } from '../components/MotionPrimitives';
 import { PackCompareBar } from '../components/packs/PackCompareBar';
 import { useAppStore } from '../store/useAppStore';
+
+const PAGE_SIZE = 24;
+// Keep the last list tall enough for scroll restoration on Back from a pack.
+let lastList;
 
 export default function PacksPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -18,13 +22,16 @@ export default function PacksPage() {
   const onlyCvd = searchParams.get('cvd') === '1';
   const sortBy = searchParams.get('sort') ?? 'name';
 
-  const [limit, setLimit] = useState(24);
+  const { key } = useLocation();
+  const sentinel = useRef(null);
+  const [limit, setLimit] = useState(() => lastList?.key === key ? lastList.limit : PAGE_SIZE);
   const [compareSlugs, setCompareSlugs] = useState([]);
 
   const updateParam = (key, val, fallback) => {
     const next = new URLSearchParams(searchParams);
     if (!val || val === fallback) next.delete(key);
     else next.set(key, val);
+    setLimit(PAGE_SIZE);
     setSearchParams(next, { replace: true });
   };
 
@@ -62,6 +69,31 @@ export default function PacksPage() {
     });
   }, [group, mood, onlyAA, onlyCvd, query, sortBy, useCase]);
 
+  useEffect(() => {
+    lastList = { key, limit };
+    const target = sentinel.current;
+    if (!target) return;
+    let frame;
+    // Check the current distance, even if a fast scroll skips the marker.
+    const check = () => {
+      frame = undefined;
+      if (target.getBoundingClientRect().top <= window.innerHeight + 600) {
+        setLimit(Math.min(limit + PAGE_SIZE, filtered.length));
+      }
+    };
+    const schedule = () => {
+      if (frame === undefined) frame = requestAnimationFrame(check);
+    };
+    schedule();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, [key, limit, filtered.length]);
+
   const packOfWeek = useMemo(() => getPackOfTheWeek(uiPacks), []);
   const comparePacks = useMemo(
     () => compareSlugs.map((s) => uiPacks.find((p) => p.slug === s)).filter(Boolean),
@@ -82,7 +114,7 @@ export default function PacksPage() {
             {filtered.length} UI packs
           </h1>
           <p className="text-sm text-ink-muted">
-            Contrast-checked packs with light &amp; dark variants, use cases, and 6 real template previews.
+            Contrast-checked packs with color palettes, use cases, and 6 real template previews.
           </p>
         </div>
 
@@ -209,24 +241,16 @@ export default function PacksPage() {
         </div>
       ) : (
         <div className="space-y-6">
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="cu-pack-grid grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.slice(0, limit).map((pack) => (
               <TiltCard key={pack.slug} className="rounded-card">
                 <article className="flex h-full flex-col justify-between overflow-hidden rounded-card border border-line bg-surface transition-shadow hover:shadow-md">
-                  {/* Light / Dark split live preview */}
-                  <div className="grid h-16 grid-cols-2 border-b border-line">
-                    <div className="flex items-center justify-between px-3" style={{ backgroundColor: '#F7F5EF', color: '#16140F' }}>
-                      <span className="rounded px-2 py-0.5 text-xs font-semibold" style={{ backgroundColor: pack.primary, color: readableOn(pack.primary) }}>
-                        Light
-                      </span>
-                      <span className="h-3 w-3 rounded-full" style={{ backgroundColor: pack.accent }} />
-                    </div>
-                    <div className="flex items-center justify-between px-3" style={{ backgroundColor: pack.darkVariant.bg, color: pack.darkVariant.ink }}>
-                      <span className="rounded px-2 py-0.5 text-xs font-semibold" style={{ backgroundColor: pack.darkVariant.primary, color: readableOn(pack.darkVariant.primary) }}>
-                        Dark
-                      </span>
-                      <span className="h-3 w-3 rounded-full" style={{ backgroundColor: pack.darkVariant.accent }} />
-                    </div>
+                  <div className="flex h-16 items-center justify-center gap-3 border-b border-line"
+                    style={{ backgroundColor: `color-mix(in srgb, ${pack.primary} 9%, white)` }}>
+                    {['primary', 'secondary', 'accent', 'neutral'].map(role => (
+                      <span key={role} title={role + ' ' + pack[role]}
+                        className="h-9 w-9 rounded-full" style={{ backgroundColor: pack[role], boxShadow: 'var(--rim)' }} />
+                    ))}
                   </div>
 
                   <div className="flex flex-1 flex-col justify-between gap-3 p-4">
@@ -271,17 +295,10 @@ export default function PacksPage() {
             ))}
           </div>
 
-          {limit < filtered.length && (
-            <div className="text-center">
-              <button
-                type="button"
-                onClick={() => setLimit((n) => n + 24)}
-                className="btn-motion rounded-control border border-line bg-surface px-5 py-2.5 text-xs font-semibold text-ink focus-ring"
-              >
-                Load more ({filtered.length - limit} remaining)
-              </button>
-            </div>
-          )}
+          <span className="sr-only" role="status">
+            Showing {Math.min(limit, filtered.length)} of {filtered.length} packs
+          </span>
+          {limit < filtered.length && <div ref={sentinel} className="h-px" aria-hidden="true" />}
         </div>
       )}
 
