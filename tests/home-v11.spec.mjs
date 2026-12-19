@@ -132,20 +132,15 @@ test.describe('Home v11: Jelly scene, Swatch Rail & Compare Slider', () => {
     await expect(page.getByRole('link', { name: 'Open studio' })).toHaveAttribute('href', '/studio?p=' + chosen);
   });
 
-  test('passes layout, typography, and Axe checks across viewports and themes', async ({ page }) => {
+  test('passes layout, typography, and Axe checks across viewports and system preferences', async ({ page }) => {
     test.setTimeout(90000);
     for (const primary of TEST_PRIMARIES) {
       const hex = primary.slice(1);
       for (const theme of ['light', 'dark']) {
         await page.setViewportSize({ width: 1440, height: 900 });
+        await page.emulateMedia({colorScheme:theme});
         await page.goto(`/?p=${hex}`);
-        if (theme === 'dark') {
-          const toggle = page.getByRole('switch', { name: 'Dark mode' });
-          if ((await toggle.getAttribute('aria-checked')) !== 'true') {
-            await toggle.click();
-            await page.waitForTimeout(350);
-          }
-        }
+        await expect(page.locator('html')).toHaveAttribute('data-theme','light');
         for (const vp of VIEWPORTS) {
           await page.setViewportSize(vp);
           await page.waitForTimeout(60);

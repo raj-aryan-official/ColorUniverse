@@ -3,22 +3,15 @@ import { expect, test } from '@playwright/test';
 const WIDTHS = [320, 360, 390, 412, 768, 1024, 1440, 1920];
 const ROUTES = ['/', '/colors', '/packs', '/studio?p=2F45D9', '/saved'];
 
-test.describe('Prompt 1 Foundation: Clipped-Text Detector & Eclipse Toggle', () => {
-  test('No clipped text, no horizontal overflow, and all computed font sizes >= 12px across 8 widths and both themes', async ({
+test.describe('Responsive text and light-only controls', () => {
+  test('No clipped text, no horizontal overflow, and all computed font sizes >= 12px across 8 widths and both OS preferences', async ({
     page,
   }) => {
-    test.setTimeout(60000);
+    test.setTimeout(180000);
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 844 });
       for (const dark of [false, true]) {
-        await page.goto('/');
-        const sw = page.getByRole('switch', { name: 'Dark mode' });
-        const checked = (await sw.getAttribute('aria-checked')) === 'true';
-        if (checked !== dark) {
-          await sw.press('Space');
-          await expect(page.locator('html')).toHaveAttribute('data-theme', dark ? 'dark' : 'light');
-        }
-
+        await page.emulateMedia({colorScheme: dark ? 'dark' : 'light'});
         for (const route of ROUTES) {
           await page.goto(route);
           await page.waitForTimeout(120);
@@ -71,19 +64,12 @@ test.describe('Prompt 1 Foundation: Clipped-Text Detector & Eclipse Toggle', () 
     }
   });
 
-  test('Eclipse toggle works via mouse/keyboard, updates tooltip, and /dev/toggles renders comparison', async ({
-    page,
-  }) => {
-    await page.goto('/');
-    const sw = page.getByRole('switch', { name: 'Dark mode' });
-    await expect(sw).toHaveAttribute('aria-checked', 'false');
-    await sw.focus();
-    await page.keyboard.press('Space');
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await expect(sw).toHaveAttribute('aria-checked', 'true');
-
+  test('removed theme controls are absent from Search and the old demo route', async ({page})=>{
+    await page.goto('/tools');
+    await page.getByTestId('cmd-k-trigger').click();
+    await page.getByRole('combobox').first().fill('switch to dark');
+    await expect(page.getByRole('option',{name:/switch to dark/i})).toHaveCount(0);
     await page.goto('/dev/toggles');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Theme toggle comparison');
-    await expect(page.getByRole('switch', { name: 'Split disc dark mode' })).toBeVisible();
+    await expect(page.locator('main h1')).toHaveText('Page not found');
   });
 });

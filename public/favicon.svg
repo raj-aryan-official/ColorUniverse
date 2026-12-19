@@ -2,10 +2,6 @@
   <style>
     .cu-left { fill: #14130F; }
     .cu-right { fill: #2F45D9; }
-    @media (prefers-color-scheme: dark) {
-      .cu-left { fill: #EDEAE2; }
-      .cu-right { fill: #8C9BFF; }
-    }
   </style>
   <defs><clipPath id="cu-disc"><circle cx="16" cy="16" r="14"/></clipPath></defs>
   <g clip-path="url(#cu-disc)">

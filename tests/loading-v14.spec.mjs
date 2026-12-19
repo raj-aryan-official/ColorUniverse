@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const SCRATCH = '/Users/rajaryan/.gemini/antigravity/brain/6243de26-5b44-40b0-a84d-6be32a064041/scratch';
+const screenshotPath = name => test.info().outputPath(name);
 
 test.describe('Loading v14: Lazy Loading, Skeletons, Prefetch, Throttling & Error Recovery', () => {
   test('throttled route switch shows skeleton with aria-busy, low CLS, and loads cleanly', async ({ page }) => {
@@ -39,10 +39,10 @@ test.describe('Loading v14: Lazy Loading, Skeletons, Prefetch, Throttling & Erro
     const busyRegion = page.locator('[aria-busy="true"]').first();
     await expect(busyRegion).toBeVisible({ timeout: 5000 });
     await page.waitForTimeout(160);
-    await page.screenshot({ path: `${SCRATCH}/v14-skeleton-tools.png` });
+    await page.screenshot({ path: screenshotPath(`v14-skeleton-tools.png`) });
 
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 10000 });
-    await page.screenshot({ path: `${SCRATCH}/v14-loaded-tools.png` });
+    await page.screenshot({ path: screenshotPath(`v14-loaded-tools.png`) });
 
     const cls = await page.evaluate(() => window.__cuCls);
     expect(cls).toBeLessThan(0.02);
@@ -82,7 +82,7 @@ test.describe('Loading v14: Lazy Loading, Skeletons, Prefetch, Throttling & Erro
     await page.goto('/?p=2F45D9');
     await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Tools' }).click();
     await expect(page.getByText('This page did not load.')).toBeVisible({ timeout: 5000 });
-    await page.screenshot({ path: `${SCRATCH}/v14-error-tools.png` });
+    await page.screenshot({ path: screenshotPath(`v14-error-tools.png`) });
 
     blockTools = false;
     await page.getByRole('button', { name: 'Try again' }).click();

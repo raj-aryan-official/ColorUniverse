@@ -69,7 +69,7 @@ HighlightMatch.propTypes = {
 
 export function CommandPalette({ returnFocusRef }) {
   const navigate = useNavigate();
-  const { theme, toggleTheme, copyColorValue, sitePrimary, setSitePrimary, setCmdOpen, showToast, reduceMotion } = useAppStore();
+  const { copyColorValue, sitePrimary, setSitePrimary, setCmdOpen, showToast, reduceMotion } = useAppStore();
 
   const [query, setQuery] = useState('');
   const [workerReady, setWorkerReady] = useState(false);
@@ -97,14 +97,6 @@ export function CommandPalette({ returnFocusRef }) {
   const actionsList = useMemo(
     () => [
       {
-        id: 'act-theme',
-        group: 'Actions',
-        typeLabel: 'Action',
-        title: theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode',
-        sub: 'Toggle appearance',
-        actionType: 'theme',
-      },
-      {
         id: 'act-random',
         group: 'Actions',
         typeLabel: 'Action',
@@ -129,7 +121,7 @@ export function CommandPalette({ returnFocusRef }) {
         to: `/studio?p=${sitePrimary.slice(1)}`,
       },
     ],
-    [theme, sitePrimary],
+    [sitePrimary],
   );
 
   const allIndexItems = useMemo(
@@ -363,11 +355,6 @@ export function CommandPalette({ returnFocusRef }) {
       closeDialog();
       return;
     }
-    if (item.actionType === 'theme') {
-      toggleTheme();
-      closeDialog();
-      return;
-    }
     if (item.actionType === 'random') {
       const pick = drawRandomFamily(sitePrimary);
       setSitePrimary(pick.hex, 'random');
@@ -447,7 +434,7 @@ export function CommandPalette({ returnFocusRef }) {
     <div
       className="fixed inset-0 z-50 flex items-end justify-center sm:items-start sm:pt-[12vh]"
       style={{
-        backgroundColor: theme === 'dark' ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.45)',
+        backgroundColor: 'rgba(0,0,0,0.45)',
         animation: reduceMotion ? undefined : 'cu-sk-fade-in 180ms cubic-bezier(.2,.8,.2,1) both',
       }}
       onMouseDown={(e) => {

@@ -210,7 +210,7 @@ RolesTab.propTypes = {
 };
 
 export function SurfacesTab({ state, mode, activeTarget }) {
-  const { design, setSurfaceColor, setChartColor, fixChartCvd, toggleLinkDark, toggleLock, fixContrastFor } = state;
+  const { design, setSurfaceColor, setChartColor, fixChartCvd, toggleLock, fixContrastFor } = state;
   const [openSurf, setOpenSurf] = useState(null);
 
   useEffect(() => {
@@ -225,21 +225,6 @@ export function SurfacesTab({ state, mode, activeTarget }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between rounded-[12px] border border-line bg-surface p-3">
-        <span className="text-xs font-medium text-ink">Link light and dark</span>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={design.linkDark}
-          onClick={toggleLinkDark}
-          className={`min-h-9 rounded-chip border px-3 text-xs font-medium focus-ring ${
-            design.linkDark ? 'border-ink bg-ink text-bg' : 'border-line bg-surface-2 text-ink'
-          }`}
-        >
-          {design.linkDark ? 'Linked' : 'Separate'}
-        </button>
-      </div>
-
       <div className="space-y-2">
         {SURFACE_KEYS.map((sk) => {
           const hex = surfaces[sk];

@@ -1,0 +1,95 @@
+import { test, expect } from '@playwright/test';
+
+const cards = page => page.locator('.cu-pack-grid article');
+const preview = page => page.locator('[role=region][aria-label="Live product preview"]');
+for (const width of [375,1366]) {
+  test(`pack links, Open, Save and Compare at ${width}px`, async ({page})=>{
+    await page.setViewportSize({width,height:820});
+    const click = el => width===375 ? el.tap() : el.click();
+    const errors=[];
+    page.on('pageerror',error=>errors.push(error.message));
+    await page.goto('/packs');
+    const card = cards(page).first();
+    const name = await card.locator('h2').innerText();
+    const primary = (await card.locator('[title^="primary"]').getAttribute('title')).split(' ')[1];
+    const path = await card.locator('.cu-pack-link').getAttribute('href');
+    await click(card.locator('button'));
+    await expect(card.locator('button')).toHaveText(/Saved/);
+    await click(card.getByText('Compare'));
+    const tray = page.getByLabel('Compare UI packs');
+    await expect(tray).toContainText(name);
+    await tray.getByText('Clear').click();
+    await expect(tray).toHaveCount(0);
+    await click(card.locator(width===375?'span[title]':'h2').first());
+    await expect(page).toHaveURL(new RegExp(path+'$'));
+    await expect(page.locator('main h1')).toHaveText(name);
+    await expect(preview(page)).toHaveCSS('--lp-primary',primary);
+    await page.goBack();
+    await expect(card.locator('button')).toHaveText(/Saved/);
+    await click(card.locator('.cu-pack-actions a'));
+    await expect(page).toHaveURL(/studio\?pack=/);
+    await expect(page.getByLabel('Primary HEX input')).toHaveValue(primary);
+    await expect(preview(page)).toHaveCSS('--lp-primary',primary);
+    await page.goto('/saved');
+    await expect(page.locator('article h2').first()).toHaveText(name);
+    await click(page.getByText('Load in Studio').first());
+    await expect(page).toHaveURL(/studio\?pack=/);
+    await expect(page.getByLabel('Primary HEX input')).toHaveValue(primary);
+    expect(errors).toEqual([]);
+  });
+}
+test.use({hasTouch:true});
+
+test('pack details, shade edits, undo, copy, download and navigation', async ({page,context})=>{
+  await context.grantPermissions(['clipboard-read','clipboard-write']);
+  await page.goto('/packs/royal');
+  const header=page.locator('main header');
+  const swatch=header.getByRole('button',{name:/^secondary/i});
+  await expect(swatch).toContainText('#9333EA');
+  await swatch.click();
+  const clipboard=()=>page.evaluate(()=>navigator.clipboard.readText());
+  await expect.poll(clipboard).toBe('#9333EA');
+  const scales=page.getByLabel('Roles and 11-step scales');
+  const shade=scales.locator('button[title]').first();
+  const hex=(await shade.getAttribute('title')).split(': ')[1];
+  await shade.click();
+  await expect(preview(page)).toHaveCSS('--lp-primary',hex);
+  await scales.getByText('Undo').click();
+  await expect(preview(page)).toHaveCSS('--lp-primary','#1E3A8A');
+  const panel=page.getByLabel('Export pack tokens');
+  await panel.getByText('json',{exact:true}).click();
+  await panel.getByText('Copy',{exact:true}).click();
+  await expect.poll(clipboard).toBe(await panel.locator('pre').textContent());
+  const downloading=page.waitForEvent('download');
+  await panel.getByText('Download').click();
+  expect((await downloading).suggestedFilename()).toBe('royal.json');
+  await header.getByText('Next').click();
+  await expect(page).not.toHaveURL(/royal$/);
+  await header.getByText('Prev').click();
+  await expect(page).toHaveURL(/royal$/);
+  await header.getByText('Open in studio').click();
+  await expect(page.getByLabel('Primary HEX input')).toHaveValue('#1E3A8A');
+});
+
+test('filters, three-way comparison and navigation from an appended pack', async ({page})=>{
+  await page.goto('/packs');
+  const grid=cards(page);
+  await page.getByLabel('Filter by use case').selectOption('Website');
+  await expect(page).toHaveURL(/useCase=Website/);
+  await page.getByLabel('Sort UI packs').selectOption('contrast');
+  await expect(page).toHaveURL(/sort=contrast/);
+  await expect(grid.first()).toContainText('Website');
+  await page.goto('/packs');
+  for(let i=0;i<3;i++) await grid.nth(i).getByRole('checkbox').check();
+  await expect(page.getByLabel('Compare UI packs')).toContainText('3/3');
+  await expect(grid.nth(3).getByRole('checkbox')).toBeDisabled();
+  await page.getByLabel('Compare UI packs').getByText('Clear').click();
+  await expect(grid.nth(3).getByRole('checkbox')).toBeEnabled();
+  await grid.nth(23).scrollIntoViewIfNeeded();
+  await expect(grid.nth(30)).toBeAttached();
+  const name=await grid.nth(30).locator('h2').innerText();
+  await grid.nth(30).locator('p').click();
+  await expect(page.locator('main h1')).toHaveText(name);
+  await page.goBack();
+  await expect(grid.nth(30)).toBeInViewport();
+});

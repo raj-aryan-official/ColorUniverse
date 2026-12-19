@@ -24,7 +24,8 @@ const SWATCH_RAIL = [...FIRST_COLORS,...FAMILIES.filter(f => !FIRST_COLORS.inclu
 export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
   const { sitePrimary, siteSource, siteColor, setSitePrimary, theme, reduceMotion } = useAppStore();
   const swipe = useRef(null);
-  const [offset,setOffset] = useState(0);
+  const [manualOffset,setOffset] = useState(0);
+  const offset = (manualOffset + (autoState?.rotation ?? 0) * 8) % SWATCH_RAIL.length;
   const pageColors = direction => setOffset(old =>
     (old + direction * 8 + SWATCH_RAIL.length) % SWATCH_RAIL.length);
   const pickerRef = useRef(null);
@@ -225,7 +226,7 @@ export function HeroStillLifeV11({ heroRef, autoState, isDraggingRef }) {
                 sceneRef.current?.absorb(e.currentTarget, fam.hex);
                 pickSwatch(fam.hex, fam.name);
               }}>
-              <span key={fam.slug} className="j-bean" aria-hidden="true"><i /></span>
+              <span className="j-bean" aria-hidden="true"><i /></span>
               <span className="j-tip" aria-hidden="true">{fam.name}</span>
             </button>
           ))}

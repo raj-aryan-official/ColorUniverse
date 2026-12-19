@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
-import { flushSync } from 'react-dom';
 import { formatColor, normalizeHex } from '../lib/color';
 import { AppContext } from './useAppStore';
 import { PaletteProvider } from './usePaletteState.jsx';
@@ -8,9 +7,7 @@ import {
   APPLY_SITE_KEY,
   FORMAT_KEY,
   SITE_PRIMARY_KEY,
-  THEME_KEY,
   applyAccentDom,
-  applyThemeDom,
   readStorage,
   writeStorage,
 } from './themePersistence';
@@ -25,16 +22,7 @@ import {
 import { useSavedCollections } from './useSavedCollections';
 
 export function AppProvider({ children }) {
-  const [theme, setThemeState] = useState(() => {
-    const saved = readStorage(THEME_KEY);
-    if (saved === 'light' || saved === 'dark') return saved;
-    try {
-      return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    } catch {
-      return 'light';
-    }
-  });
-
+  const theme = 'light';
   const [copyFormat, setCopyFormatState] = useState(() => {
     const saved = readStorage(FORMAT_KEY, 'hex');
     return ['hex', 'rgb', 'hsl', 'oklch'].includes(saved) ? saved : 'hex';
@@ -76,8 +64,7 @@ export function AppProvider({ children }) {
     if (typeof document !== 'undefined') document.documentElement.dataset.density = d;
   }, []);
 
-  useEffect(() => {
-    applyThemeDom(theme);
+  useLayoutEffect(() => {
     applyAccentDom(sitePrimary, applySiteAccent, theme);
   }, [theme, sitePrimary, applySiteAccent]);
 
@@ -105,38 +92,6 @@ export function AppProvider({ children }) {
     setSitePrimaryState(clean);
     setApplySiteAccentState(Boolean(enabled));
   }, []);
-
-  const toggleTheme = useCallback(
-    (event) => {
-      const nextMode = theme === 'dark' ? 'light' : 'dark';
-      writeStorage(THEME_KEY, nextMode);
-      const canTransition =
-        typeof document !== 'undefined' && typeof document.startViewTransition === 'function' && !reduceMotion;
-      if (!canTransition) {
-        setThemeState(nextMode);
-        return;
-      }
-      const rect = event?.currentTarget?.getBoundingClientRect?.();
-      const x = rect ? rect.left + rect.width / 2 : window.innerWidth - 48;
-      const y = rect ? rect.top + rect.height / 2 : 32;
-      const maxRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-      const transition = document.startViewTransition(() => {
-        flushSync(() => {
-          applyThemeDom(nextMode);
-          setThemeState(nextMode);
-        });
-      });
-      transition.ready
-        .then(() => {
-          document.documentElement.animate(
-            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxRadius}px at ${x}px ${y}px)`] },
-            { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)', pseudoElement: '::view-transition-new(root)' },
-          );
-        })
-        .catch(() => {});
-    },
-    [reduceMotion, theme],
-  );
 
   const showToast = useCallback((payload, durationMs = 1800) => {
     clearTimeout(toastTimerRef.current);
@@ -201,7 +156,7 @@ export function AppProvider({ children }) {
 
   const siteColor = useMemo(() => deriveSiteState(sitePrimary, siteSource), [sitePrimary, siteSource]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const tokens = computeSiteTokens(sitePrimary, theme);
     const root = document.documentElement.style;
     root.setProperty('--p', tokens.primary);
@@ -304,7 +259,6 @@ export function AppProvider({ children }) {
   const value = useMemo(
     () => ({
       theme,
-      toggleTheme,
       copyFormat,
       setCopyFormat,
       sitePrimary,
@@ -340,7 +294,6 @@ export function AppProvider({ children }) {
     }),
     [
       theme,
-      toggleTheme,
       copyFormat,
       setCopyFormat,
       sitePrimary,

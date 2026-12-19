@@ -95,10 +95,21 @@ export function ScrollManager() {
     }
     prevPathRef.current = location.pathname;
 
+    // Lazy routes may need a retry. Never take focus back after interaction.
+    let done = false;
+    const stop = () => {
+      done = true;
+      window.removeEventListener('pointerdown', stop, true);
+      window.removeEventListener('keydown', stop, true);
+    };
+    window.addEventListener('pointerdown', stop, true);
+    window.addEventListener('keydown', stop, true);
     const tryFocus = () => {
+      if (done) return true;
       const h1 = document.querySelector('main h1');
       if (h1) {
         if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1');
+        stop();
         h1.focus({ preventScroll: true });
         setAnnouncement(`Navigated to ${h1.textContent?.trim() || metaEntry.title}`);
         return true;
@@ -116,8 +127,10 @@ export function ScrollManager() {
     }, 400);
     const timer3 = setTimeout(() => {
       tryFocus();
+      stop();
     }, 750);
     return () => {
+      stop();
       clearTimeout(timer1);
       clearTimeout(timer2);
       clearTimeout(timer3);

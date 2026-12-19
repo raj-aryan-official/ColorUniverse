@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import UI_PACKS from '../../data/packsCatalog';
 import { deriveRoles, readableOn } from '../../lib/color';
@@ -8,22 +8,10 @@ const PACK_CHIPS = UI_PACKS.slice(0, 12);
 
 export function LivePreviewV10() {
   const { sitePrimary, siteColor, setSitePrimary, undoSiteColor } = useAppStore();
-  const [previewMode, setPreviewMode] = useState('light');
   const [previewWidth, setPreviewWidth] = useState('desktop');
   const [activePackSlug, setActivePackSlug] = useState(null);
 
-  const roles = siteColor.roles;
-  const p = useMemo(() => {
-    if (previewMode === 'light') return roles;
-    return {
-      ...roles,
-      bg: '#0E0F14',
-      surface: '#171922',
-      text: '#EDEAE2',
-      mutedText: '#A9A69D',
-      border: 'rgba(237,234,226,0.16)',
-    };
-  }, [previewMode, roles]);
+  const p = siteColor.roles;
 
   const widthClass =
     previewWidth === 'mobile'
@@ -40,27 +28,11 @@ export function LivePreviewV10() {
             See it on a real page
           </h2>
           <p className="text-base text-ink-muted">
-            This is the palette applied to a product page. Switch the mode, the width, or the pack.
+            This is the palette applied to a product page. Switch the width or the pack.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div role="group" aria-label="Preview light or dark" className="inline-flex rounded-chip border border-line bg-surface p-0.5">
-            {['light', 'dark'].map((m) => (
-              <button
-                key={m}
-                type="button"
-                aria-pressed={previewMode === m}
-                onClick={() => setPreviewMode(m)}
-                className={`min-h-10 rounded-chip px-3 font-mono text-xs capitalize focus-ring ${
-                  previewMode === m ? 'bg-ink text-bg' : 'text-ink-muted'
-                }`}
-              >
-                {m}
-              </button>
-            ))}
-          </div>
-
           <div role="group" aria-label="Preview viewport width" className="inline-flex rounded-chip border border-line bg-surface p-0.5">
             {[
               ['desktop', 'Desktop'],

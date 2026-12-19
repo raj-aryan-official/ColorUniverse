@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-const SCRATCH = '/Users/rajaryan/.gemini/antigravity/brain/6243de26-5b44-40b0-a84d-6be32a064041/scratch';
+const screenshotPath = name => test.info().outputPath(name);
 
-test.describe('v17: Zero-Flash Refresh, Pre-rendered Shell, Real 3D Still & Hydration', () => {
+test.describe('v17: Zero-Flash Refresh, Pre-rendered Shell, Real Jelly Canvas & Hydration', () => {
   test('initial HTML already contains navbar, hero headline, buttons, and zero hydration warnings', async ({ page, request }) => {
     const res = await request.get('/');
     const html = await res.text();
@@ -31,6 +31,8 @@ test.describe('v17: Zero-Flash Refresh, Pre-rendered Shell, Real 3D Still & Hydr
     await page.goto('/?p=2F45D9');
     await expect(page.locator('h1')).toContainText('Color is what they');
 
+    await page.evaluate(()=>document.fonts.ready);
+    await page.waitForTimeout(1200);
     const initialBox = await page.locator('h1').boundingBox();
     const cdp = await page.context().newCDPSession(page);
     const frames = [];
@@ -42,7 +44,7 @@ test.describe('v17: Zero-Flash Refresh, Pre-rendered Shell, Real 3D Still & Hydr
     await cdp.send('Page.startScreencast', { format: 'png', everyNthFrame: 1 });
     await page.reload();
     await expect(page.locator('canvas').first()).toBeVisible({ timeout: 10000 });
-    await page.waitForTimeout(400);
+    await page.waitForTimeout(1200);
     await cdp.send('Page.stopScreencast');
 
     const finalBox = await page.locator('h1').boundingBox();
@@ -73,41 +75,29 @@ test.describe('v17: Zero-Flash Refresh, Pre-rendered Shell, Real 3D Still & Hydr
     }, frames.slice(0, 20));
 
     expect(badFrame).toBe(-1);
-    await page.screenshot({ path: `${SCRATCH}/v17-reload-settled.png` });
+    await page.screenshot({ path: screenshotPath(`v17-reload-settled.png`) });
   });
 
-  test('dark theme reload never flashes a light frame', async ({ page }) => {
-    await page.goto('/?p=2F45D9');
-    await page.getByRole('switch', { name: 'Dark mode' }).click();
-    await page.waitForTimeout(300);
-
-    for (let i = 0; i < 3; i += 1) {
-      await page.reload();
-      const rgbSum = await page.evaluate(() => {
-        const bg = getComputedStyle(document.documentElement).backgroundColor;
-        const c = document.createElement('canvas');
-        c.width = 1;
-        c.height = 1;
-        const ctx = c.getContext('2d');
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, 1, 1);
-        const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
-        return r + g + b;
-      });
-      expect(rgbSum).toBeLessThan(120);
+  test('a legacy dark preference cannot affect the first frame on reload', async ({page})=>{
+    await page.addInitScript(()=>localStorage.setItem('cu3d-theme','dark'));
+    await page.emulateMedia({colorScheme:'dark'});
+    await page.goto('/');
+    for(let i=0;i<3;i++){
+      await page.reload({waitUntil:'domcontentloaded'});
+      await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+      await expect(page.locator('header').first()).toBeVisible();
     }
   });
 
-  test('blocking three.js chunk keeps real 3D still image and hides mode controls cleanly', async ({ browser }) => {
-    const context = await browser.newContext({ serviceWorkers: 'block' });
-    const page = await context.newPage();
-    await page.route('**/assets/three-*.js', (route) => route.abort('failed'));
-    await page.route('**/assets/StillLifeScene-*.js', (route) => route.abort('failed'));
-
-    await page.goto('/?p=2F45D9');
-    await expect(page.locator('h1')).toContainText('Color is what they');
-    await expect(page.getByTestId('still-life-fallback').locator('img')).toBeVisible({ timeout: 5000 });
-    await expect(page.getByRole('group', { name: 'Lens display mode' })).toHaveCount(0);
-    await context.close();
+  test('the jelly works without WebGL and has no legacy lens controls', async ({page})=>{
+    await page.addInitScript(()=>{
+      const context=HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext=function(type,...args){
+        return type.startsWith('webgl')?null:context.call(this,type,...args);
+      };
+    });
+    await page.goto('/');
+    await expect(page.locator('.j-hero canvas')).toBeVisible();
+    await expect(page.getByRole('group',{name:'Lens display mode'})).toHaveCount(0);
   });
 });

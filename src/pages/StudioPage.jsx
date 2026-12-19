@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import uiPacks from '../data/packsCatalog';
 import { deriveRoles, isValidHex, normalizeHex } from '../lib/color';
+import { usePackPreview } from '../store/usePaletteState';
 import { useAppStore } from '../store/useAppStore';
 import { setAmbientDom } from '../store/themePersistence';
 import { useCopiedState } from '../hooks/useCopiedState';
@@ -50,6 +51,7 @@ export default function StudioPage() {
   const [hexDraft, setHexDraft] = useState(initialRoles.primary);
 
   const roles = history[cursor] ?? initialRoles;
+  usePackPreview(searchParams.has('s') && cursor === 0 ? null : roles);
 
   useEffect(() => {
     setHexDraft(roles.primary);

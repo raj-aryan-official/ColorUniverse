@@ -1,18 +1,13 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import UI_PACKS from '../../data/packsCatalog';
-import { deriveRoles, hexToOklch, oklabDistance, oklchToHex, readableOn } from '../../lib/color';
+import { deriveSurfacesFromRoles } from '../../lib/paletteDesign';
+import { hexToOklch, oklabDistance, readableOn } from '../../lib/color';
 
 const GROUPS = ['All', 'Reds', 'Oranges', 'Yellows', 'Greens', 'Teals', 'Blues', 'Violets', 'Pinks', 'Browns', 'Neutrals'];
 
-function PackMiniPage({ pack, dark }) {
-  const r = pack.bg && pack.surface ? pack : deriveRoles(pack.primary);
-  const pOk = hexToOklch(r.primary);
-  const pHex = dark && pOk.l < 0.62 ? oklchToHex({ l: 0.70, c: Math.min(0.22, pOk.c), h: pOk.h }) : r.primary;
-  const bg = dark ? '#0E0F14' : r.bg;
-  const surface = dark ? '#171922' : r.surface;
-  const ink = dark ? '#EDEAE2' : r.text;
-  const border = dark ? 'rgba(237,234,226,0.14)' : r.border || 'rgba(20,19,15,0.12)';
+function PackMiniPage({ pack: r }) {
+  const { primary: pHex, bg, surface, text: ink, border } = r;
 
   return (
     <div
@@ -46,7 +41,6 @@ function PackMiniPage({ pack, dark }) {
 export function PacksGridV10() {
   const [group, setGroup] = useState('All');
   const [sortBy, setSortBy] = useState('name');
-  const [darkCards, setDarkCards] = useState({});
   const [slideIdx, setSlideIdx] = useState(0);
 
   const visiblePacks = useMemo(() => {
@@ -126,8 +120,7 @@ export function PacksGridV10() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {visiblePacks.map((pack, idx) => {
-          const r = pack.bg ? pack : deriveRoles(pack.primary);
-          const isDark = Boolean(darkCards[pack.slug]);
+          const r = { ...pack, ...deriveSurfacesFromRoles(pack, false) };
           const dots = [r.primary, r.secondary, r.accent, r.neutral, r.bg, r.surface, r.success || r.accent, r.warning || r.secondary];
           const mobileHidden = idx !== slideIdx ? 'hidden sm:block' : 'block';
 
@@ -137,20 +130,7 @@ export function PacksGridV10() {
               to={`/packs/${encodeURIComponent(pack.slug)}`}
               className={`${mobileHidden} group space-y-3 rounded-[16px] border border-line bg-surface p-4 transition-all duration-200 hover:-translate-y-1 hover:border-[var(--p)] focus-ring`}
             >
-              <div className="relative">
-                <PackMiniPage pack={pack} dark={isDark} />
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    setDarkCards((prev) => ({ ...prev, [pack.slug]: !prev[pack.slug] }));
-                  }}
-                  className="absolute right-2 top-2 rounded-chip border border-line bg-surface px-2 py-0.5 font-mono text-xs text-ink focus-ring"
-                >
-                  {isDark ? 'Light' : 'Dark'}
-                </button>
-              </div>
+              <PackMiniPage pack={r} />
 
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">

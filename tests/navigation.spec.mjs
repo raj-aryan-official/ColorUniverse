@@ -7,6 +7,7 @@ test.describe('Part 1 Navigation, Scroll Restoration & 404', () => {
     test.setTimeout(60000);
     // 1. Scroll down on Home, click to /colors -> scrollY === 0
     await page.goto('/');
+    await expect(page.locator('.cu-nav-skin path')).toHaveAttribute('d',/^M/);
     await page.evaluate(() => window.scrollTo(0, 600));
     await page.locator('header').getByRole('link', { name: 'Colors' }).click();
     await expect(page).toHaveURL(/\/colors/);
@@ -18,11 +19,14 @@ test.describe('Part 1 Navigation, Scroll Restoration & 404', () => {
     // 2. Filter Blues, scroll down, open a card, go Back -> restores scroll within 4px + filter
     await page.getByRole('button', { name: /Blues \(/ }).click();
     await expect(page).toHaveURL(/group=Blues/);
-    await page.evaluate(() => window.scrollTo(0, 200));
-    await page.waitForTimeout(150);
-    const yBeforeDetail = await page.evaluate(() => window.scrollY);
-
-    await page.locator('main a[href^="/colors/"]').nth(4).click();
+    await expect(page.locator('.cu-family-grid a')).toHaveCount(84);
+    const card = page.locator('.cu-family-grid a').nth(12);
+    await card.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+    await expect(card).toBeInViewport();
+    await card.evaluate(el=>el.addEventListener('click',()=>{
+      sessionStorage.setItem('atClick',String(window.scrollY));
+    },{once:true,capture:true}));
+    await card.click();
     await expect(page).toHaveURL(/\/colors\/.+/);
     await page.waitForTimeout(200);
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
@@ -31,6 +35,8 @@ test.describe('Part 1 Navigation, Scroll Restoration & 404', () => {
     await expect(page).toHaveURL(/group=Blues/);
     await page.waitForTimeout(700);
     const yRestored = await page.evaluate(() => window.scrollY);
+    const yBeforeDetail = await page.evaluate(()=>Number(sessionStorage.getItem('atClick')));
+    expect(yBeforeDetail).toBeGreaterThan(0);
     expect(Math.abs(yRestored - yBeforeDetail)).toBeLessThanOrEqual(4);
     await expect(page.getByRole('button', { name: /Blues \(/ })).toHaveAttribute('aria-pressed', 'true');
 

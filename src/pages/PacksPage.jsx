@@ -1,15 +1,18 @@
-import { useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import uiPacks from '../data/packsCatalog';
 import { readableOn } from '../lib/color';
 import { FESTIVE_PACKS, getPackOfTheWeek } from '../lib/packMetadata';
-import { TiltCard } from '../components/MotionPrimitives';
 import { PackCompareBar } from '../components/packs/PackCompareBar';
 import { useAppStore } from '../store/useAppStore';
 
+const PAGE_SIZE = 24;
+// Keep the last list tall enough for scroll restoration on Back from a pack.
+let lastList;
+
 export default function PacksPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { savePack } = useAppStore();
+  const { savePack, savedPacks } = useAppStore();
   const query = searchParams.get('q') ?? '';
   const group = searchParams.get('group') ?? 'All';
   const useCase = searchParams.get('useCase') ?? 'All';
@@ -18,13 +21,16 @@ export default function PacksPage() {
   const onlyCvd = searchParams.get('cvd') === '1';
   const sortBy = searchParams.get('sort') ?? 'name';
 
-  const [limit, setLimit] = useState(24);
+  const { key } = useLocation();
+  const sentinel = useRef(null);
+  const [limit, setLimit] = useState(() => lastList?.key === key ? lastList.limit : PAGE_SIZE);
   const [compareSlugs, setCompareSlugs] = useState([]);
 
   const updateParam = (key, val, fallback) => {
     const next = new URLSearchParams(searchParams);
     if (!val || val === fallback) next.delete(key);
     else next.set(key, val);
+    setLimit(PAGE_SIZE);
     setSearchParams(next, { replace: true });
   };
 
@@ -62,12 +68,38 @@ export default function PacksPage() {
     });
   }, [group, mood, onlyAA, onlyCvd, query, sortBy, useCase]);
 
+  useEffect(() => {
+    lastList = { key, limit };
+    const target = sentinel.current;
+    if (!target) return;
+    let frame;
+    // Check the current distance, even if a fast scroll skips the marker.
+    const check = () => {
+      frame = undefined;
+      if (target.getBoundingClientRect().top <= window.innerHeight + 600) {
+        setLimit(Math.min(limit + PAGE_SIZE, filtered.length));
+      }
+    };
+    const schedule = () => {
+      if (frame === undefined) frame = requestAnimationFrame(check);
+    };
+    schedule();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, [key, limit, filtered.length]);
+
   const packOfWeek = useMemo(() => getPackOfTheWeek(uiPacks), []);
   const comparePacks = useMemo(
     () => compareSlugs.map((s) => uiPacks.find((p) => p.slug === s)).filter(Boolean),
     [compareSlugs],
   );
 
+  const saved = new Set(savedPacks.map(entry => entry.roles?.slug));
   const toggleCompare = (slug) => {
     setCompareSlugs((prev) =>
       prev.includes(slug) ? prev.filter((s) => s !== slug) : prev.length < 3 ? [...prev, slug] : prev,
@@ -82,7 +114,7 @@ export default function PacksPage() {
             {filtered.length} UI packs
           </h1>
           <p className="text-sm text-ink-muted">
-            Contrast-checked packs with light &amp; dark variants, use cases, and 6 real template previews.
+            Contrast-checked packs with color palettes, use cases, and 6 real template previews.
           </p>
         </div>
 
@@ -209,79 +241,62 @@ export default function PacksPage() {
         </div>
       ) : (
         <div className="space-y-6">
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="cu-pack-grid grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.slice(0, limit).map((pack) => (
-              <TiltCard key={pack.slug} className="rounded-card">
-                <article className="flex h-full flex-col justify-between overflow-hidden rounded-card border border-line bg-surface transition-shadow hover:shadow-md">
-                  {/* Light / Dark split live preview */}
-                  <div className="grid h-16 grid-cols-2 border-b border-line">
-                    <div className="flex items-center justify-between px-3" style={{ backgroundColor: '#F7F5EF', color: '#16140F' }}>
-                      <span className="rounded px-2 py-0.5 text-xs font-semibold" style={{ backgroundColor: pack.primary, color: readableOn(pack.primary) }}>
-                        Light
-                      </span>
-                      <span className="h-3 w-3 rounded-full" style={{ backgroundColor: pack.accent }} />
-                    </div>
-                    <div className="flex items-center justify-between px-3" style={{ backgroundColor: pack.darkVariant.bg, color: pack.darkVariant.ink }}>
-                      <span className="rounded px-2 py-0.5 text-xs font-semibold" style={{ backgroundColor: pack.darkVariant.primary, color: readableOn(pack.darkVariant.primary) }}>
-                        Dark
-                      </span>
-                      <span className="h-3 w-3 rounded-full" style={{ backgroundColor: pack.darkVariant.accent }} />
-                    </div>
+              <article key={pack.slug} className="flex h-full flex-col justify-between overflow-hidden rounded-card border border-line bg-surface transition-shadow hover:shadow-md">
+                <Link to={`/packs/${pack.slug}`} className="cu-pack-link flex flex-1 flex-col focus-ring">
+                  <div className="flex h-16 items-center justify-center gap-3 border-b border-line"
+                    style={{ backgroundColor: `color-mix(in srgb, ${pack.primary} 9%, white)` }}>
+                    {['primary', 'secondary', 'accent', 'neutral'].map(role => (
+                      <span key={role} title={role + ' ' + pack[role]}
+                        className="h-9 w-9 rounded-full" style={{ backgroundColor: pack[role], boxShadow: 'var(--rim)' }} />
+                    ))}
                   </div>
 
-                  <div className="flex flex-1 flex-col justify-between gap-3 p-4">
-                    <div className="space-y-1">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <Link to={`/packs/${pack.slug}`} className="font-display text-xl font-bold text-ink hover:underline focus-ring rounded">
-                          {pack.name}
-                        </Link>
-                        <div className="flex items-center gap-1 font-mono text-xs">
-                          {pack.passesAA && <span className="rounded border border-line bg-surface-2 px-1.5 py-0.5">AA</span>}
-                          {pack.cvdSafe && <span className="rounded border border-line bg-surface-2 px-1.5 py-0.5">CVD</span>}
-                        </div>
+                  <div className="space-y-1 p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h2 className="font-display text-xl font-bold text-ink">
+                        {pack.name}
+                      </h2>
+                      <div className="flex items-center gap-1 font-mono text-xs">
+                        {pack.passesAA && <span className="rounded border border-line bg-surface-2 px-1.5 py-0.5">AA</span>}
+                        {pack.cvdSafe && <span className="rounded border border-line bg-surface-2 px-1.5 py-0.5">CVD</span>}
                       </div>
-                      <p className="text-xs text-ink-muted">{pack.useCase} · {pack.mood} · {pack.description}</p>
                     </div>
-
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2.5 text-xs">
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => savePack({ name: pack.name, primary: pack.primary, roles: pack })}
-                          className="rounded border border-line px-2.5 py-1 font-medium text-ink hover:bg-surface-2 focus-ring"
-                        >
-                          Save
-                        </button>
-                        <label className="inline-flex items-center gap-1 text-ink-muted">
-                          <input
-                            type="checkbox"
-                            checked={compareSlugs.includes(pack.slug)}
-                            onChange={() => toggleCompare(pack.slug)}
-                          />
-                          <span>Compare</span>
-                        </label>
-                      </div>
-                      <Link to={`/studio?pack=${pack.slug}`} className="font-semibold text-ink underline focus-ring rounded">
-                        Open
-                      </Link>
-                    </div>
+                    <p className="text-xs text-ink-muted">{pack.useCase} · {pack.mood} · {pack.description}</p>
                   </div>
-                </article>
-              </TiltCard>
+                </Link>
+                <div className="cu-pack-actions mx-3 flex flex-wrap items-center justify-between gap-1 border-t border-line py-2 text-xs">
+                  <button
+                    type="button"
+                    disabled={saved.has(pack.slug)}
+                    onClick={() => savePack({ name: pack.name, primary: pack.primary, roles: pack })}
+                    className="rounded-chip border border-line px-3 text-ink hover:bg-surface-2 focus-ring"
+                  >
+                    {saved.has(pack.slug) ? 'Saved ✓' : 'Save'}
+                  </button>
+                  <label className="inline-flex items-center gap-1.5 text-ink">
+                    <input
+                      type="checkbox"
+                      disabled={compareSlugs.length >= 3 && !compareSlugs.includes(pack.slug)}
+                      checked={compareSlugs.includes(pack.slug)}
+                      onChange={() => toggleCompare(pack.slug)}
+                    />
+                    Compare
+                  </label>
+                  <Link to={`/studio?pack=${pack.slug}`} aria-label={`Open ${pack.name} in Studio`}
+                    className="rounded-chip bg-ink px-4 text-bg focus-ring">
+                    Open <span aria-hidden="true">↗</span>
+                  </Link>
+                </div>
+              </article>
             ))}
           </div>
 
-          {limit < filtered.length && (
-            <div className="text-center">
-              <button
-                type="button"
-                onClick={() => setLimit((n) => n + 24)}
-                className="btn-motion rounded-control border border-line bg-surface px-5 py-2.5 text-xs font-semibold text-ink focus-ring"
-              >
-                Load more ({filtered.length - limit} remaining)
-              </button>
-            </div>
-          )}
+          <span className="sr-only" role="status">
+            Showing {Math.min(limit, filtered.length)} of {filtered.length} packs
+          </span>
+          {limit < filtered.length && <div ref={sentinel} className="h-px" aria-hidden="true" />}
         </div>
       )}
 

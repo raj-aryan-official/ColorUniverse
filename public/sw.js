@@ -1,4 +1,4 @@
-const CACHE_NAME = 'color-universe-jelly-v4';
+const CACHE_NAME = 'color-universe-jelly-v7';
 const SHELL = ['/', '/index.html', '/favicon.svg', '/favicon-32.png', '/logo-mark.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {

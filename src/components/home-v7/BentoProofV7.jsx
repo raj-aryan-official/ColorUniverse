@@ -4,7 +4,7 @@ import { anchoredScale, contrastRatio, deriveRoles, formatColor, readableOn } fr
 import { useAppStore } from '../../store/useAppStore';
 
 export function BentoProofV7({ primaryHex, onSelectPrimary }) {
-  const { theme, toggleTheme, copyFormat, setCopyFormat } = useAppStore();
+  const { copyFormat, setCopyFormat } = useAppStore();
   const [exportTab, setExportTab] = useState('css');
 
   const roles = useMemo(() => deriveRoles(primaryHex), [primaryHex]);
@@ -131,23 +131,6 @@ export function BentoProofV7({ primaryHex, onSelectPrimary }) {
           <pre className="overflow-x-auto rounded-control border border-line bg-surface-2 p-3 font-mono text-xs leading-relaxed text-ink">
             {exportSnippet}
           </pre>
-        </article>
-
-        {/* (f) 2x1: Light and dark */}
-        <article className="flex flex-col justify-between gap-3 rounded-[12px] border border-line bg-surface p-5 sm:col-span-2 lg:col-span-2 lg:row-span-1">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <h3 className="font-display text-xl font-medium text-ink">Light and dark</h3>
-              <p className="text-xs text-ink-muted">Designed separately, never simply inverted.</p>
-            </div>
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="min-h-11 rounded-chip border border-line bg-surface-2 px-4 font-mono text-xs font-semibold text-ink focus-ring"
-            >
-              {theme === 'dark' ? 'Switch to light' : 'Switch to dark'}
-            </button>
-          </div>
         </article>
 
         {/* (e) 1x1: WCAG contrast */}

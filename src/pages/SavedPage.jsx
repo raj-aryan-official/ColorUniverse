@@ -160,7 +160,7 @@ export default function SavedPage() {
 
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
-                      to={`/studio?p=${pack.primary.slice(1)}`}
+                      to={pack.roles.slug ? `/studio?pack=${encodeURIComponent(pack.roles.slug)}` : `/studio?p=${pack.primary.slice(1)}`}
                       className="rounded-control border border-line bg-surface-2 px-3 py-1.5 text-xs font-medium text-ink focus-ring"
                     >
                       Load in Studio

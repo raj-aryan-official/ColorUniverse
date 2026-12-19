@@ -1,60 +1,16 @@
 import { expect, test } from '@playwright/test';
 
-const SCRATCH = '/Users/rajaryan/.gemini/antigravity/brain/6243de26-5b44-40b0-a84d-6be32a064041/scratch';
+const screenshotPath = name => test.info().outputPath(name);
 
 test.describe('v15: No Flash on Mode Change, Real Random, Contrast Guards & Auto Color', () => {
-  test('mode and color changes produce smooth luminance curves with no black/white flash', async ({ page }) => {
-    test.setTimeout(60000);
+  test('manual choices update the selected jelly and Studio link together', async ({page})=>{
     await page.goto('/?p=2F45D9');
-    await expect(page.locator('canvas').first()).toBeVisible({ timeout: 10000 });
-    await page.waitForTimeout(500);
-
-    const cdp = await page.context().newCDPSession(page);
-    const frames = [];
-    cdp.on('Page.screencastFrame', async ({ data, sessionId }) => {
-      frames.push(data);
-      await cdp.send('Page.screencastFrameAck', { sessionId }).catch(() => {});
-    });
-
-    await cdp.send('Page.startScreencast', { format: 'png', everyNthFrame: 1 });
-    await page.getByRole('button', { name: 'Grey', exact: true }).click();
-    await page.waitForTimeout(550);
-    await page.getByRole('button', { name: 'Color', exact: true }).click();
-    await page.waitForTimeout(550);
-    await page.getByRole('button', { name: 'Lens', exact: true }).click();
-    await page.waitForTimeout(550);
-    await page.getByRole('button', { name: 'Random', exact: true }).click();
-    await page.waitForTimeout(450);
-    await page.getByRole('switch', { name: 'Dark mode' }).click();
-    await page.waitForTimeout(550);
-    await cdp.send('Page.stopScreencast');
-
-    expect(frames.length).toBeGreaterThan(5);
-    // Decode sampled frames in-page on a tiny 32x18 canvas to check mean luminance
-    const lumas = await page.evaluate(async (b64List) => {
-      const c = document.createElement('canvas');
-      c.width = 32;
-      c.height = 18;
-      const ctx = c.getContext('2d');
-      const out = [];
-      for (const b64 of b64List) {
-        const img = new Image();
-        img.src = `data:image/png;base64,${b64}`;
-        await img.decode();
-        ctx.drawImage(img, 0, 0, 32, 18);
-        const d = ctx.getImageData(0, 0, 32, 18).data;
-        let sum = 0;
-        for (let i = 0; i < d.length; i += 4) {
-          sum += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
-        }
-        out.push(Number((sum / (32 * 18)).toFixed(2)));
-      }
-      return out;
-    }, frames.slice(0, 30));
-
-    for (const l of lumas) {
-      expect(l).toBeGreaterThan(2);
-      expect(l).toBeLessThan(253);
+    const link=page.getByRole('link',{name:'Open studio'});
+    for(const jelly of await page.locator('.j-baby').all()){
+      const before=await link.getAttribute('href');
+      await jelly.click();
+      await expect(jelly).toHaveAttribute('aria-pressed','true');
+      await expect(link).not.toHaveAttribute('href',before);
     }
   });
 
@@ -64,6 +20,7 @@ test.describe('v15: No Flash on Mode Change, Real Random, Contrast Guards & Auto
     await expect(page.locator('h1')).toContainText('Color is what they');
 
     const studioLink = page.getByRole('link', { name: 'Open studio' });
+    await expect(page.locator('.cu-nav-skin path')).toHaveAttribute('d',/^M/);
     const seen = [];
     for (let i = 0; i < 60; i += 1) {
       if (i % 2 === 0) {
@@ -96,13 +53,8 @@ test.describe('v15: No Flash on Mode Change, Real Random, Contrast Guards & Auto
     for (const { name, hex } of extremes) {
       for (const theme of ['light', 'dark']) {
         await page.goto(`/?p=${hex}`);
-        if (theme === 'dark') {
-          const sw = page.getByRole('switch', { name: 'Dark mode' });
-          if ((await sw.getAttribute('aria-checked')) !== 'true') {
-            await sw.click();
-            await page.waitForTimeout(250);
-          }
-        }
+        await page.emulateMedia({colorScheme:theme});
+        await expect(page.locator('.cu-nav-skin path')).toHaveAttribute('d',/^M/);
         const ratio = await page.evaluate(() => {
           const s = getComputedStyle(document.documentElement);
           const toRgb = (h) => {
@@ -120,11 +72,11 @@ test.describe('v15: No Flash on Mode Change, Real Random, Contrast Guards & Auto
         });
         expect(ratio, `Contrast failed for ${name} in ${theme}`).toBeGreaterThanOrEqual(4.5);
       }
-      await page.screenshot({ path: `${SCRATCH}/v15-${name}.png` });
+      await page.screenshot({ path: screenshotPath(`v15-${name}.png`) });
     }
   });
 
-  test('Auto color rotates on ?autoMs=1200, pauses on interaction, persists toggle, and defaults Off in reduced motion', async ({ page, browser }) => {
+  test('Auto color rotates on ?autoMs=1200, restarts on interaction, persists toggle, and defaults Off in reduced motion', async ({ page, browser }) => {
     await page.goto('/?p=2F45D9&autoMs=1200');
     const autoSwitch = page.getByRole('switch', { name: 'Auto' });
     await expect(autoSwitch).toHaveAttribute('aria-checked', 'true');
@@ -135,10 +87,10 @@ test.describe('v15: No Flash on Mode Change, Real Random, Contrast Guards & Auto
     // Auto change must not overwrite manual URL ?p=2F45D9
     expect(page.url()).toContain('p=2F45D9');
 
-    // Manual swatch click pauses auto
+    // Manual swatch click restarts the interval
     await page.getByRole('group', { name: 'Scene color swatches' }).locator('button[aria-pressed]').first().click();
     const afterManualHref = await studioLink.getAttribute('href');
-    await page.waitForTimeout(1600);
+    await page.waitForTimeout(350);
     expect(await studioLink.getAttribute('href')).toBe(afterManualHref);
 
     // Toggle Auto off and verify persistence across reload

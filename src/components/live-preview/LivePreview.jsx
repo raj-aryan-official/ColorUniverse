@@ -51,7 +51,7 @@ export function LivePreview({ compact = false }) {
   const state = usePaletteState();
   const { design, canUndo, canRedo, undo, redo, resetRoles, resetAll, fixContrastFor, getShareUrl } = state;
 
-  const [previewMode, setPreviewMode] = useState('light');
+  const previewMode = 'light';
   const [widthKey, setWidthKey] = useState('desktop');
   const [screen, setScreen] = useState('landing');
   const [forcedState, setForcedState] = useState('normal');
@@ -86,7 +86,7 @@ export function LivePreview({ compact = false }) {
       }
       if (inInput || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === 'i' || e.key === 'I') setInspectOn((v) => !v);
-      if (e.key === 'd' || e.key === 'D') setPreviewMode((m) => (m === 'light' ? 'dark' : 'light'));
+
       if (['1', '2', '3', '4', '5'].includes(e.key)) {
         setScreen(SCREENS[Number(e.key) - 1][0]);
       }
@@ -191,22 +191,6 @@ export function LivePreview({ compact = false }) {
       {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-[16px] border border-line bg-surface p-3">
         <div className="flex flex-wrap items-center gap-2">
-          <div role="group" aria-label="Preview theme" className="inline-flex rounded-chip border border-line bg-surface-2 p-0.5">
-            {['light', 'dark'].map((m) => (
-              <button
-                key={m}
-                type="button"
-                aria-pressed={previewMode === m}
-                onClick={() => setPreviewMode(m)}
-                className={`min-h-9 rounded-chip px-3 text-xs font-medium capitalize focus-ring ${
-                  previewMode === m ? 'bg-ink text-bg' : 'text-ink-muted'
-                }`}
-              >
-                {m}
-              </button>
-            ))}
-          </div>
-
           <div role="group" aria-label="Preview width" className="inline-flex rounded-chip border border-line bg-surface-2 p-0.5">
             {WIDTHS.map(([k, label]) => (
               <button

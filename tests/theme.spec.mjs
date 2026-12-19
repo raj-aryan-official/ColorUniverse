@@ -3,77 +3,32 @@ import { expect, test } from '@playwright/test';
 
 const ROUTES = ['/', '/colors', '/packs', '/studio?p=2F45D9', '/saved'];
 
-test.describe('Part 4 Light & Dark Mode Design Audit', () => {
-  test('applies exact Light & Dark CSS tokens, theme-color meta, and favicon variant', async ({
-    page,
-  }) => {
-    await page.goto('/');
-    const lightTokens = await page.evaluate(() => {
-      const cs = getComputedStyle(document.documentElement);
-      return {
-        bg: cs.getPropertyValue('--bg').trim().toUpperCase(),
-        surface1: cs.getPropertyValue('--surface-1').trim().toUpperCase(),
-        ink: cs.getPropertyValue('--ink').trim().toUpperCase(),
-        accent: cs.getPropertyValue('--accent').trim().toUpperCase(),
-        meta: document.querySelector('meta[name="theme-color"]')?.getAttribute('content')?.toUpperCase(),
-        icon: document.querySelector('link[rel="icon"]')?.getAttribute('href'),
-      };
-    });
-    expect(lightTokens).toEqual({
-      bg: '#F6F4EE',
-      surface1: '#FFFFFF',
-      ink: '#14130F',
-      accent: '#2F45D9',
-      meta: '#F6F4EE',
-      icon: '/favicon.svg',
-    });
+test('light-only UI ignores saved and OS dark preferences across routes', async ({page})=>{
+  test.setTimeout(60000);
+  await page.emulateMedia({colorScheme:'dark'});
+  await page.addInitScript(()=>localStorage.setItem('cu3d-theme','dark'));
+  for (const route of [...ROUTES,'/tools']) {
+    await page.goto(route);
+    await expect(page.locator('.cu-nav-skin path')).toHaveAttribute('d',/^M/);
+    await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+    await expect(page.locator('html')).not.toHaveClass(/dark/);
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content','#F6F4EE');
+    await expect(page.getByRole('switch',{name:/dark mode/i})).toHaveCount(0);
+    await expect(page.getByLabel('Preview theme')).toHaveCount(0);
+  }
+});
 
-    await page.getByRole('switch', { name: 'Dark mode' }).click();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    const darkTokens = await page.evaluate(() => {
-      const cs = getComputedStyle(document.documentElement);
-      return {
-        theme: document.documentElement.dataset.theme,
-        bg: cs.getPropertyValue('--bg').trim().toUpperCase(),
-        surface1: cs.getPropertyValue('--surface-1').trim().toUpperCase(),
-        ink: cs.getPropertyValue('--ink').trim().toUpperCase(),
-        accent: cs.getPropertyValue('--accent').trim().toUpperCase(),
-        meta: document.querySelector('meta[name="theme-color"]')?.getAttribute('content')?.toUpperCase(),
-        icon: document.querySelector('link[rel="icon"]')?.getAttribute('href'),
-      };
-    });
-    expect(darkTokens).toEqual({
-      theme: 'dark',
-      bg: '#0B0B0F',
-      surface1: '#14141A',
-      ink: '#EDEAE2',
-      accent: '#8C9BFF',
-      meta: '#0B0B0F',
-      icon: '/favicon.svg',
-    });
-  });
-
-  test('passes color-contrast in Light and Dark mode at 390px and 1440px', async ({ page }) => {
-    test.setTimeout(90000);
-    for (const width of [390, 1440]) {
-      await page.setViewportSize({ width, height: 844 });
-      for (const dark of [false, true]) {
-        await page.goto('/');
-        if (dark) {
-          const sw = page.getByRole('switch', { name: 'Dark mode' });
-          if ((await sw.getAttribute('aria-checked')) !== 'true') await sw.click();
-        }
-        for (const route of ROUTES) {
-          await page.goto(route);
-          await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-          await page.waitForTimeout(120);
-          const res = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
-          expect(
-            res.violations,
-            `Contrast violation on ${route} (${width}px, dark=${dark}): ${JSON.stringify(res.violations)}`,
-          ).toEqual([]);
-        }
-      }
+test('passes color-contrast in light mode at 390px and 1440px', async ({page}) => {
+  test.setTimeout(90000);
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({width, height:844});
+    for (const route of ROUTES) {
+      await page.goto(route);
+      await expect(page.getByRole('heading', {level:1})).toBeVisible();
+      await page.evaluate(()=>document.fonts.ready);
+      await page.waitForTimeout(600);
+      const res = await new AxeBuilder({page}).withRules(['color-contrast']).analyze();
+      expect.soft(res.violations, `Contrast violation on ${route} (${width}px)`).toEqual([]);
     }
-  });
+  }
 });
