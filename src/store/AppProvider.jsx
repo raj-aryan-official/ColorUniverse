@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { flushSync } from 'react-dom';
 import { formatColor, normalizeHex } from '../lib/color';
@@ -76,7 +76,7 @@ export function AppProvider({ children }) {
     if (typeof document !== 'undefined') document.documentElement.dataset.density = d;
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     applyThemeDom(theme);
     applyAccentDom(sitePrimary, applySiteAccent, theme);
   }, [theme, sitePrimary, applySiteAccent]);
@@ -106,37 +106,35 @@ export function AppProvider({ children }) {
     setApplySiteAccentState(Boolean(enabled));
   }, []);
 
-  const toggleTheme = useCallback(
-    (event) => {
-      const nextMode = theme === 'dark' ? 'light' : 'dark';
-      writeStorage(THEME_KEY, nextMode);
-      const canTransition =
-        typeof document !== 'undefined' && typeof document.startViewTransition === 'function' && !reduceMotion;
-      if (!canTransition) {
-        setThemeState(nextMode);
-        return;
-      }
-      const rect = event?.currentTarget?.getBoundingClientRect?.();
-      const x = rect ? rect.left + rect.width / 2 : window.innerWidth - 48;
-      const y = rect ? rect.top + rect.height / 2 : 32;
-      const maxRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-      const transition = document.startViewTransition(() => {
-        flushSync(() => {
-          applyThemeDom(nextMode);
-          setThemeState(nextMode);
-        });
-      });
-      transition.ready
-        .then(() => {
-          document.documentElement.animate(
-            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxRadius}px at ${x}px ${y}px)`] },
-            { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)', pseudoElement: '::view-transition-new(root)' },
-          );
-        })
-        .catch(() => {});
-    },
-    [reduceMotion, theme],
-  );
+  const reveal = useRef(null);
+  const toggleTheme = useCallback((event) => {
+    if (reveal.current) return;
+    const next = theme === 'dark' ? 'light' : 'dark';
+    const root = document.documentElement;
+    const apply = () => {
+      writeStorage(THEME_KEY, next);
+      flushSync(() => setThemeState(next));
+    };
+    if (reduceMotion || !document.startViewTransition) {
+      apply();
+      return;
+    }
+    const rect = event?.currentTarget?.getBoundingClientRect?.();
+    const x = rect ? rect.left + rect.width/2 : window.innerWidth - 48;
+    const y = rect ? rect.top + rect.height/2 : 32;
+    root.style.setProperty('--switch-x', x+'px');
+    root.style.setProperty('--switch-y', y+'px');
+    // Freeze old color transitions before either snapshot is captured.
+    root.classList.add('cu-switching');
+    const transition = document.startViewTransition(apply);
+    reveal.current = transition;
+    transition.ready.catch(() => {}); // Hidden tabs can skip the snapshot.
+    const clear = () => {
+      root.classList.remove('cu-switching');
+      reveal.current = null;
+    };
+    transition.finished.then(clear, clear);
+  }, [reduceMotion, theme]);
 
   const showToast = useCallback((payload, durationMs = 1800) => {
     clearTimeout(toastTimerRef.current);
@@ -201,7 +199,7 @@ export function AppProvider({ children }) {
 
   const siteColor = useMemo(() => deriveSiteState(sitePrimary, siteSource), [sitePrimary, siteSource]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const tokens = computeSiteTokens(sitePrimary, theme);
     const root = document.documentElement.style;
     root.setProperty('--p', tokens.primary);

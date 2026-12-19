@@ -4,6 +4,10 @@ import path from 'node:path';
 
 const ALLOWED_FONTS = new Set([
   'Bagel Fat One',
+  'Nunito Variable',
+  'var(--round-type)',
+  'var(--reading-type)',
+  'system-ui',
   'Fraunces Variable',
   'Fraunces Fallback',
   'Instrument Sans Variable',

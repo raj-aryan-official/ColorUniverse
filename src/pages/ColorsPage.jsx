@@ -1,29 +1,23 @@
 import { useMemo } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { byFamily, FAMILY_GROUPS } from '../lib/familyOrder';
 import familiesData from '../data/familiesCatalog';
 import { anchoredScale, readableOn } from '../lib/color';
 import { familyTransitionName, navigateWithViewTransition } from '../lib/viewTransitions';
 import { prefetchRoute } from '../lib/routePrefetch';
-import { TiltCard } from '../components/MotionPrimitives';
 import { useAppStore } from '../store/useAppStore';
 import { setAmbientDom } from '../store/themePersistence';
 
-const GROUPS = [
-  'All',
-  'Reds',
-  'Oranges',
-  'Yellows',
-  'Greens',
-  'Teals',
-  'Blues',
-  'Violets',
-  'Pinks',
-  'Browns',
-  'Neutrals',
-];
+const GROUPS = ['All', ...FAMILY_GROUPS];
 
-const STRIP_INDEXES = [0, 2, 5, 7, 9];
+const stripCache = new Map();
+function stripFor(hex) {
+  if (!stripCache.has(hex)) {
+    const scale = anchoredScale(hex);
+    stripCache.set(hex, [scale[0].hex, scale[2].hex, hex, scale[7].hex, scale[9].hex]);
+  }
+  return stripCache.get(hex);
+}
 
 export default function ColorsPage() {
   const navigate = useNavigate();
@@ -31,7 +25,7 @@ export default function ColorsPage() {
   const { reduceMotion, compareList, toggleCompareColor } = useAppStore();
   const query = searchParams.get('q') ?? '';
   const group = searchParams.get('group') ?? 'All';
-  const sortBy = searchParams.get('sort') ?? 'hue';
+  const sortBy = searchParams.get('sort') ?? 'family';
 
   const updateParam = (key, val, fallback) => {
     const next = new URLSearchParams(searchParams);
@@ -64,12 +58,13 @@ export default function ColorsPage() {
     return [...list].sort((a, b) => {
       if (sortBy === 'name') return a.name.localeCompare(b.name);
       if (sortBy === 'lightness') return b.oklch.l - a.oklch.l;
-      return a.oklch.h - b.oklch.h;
+      if (sortBy === 'hue') return a.oklch.h - b.oklch.h;
+      return byFamily(a,b);
     });
   }, [group, query, sortBy]);
 
   return (
-    <div className="mx-auto w-full max-w-[1360px] space-y-8 px-4 py-10 sm:px-6 lg:px-8">
+    <div className="cu-library mx-auto w-full max-w-[1360px] space-y-8 px-4 py-10 sm:px-6 lg:px-8">
       <header className="flex flex-col gap-4 border-b border-line pb-6 md:flex-row md:items-end md:justify-between">
         <div className="space-y-1.5">
           <h1 className="font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
@@ -94,10 +89,11 @@ export default function ColorsPage() {
             <span>Sort</span>
             <select
               value={sortBy}
-              onChange={(e) => updateParam('sort', e.target.value, 'hue')}
+              onChange={(e) => updateParam('sort', e.target.value, 'family')}
               aria-label="Sort families"
               className="bg-transparent text-sm font-medium text-ink focus:outline-none"
             >
+              <option value="family">Family & shade</option>
               <option value="hue">Hue</option>
               <option value="lightness">Lightness</option>
               <option value="name">Name</option>
@@ -143,23 +139,15 @@ export default function ColorsPage() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          <AnimatePresence mode="popLayout">
-            {filtered.map((fam) => {
-              const scale = anchoredScale(fam.hex);
-              const strip = STRIP_INDEXES.map((i) => scale[i].hex);
+        <div key={group + sortBy} className="cu-family-grid grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {filtered.map((fam) => {
+              const strip = stripFor(fam.hex);
               const textInk = readableOn(fam.hex);
+              const comparing = compareList.some(c => c.hex === fam.hex);
+              const full = !comparing && compareList.length >= 4;
               return (
-                <motion.div
-                  key={fam.slug}
-                  layout={!reduceMotion}
-                  initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={reduceMotion ? undefined : { opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}
-                >
-                  <TiltCard className="group relative rounded-card">
-                    <div
+                <div key={fam.slug}>
+                  <div className="group relative rounded-card"
                       onMouseEnter={() => setAmbientDom(fam.hex)}
                       onMouseLeave={() => setAmbientDom(null)}
                       onFocus={() => setAmbientDom(fam.hex)}
@@ -168,29 +156,32 @@ export default function ColorsPage() {
                     <button
                       type="button"
                       onClick={() => toggleCompareColor({ hex: fam.hex, name: fam.name })}
-                      aria-pressed={compareList.some((c) => c.hex === fam.hex)}
+                      aria-pressed={comparing}
+                      disabled={full}
+                      title={full ? "Remove a color to compare another" : undefined}
                       aria-label={`Compare ${fam.name}`}
                       className={`absolute right-2.5 top-2.5 z-10 rounded-chip border border-line px-2 py-0.5 font-mono text-xs font-semibold transition-opacity focus-ring ${
-                        compareList.some((c) => c.hex === fam.hex)
+                        comparing
                           ? 'bg-ink text-bg opacity-100'
                           : 'bg-surface/95 text-ink opacity-0 group-focus-within:opacity-100 group-hover:opacity-100'
                       }`}
                     >
-                      {compareList.some((c) => c.hex === fam.hex) ? 'Comparing' : '+ Compare'}
+                      {comparing ? 'Comparing' : full ? '4 max' : '+ Compare'}
                     </button>
                     <Link
                       to={`/colors/${fam.slug}`}
                       onMouseEnter={() => prefetchRoute(`/colors/${fam.slug}`)}
                       onFocus={() => prefetchRoute(`/colors/${fam.slug}`)}
                       onClick={(e) => {
+                        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
                         e.preventDefault();
                         e.currentTarget.style.viewTransitionName = familyTransitionName(fam.slug);
                         navigateWithViewTransition(navigate, `/colors/${fam.slug}`, reduceMotion);
                       }}
                       className="flex flex-col justify-between overflow-hidden rounded-card border border-line transition-shadow hover:shadow-md focus-ring"
                       style={{
-                        backgroundColor: fam.hex,
-                        color: textInk,
+                        '--card-color': fam.hex,
+                        '--eye-color': textInk,
                       }}
                     >
                       <div className="j-card-info space-y-1 p-5 pb-10">
@@ -208,12 +199,10 @@ export default function ColorsPage() {
                         ))}
                       </div>
                     </Link>
-                    </div>
-                  </TiltCard>
-                </motion.div>
+                  </div>
+                </div>
               );
-            })}
-          </AnimatePresence>
+          })}
         </div>
       )}
     </div>

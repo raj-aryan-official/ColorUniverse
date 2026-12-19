@@ -1,16 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { byFamily, FAMILY_GROUPS } from '../../lib/familyOrder';
 import familiesCatalog from '../../data/familiesCatalog';
-import { anchoredScale, hexToOklch, readableOn } from '../../lib/color';
+import { anchoredScale, readableOn } from '../../lib/color';
 import { useAppStore } from '../../store/useAppStore';
 
-const GROUPS = ['Reds', 'Oranges', 'Yellows', 'Greens', 'Teals', 'Blues', 'Violets', 'Pinks', 'Browns', 'Neutrals'];
-const catalog = familiesCatalog.families.map(f => ({ ...f, ok: hexToOklch(f.hex) }));
-const ordered = [...catalog].sort((a,b) =>
-  Number(a.group === 'Neutrals') - Number(b.group === 'Neutrals') || (a.ok.h || 0) - (b.ok.h || 0));
+const catalog = familiesCatalog.families;
+const ordered = [...catalog].sort(byFamily);
 const groups = { All: ordered };
-for (const group of GROUPS) groups[group] = ordered.filter(f => f.group === group);
-const saturated = catalog.reduce((best, f) => f.ok.c > best.ok.c ? f : best);
+for (const group of FAMILY_GROUPS) groups[group] = ordered.filter(f => f.group === group);
+const saturated = catalog.reduce((best, f) => f.oklch.c > best.oklch.c ? f : best);
 const clamp = (x,n) => Math.max(0, Math.min(n-1, x));
 
 export function SpectrumBarV10() {
@@ -64,7 +63,7 @@ export function SpectrumBarV10() {
     <section aria-label="Spectrum colors" className="cu-spectrum mx-auto w-full max-w-[1280px] px-4 lg:px-6">
       <div className="space-y-1">
         <h2 className="font-display text-[clamp(1.9rem,3.6vw,3rem)] font-medium text-ink">Every color, in order</h2>
-        <p className="text-base text-ink-muted">{ordered.length} families sorted by hue. Hover or tap a stripe.</p>
+        <p className="text-base text-ink-muted">{ordered.length} families grouped by color, from light to dark. Hover or tap a stripe.</p>
       </div>
       <div role="group" aria-label="Spectrum groups" className="cu-filters">
         {Object.keys(groups).map(g => (

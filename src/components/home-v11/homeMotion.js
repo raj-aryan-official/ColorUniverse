@@ -1,27 +1,9 @@
-// Coordinates the header, title and lazy sections without changing their scroll positions.
+// Coordinates the title and lazy sections without changing their scroll positions.
 export function mountHomeMotion(home) {
   const events = new AbortController();
   const {signal} = events;
-  const header = home.closest('.j-universe').querySelector('header');
-  const nav = header.querySelector('nav');
   const spring = 'linear(0, .31 8%, .89 18%, 1.16 28%, 1.02 44%, .97 55%, 1.005 78%, 1)';
-  function highlight(e) {
-    const link = e.target.closest('a');
-    if (!link) return;
-    const a = link.offsetLeft;
-    const forward = a > Number.parseFloat(nav.style.getPropertyValue('--a') || 0);
-    nav.style.setProperty('--a', a+'px');
-    nav.style.setProperty('--b', (nav.clientWidth-a-link.offsetWidth)+'px');
-    nav.classList.toggle('j-forward',forward);
-    nav.classList.add('j-highlight');
-  }
-  const hide = () => nav.classList.remove('j-highlight');
-  nav.addEventListener('pointerover',highlight,{signal});
-  nav.addEventListener('focusin',highlight,{signal});
-  nav.addEventListener('pointerleave',hide,{signal});
-  nav.addEventListener('focusout',hide,{signal});
-
-  for (const surface of [header, ...home.querySelectorAll('.j-actions a')]) {
+  for (const surface of home.querySelectorAll('.j-actions a')) {
     let wobble;
     surface.addEventListener('pointermove',e=>{
       const rect = surface.getBoundingClientRect();
@@ -116,8 +98,5 @@ export function mountHomeMotion(home) {
     size.disconnect();
     lazy.disconnect();
     observer.disconnect();
-    nav.classList.remove('j-forward','j-highlight');
-    nav.style.removeProperty('--a');
-    nav.style.removeProperty('--b');
   };
 }

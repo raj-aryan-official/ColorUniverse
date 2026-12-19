@@ -2,7 +2,8 @@ import { test, expect } from '@playwright/test';
 
 test('spectrum covers the catalog, keeps stable bounds and supports keyboard and color selection', async ({page}) => {
   await page.goto('/?p=E8A7E2');
-  await page.evaluate(()=>document.querySelectorAll(".j-stop")[3].scrollIntoView());
+  await expect(page.locator('.cu-nav-skin path')).toHaveAttribute('d', /^M/);
+  await page.locator('.j-stop').nth(3).evaluate(el=>el.scrollIntoView({block:'center'}));
   const bar = page.getByRole('slider',{name:'Color spectrum stripes'});
   await bar.scrollIntoViewIfNeeded();
   await expect(bar).toHaveAttribute('aria-valuemax','634');
@@ -35,8 +36,9 @@ test('mobile menu is centered and touch previews a stripe without leaving the ho
   const links=page.locator('#mobile-navigation a');
   await expect(links).toHaveCount(4);
   for(const link of await links.all()) await expect(link).toHaveCSS('justify-content','center');
-  await page.getByRole('button',{name:'Open menu'}).tap();
-  await page.evaluate(()=>document.querySelectorAll(".j-stop")[3].scrollIntoView());
+  await page.getByRole('button',{name:'Close menu'}).tap();
+  await expect(page.locator('.cu-nav-skin path')).toHaveAttribute('d', /^M/);
+  await page.locator('.j-stop').nth(3).evaluate(el=>el.scrollIntoView({block:'center'}));
   const bar = page.getByRole('slider',{name:'Color spectrum stripes'});
   await bar.scrollIntoViewIfNeeded();
   await bar.tap({position:{x:42,y:70}});

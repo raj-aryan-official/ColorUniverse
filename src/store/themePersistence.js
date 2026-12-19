@@ -58,8 +58,9 @@ export function applyThemeDom(mode) {
   root.classList.toggle('dark', isDark);
   root.dataset.theme = mode;
   root.style.colorScheme = mode;
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', isDark ? '#0B0B0F' : '#F6F4EE');
+  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+    meta.setAttribute('content', isDark ? '#0B0B0F' : '#F6F4EE');
+  }
 }
 
 export function setAmbientDom(hex) {

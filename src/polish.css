@@ -110,3 +110,38 @@
 @keyframes cu-fade{from{opacity:0}to{opacity:1}}
 @keyframes cu-land{from{opacity:0;translate:0 14px;scale:.985}to{opacity:1;translate:0 0;scale:1}}
 @keyframes cu-bloom{from{opacity:.35;scale:1 .82}to{opacity:1;scale:1}}
+
+@font-face {
+  font-family:'Nunito Variable';
+  font-weight:200 1000;
+  font-display:swap;
+  src:url('/fonts/nunito-latin-wght-normal.woff2') format('woff2');
+}
+:root {
+  --round-type:'Bagel Fat One','Nunito Variable',system-ui,sans-serif;
+  --reading-type:'Nunito Variable',system-ui,sans-serif;
+}
+body,.j-universe,.j-universe .font-sans,
+.j-universe :is(p,li,label,input,select,textarea,small,td,dd):not(.font-mono){
+  font-family:var(--reading-type);
+  font-variation-settings:normal;
+}
+.j-universe :is(h1,h2,h3,h4,h5,h6,.font-display,summary,legend),
+.j-universe>header nav a,.j-universe>header button,
+.j-universe :is(nav a,footer a,button:not(.font-mono),a.rounded-chip,a.rounded-control,[role=tab]),
+.j-universe :is(button,nav a,a.rounded-chip) .font-sans {
+  font-family:var(--round-type);
+  font-weight:400;
+  font-variation-settings:normal;
+  font-synthesis:none;
+  letter-spacing:normal;
+}
+.j-universe :is(pre,code,kbd,.font-mono,.j-hex){font-family:'JetBrains Mono Variable',monospace}
+.j-universe .j-utility button,.j-universe .cu-filters button{font-family:var(--round-type)}
+.j-universe .cu-readout button,.j-universe .j-actions a span{font-family:system-ui,sans-serif}
+.j-universe .cu-filters button{font-size:14px;line-height:1.2}
+.j-universe>header nav[aria-label="Primary navigation"] a{font-size:clamp(15px,1.25vw,18px)}
+.j-universe>header button.cu-mobile-trigger{font-size:15px}
+.j-universe .j-title h1{font-family:var(--round-type)}
+@media(max-width:830px){.j-universe>header nav[aria-label="Primary navigation"] a{font-size:14px}}
+@media(max-width:640px){.j-universe .cu-filters button{font-size:13px}}

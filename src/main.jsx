@@ -6,6 +6,7 @@ import '@fontsource-variable/jetbrains-mono';
 import './index.css';
 import './jelly.css';
 import './polish.css';
+import './interactions.css';
 import App from './App.jsx';
 
 const rootEl = document.getElementById('root');

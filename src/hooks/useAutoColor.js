@@ -3,8 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { drawAutoFamily } from '../lib/shuffleBag';
 import { useAppStore } from '../store/useAppStore';
 
-export const AUTO_MS = 30000;
-const PAUSE_MS = 60000;
+export const AUTO_MS = 45000;
 const AUTO_PREF_KEY = 'cu-auto-color';
 
 function getAutoIntervalMs() {
@@ -30,7 +29,7 @@ export function useAutoColor({ heroRef, bandRef, isDraggingRef }) {
     return !reduceMotion;
   });
 
-  const [pausedUntil, setPausedUntil] = useState(0);
+  const [rotation, setRotation] = useState(0);
   const [cycleKey, setCycleKey] = useState(0);
   const [tabHidden, setTabHidden] = useState(() => (typeof document !== 'undefined' ? document.hidden : false));
   const [sectionVisible, setSectionVisible] = useState(true);
@@ -41,12 +40,11 @@ export function useAutoColor({ heroRef, bandRef, isDraggingRef }) {
 
   const autoMs = getAutoIntervalMs();
   const isHome = pathname === '/';
-  const isPaused = Date.now() < pausedUntil;
+
 
   const setAutoEnabled = useCallback((next) => {
     const val = typeof next === 'function' ? next(autoEnabled) : Boolean(next);
     setAutoEnabledState(val);
-    setPausedUntil(0);
     setCycleKey((k) => k + 1);
     try {
       localStorage.setItem(AUTO_PREF_KEY, val ? '1' : '0');
@@ -56,7 +54,7 @@ export function useAutoColor({ heroRef, bandRef, isDraggingRef }) {
   }, [autoEnabled]);
 
   const notifyInteraction = useCallback(() => {
-    setPausedUntil(Date.now() + PAUSE_MS);
+    // Restart one full interval after a manual action.
     setCycleKey((k) => k + 1);
   }, []);
 
@@ -109,24 +107,9 @@ export function useAutoColor({ heroRef, bandRef, isDraggingRef }) {
     return () => io.disconnect();
   }, [isHome, heroRef, bandRef]);
 
-  // Resume timer automatically when pause expires
-  useEffect(() => {
-    if (!pausedUntil) return undefined;
-    const remaining = pausedUntil - Date.now();
-    if (remaining <= 0) {
-      setPausedUntil(0);
-      return undefined;
-    }
-    const id = setTimeout(() => {
-      setPausedUntil(0);
-      setCycleKey((k) => k + 1);
-    }, remaining);
-    return () => clearTimeout(id);
-  }, [pausedUntil]);
-
   // Single setTimeout chain for Auto color rotation
   useEffect(() => {
-    if (!autoEnabled || !isHome || tabHidden || !sectionVisible || inputFocused || isPaused) {
+    if (!autoEnabled || !isHome || tabHidden || !sectionVisible || inputFocused) {
       return undefined;
     }
     const id = setTimeout(() => {
@@ -136,18 +119,19 @@ export function useAutoColor({ heroRef, bandRef, isDraggingRef }) {
       }
       const next = drawAutoFamily(primaryRef.current);
       if (next) {
+        setRotation(r => r + 1);
         setSitePrimary(next.hex, 'auto');
         setCycleKey((k) => k + 1);
       }
     }, autoMs);
     return () => clearTimeout(id);
-  }, [autoEnabled, isHome, tabHidden, sectionVisible, inputFocused, isPaused, autoMs, cycleKey, isDraggingRef, setSitePrimary]);
+  }, [autoEnabled, isHome, tabHidden, sectionVisible, inputFocused, autoMs, cycleKey, isDraggingRef, setSitePrimary]);
 
   return {
     autoEnabled,
     setAutoEnabled,
-    isPaused,
-    isRunning: autoEnabled && isHome && !tabHidden && sectionVisible && !inputFocused && !isPaused,
+    rotation,
+    isRunning: autoEnabled && isHome && !tabHidden && sectionVisible && !inputFocused,
     notifyInteraction,
     autoMs,
     cycleKey,

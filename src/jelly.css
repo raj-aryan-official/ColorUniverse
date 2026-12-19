@@ -39,11 +39,11 @@
   box-shadow:var(--rim),0 8px 30px #3613490c;
   transition:background-color .55s;
 }
-.j-universe > header > div:first-child{height:60px;padding:0 13px 0 22px;display:flex;gap:12px}
+.j-universe > header > div:first-of-type{height:60px;padding:0 13px 0 22px;display:flex;gap:12px}
 .j-universe > header nav[aria-label="Primary navigation"]{gap:0}
 .j-universe > header nav a{color:var(--juice);font-weight:700;font-size:16px;text-decoration:none;border-radius:30px;padding:10px 18px;transition:background .3s,transform .45s var(--squish)}
 .j-universe > header nav a:is(:hover,[aria-current]) {background:var(--sky);transform:scale(1.05,.98)}
-.j-universe > header button[data-testid],.j-universe > header button[aria-label="Open menu"]{border-radius:30px;background:var(--juice);color:var(--frost);border:none;box-shadow:inset 0 3px 4px #fff3}
+.j-universe > header button[data-testid],.j-universe > header button.cu-mobile-trigger{border-radius:30px;background:var(--juice);color:var(--frost);border:none;box-shadow:inset 0 3px 4px #fff3}
 .j-universe .cu-logo .font-display,.j-universe :is(h1,h2).font-display,.j-title h1,.j-actions a,.j-letters {
   font-family:'Bagel Fat One',system-ui,sans-serif;
   font-weight:400;
@@ -123,7 +123,7 @@ a:hover .j-gem{transform:translateY(-7px) rotate(12deg) scale(1.1,.94)}
 }
 @media(max-width:830px){
   .j-universe > header{width:calc(100% - 20px);margin-top:10px;top:8px}
-  .j-universe > header > div:first-child{padding:0 8px 0 14px;height:54px;gap:5px}
+  .j-universe > header > div:first-of-type{padding:0 8px 0 14px;height:54px;gap:5px}
   .j-universe > header nav a{padding-inline:7px}
   .j-stage{min-height:calc(100svh - 68px);padding:24px 12px 18px}
   .j-title h1{font-size:clamp(38px,7.6vw,56px)}
@@ -133,8 +133,8 @@ a:hover .j-gem{transform:translateY(-7px) rotate(12deg) scale(1.1,.94)}
   .j-universe > header > div.fixed{top:70px}
   .j-universe .cu-logo .font-display{font-size:clamp(15px,4.25vw,20px)}
   .j-universe .cu-logo{gap:4px}
-  .j-universe > header > div:first-child>div{gap:5px}
-  .j-universe > header button[aria-label="Open menu"]{padding:0 10px}
+  .j-universe > header > div:first-of-type>div{gap:5px}
+  .j-universe > header button.cu-mobile-trigger{padding:0 10px}
   .j-title h1{font-size:clamp(34px,9vw,54px)}
   .j-title p{font-size:16px;max-width:40ch;margin-top:10px}
   .j-sky{min-height:222px}
@@ -161,7 +161,7 @@ a:hover .j-gem{transform:translateY(-7px) rotate(12deg) scale(1.1,.94)}
 .j-bean i{position:absolute;width:15%;height:9%;left:43%;top:59%;border:solid #260e28;border-width:0 0 2px;border-radius:50%}
 .j-baby:nth-child(3n) .j-bean{border-radius:60% 60% 45% 45% / 78% 78% 30% 30%;aspect-ratio:.96}
 .j-baby:nth-child(3n+2) .j-bean{border-radius:50%;aspect-ratio:1}
-.j-baby[aria-pressed=true] .j-bean{outline:2px solid var(--juice);outline-offset:3px}
+.j-baby[aria-pressed=true] .j-bean{translate:0 -5px}
 .j-tip{pointer-events:none;position:absolute;bottom:110%;white-space:nowrap;background:var(--juice);color:var(--frost);padding:5px 12px;font-size:13px;font-weight:700;border-radius:30px;opacity:0;transform:scale(.65);transition:.28s var(--squish);z-index:3}
 .j-baby:is(:hover,:focus-visible) .j-tip{opacity:1;transform:scale(1) translateY(-9px)}
 .j-baby:first-child .j-tip{left:0}
@@ -201,13 +201,13 @@ a:hover .j-gem{transform:translateY(-7px) rotate(12deg) scale(1.1,.94)}
   .j-sky{min-height:190px}
 }
 @media(prefers-reduced-motion:no-preference){
-  .j-universe:has(.j-home)>header{animation:j-stretch .95s both}
+  .j-universe>header{animation:j-stretch .95s both}
   .j-letter{animation:j-glyph .82s calc(90ms + var(--delay)) both}
   .j-title p,.j-actions,.j-utility,.j-custom{animation:j-arrive .7s .36s both var(--squish)}
   .j-custom{animation-delay:0s;transform-origin:bottom left}
   .j-letters{animation:j-replace .74s both}
   .j-baby{animation:j-rise .76s calc(.32s + var(--i)*48ms) both}
-  .j-baby .j-bean{animation:j-bob 2s calc(var(--i)*-.38s) ease-in-out infinite;transition:scale .48s var(--squish),translate .48s var(--squish)}
+  .j-baby .j-bean{animation:j-bob 2s calc(var(--i)*-.38s) ease-in-out infinite;transition:scale .48s var(--squish),translate .48s var(--squish),background-color .65s ease-in-out}
   .j-baby:is(:hover,:focus-visible) .j-bean{scale:1.17 1.16;translate:0 -9px}
   .j-baby:active .j-bean{scale:1.24 .64;translate:0 2px}
 }
@@ -226,14 +226,14 @@ a:hover .j-gem{transform:translateY(-7px) rotate(12deg) scale(1.1,.94)}
 .j-stop:nth-of-type(6n+5) .j-bean{border-radius:65% 35% 54% 46% / 60% 52% 48% 40%}
 @media(prefers-reduced-motion:no-preference){
   .j-stop .j-bean{animation:j-rise .8s both,j-bob 2.2s .85s ease-in-out infinite}
-  .j-universe:has(.j-home)>header nav[aria-label="Primary navigation"]{position:relative;isolation:isolate}
-  .j-universe:has(.j-home)>header nav[aria-label="Primary navigation"] a:hover{background:transparent}
-  .j-universe:has(.j-home)>header nav[aria-label="Primary navigation"]:before{
+  .j-universe>header nav[aria-label="Primary navigation"]{position:relative;isolation:isolate}
+  .j-universe>header nav[aria-label="Primary navigation"] a:is(:hover,[aria-current]){background:transparent}
+  .j-universe>header nav[aria-label="Primary navigation"]:before{
     content:"";position:absolute;inset:2px var(--b,50%) 2px var(--a,50%);background:var(--sky);border-radius:50px;opacity:0;z-index:-1;
     transition:left .26s ease-out,right .66s var(--squish),opacity .16s;pointer-events:none
   }
-  .j-universe:has(.j-home)>header nav.j-highlight[aria-label="Primary navigation"]:before{opacity:1}
-  .j-universe:has(.j-home)>header nav.j-forward[aria-label="Primary navigation"]:before{transition:left .66s var(--squish),right .26s ease-out,opacity .16s}
+  .j-universe>header nav.j-highlight[aria-label="Primary navigation"]:before{opacity:1}
+  .j-universe>header nav.j-forward[aria-label="Primary navigation"]:before{transition:left .66s var(--squish),right .26s ease-out,opacity .16s}
 }
 @keyframes j-glyph{
   0%{opacity:0;transform:scale(1.2,.12)}
@@ -263,11 +263,38 @@ a:hover .j-gem{transform:translateY(-7px) rotate(12deg) scale(1.1,.94)}
 @media(max-width:699px){.j-caption{gap:5px;padding-right:24px;overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:no-preference){
   .j-actions a{position:relative}
-  .j-actions a:before,.j-universe:has(.j-home)>header:before{content:"";position:absolute;pointer-events:none;top:2px;left:9%;right:9%;height:4px;border-radius:50%;opacity:0;background:radial-gradient(ellipse 45px 3px at var(--shine,50%) 50%,#fffd,transparent);transition:opacity .35s}
-  .j-actions a:hover:before,.j-universe:has(.j-home)>header:hover:before{opacity:1}
+  .j-actions a:before{content:"";position:absolute;pointer-events:none;top:2px;left:9%;right:9%;height:4px;border-radius:50%;opacity:0;background:radial-gradient(ellipse 45px 3px at var(--shine,50%) 50%,#fffd,transparent);transition:opacity .35s}
+  .j-actions a:hover:before{opacity:1}
 }
 .j-tip{max-width:150px;white-space:normal;width:max-content;line-height:1.18}
 @media(max-width:699px){
   .j-baby:nth-child(2) .j-tip{left:0}
   .j-baby:nth-last-child(2) .j-tip{right:0}
 }
+
+/* Shared liquid navigation */
+.j-universe>header {
+  --nav-top:color-mix(in oklab,var(--frost),white 62%);
+  --nav-bottom:color-mix(in oklab,var(--frost),var(--jam) 13%);
+  background:transparent;border-color:transparent;box-shadow:none;isolation:isolate;
+}
+.dark .j-universe>header{--nav-top:color-mix(in oklab,var(--frost),white 14%)}
+.cu-nav-skin{position:absolute;inset:0;overflow:visible;pointer-events:none;z-index:-1;filter:drop-shadow(0 5px 8px #23082715)}
+.cu-nav-skin stop{transition:stop-color .55s}
+.cu-nav-skin ellipse{opacity:.48;transition:opacity .32s}
+header:hover>.cu-nav-skin ellipse{opacity:.88}
+.j-universe>header nav[aria-label="Primary navigation"]:before{
+  box-shadow:inset 0 2px 4px #fff6,inset 0 -2px 4px #0001;
+  background:color-mix(in oklab,var(--jam) 30%,var(--frost))
+}
+.j-universe>header nav[aria-label="Primary navigation"] a{position:relative}
+@media(prefers-reduced-motion:no-preference){
+  .j-universe>header>div:first-of-type{animation:nav-content .34s .25s backwards ease-out}
+  .j-universe>header nav[aria-label="Primary navigation"]:before{transition:left .28s ease-out,right .7s .04s var(--squish),opacity .2s}
+  .j-universe>header nav.j-forward[aria-label="Primary navigation"]:before{transition:left .7s .04s var(--squish),right .28s ease-out,opacity .2s}
+  .j-universe>header nav a:active{transform:scale(1.12,.84)}
+  .j-universe>header #mobile-navigation a:active{animation:nav-tap .46s var(--squish)}
+  .j-baby .j-bean{transition-delay:0s,0s,calc(var(--i)*32ms)}
+}
+@keyframes nav-content{from{opacity:0;transform:scaleX(.86)}to{opacity:1;transform:none}}
+@keyframes nav-tap{50%{transform:scale(1.04,.8)}}
