@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 
-const SCRATCH = '/Users/rajaryan/.gemini/antigravity/brain/6243de26-5b44-40b0-a84d-6be32a064041/scratch';
+const screenshotPath = name => test.info().outputPath(name);
 
 test.describe('v16: LivePreview across 5 screens, Editor, Inspect, Share URL & Mobile Sheet', () => {
-  test('5 screens render in light and dark with >=12px text and no clipped headings', async ({ page }) => {
+  test('5 screens render under both OS preferences with >=12px text and no clipped headings', async ({ page }) => {
     test.setTimeout(60000);
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/studio?p=2F45D9');
@@ -12,10 +12,9 @@ test.describe('v16: LivePreview across 5 screens, Editor, Inspect, Share URL & M
     await expect(previewRegion).toBeVisible({ timeout: 10000 });
 
     const screenSelect = page.getByLabel('Preview screen');
-    const themeGroup = page.getByRole('group', { name: 'Preview theme' });
-
-    for (const mode of ['light', 'dark']) {
-      await themeGroup.getByRole('button', { name: mode, exact: true }).click();
+    for (const mode of ['light','dark']) {
+      await page.emulateMedia({colorScheme:mode});
+      await expect(page.locator('html')).toHaveAttribute('data-theme','light');
       for (const scr of ['landing', 'dashboard', 'form', 'table', 'pricing']) {
         await screenSelect.selectOption(scr);
         const check = await previewRegion.evaluate((el) => {
@@ -29,7 +28,7 @@ test.describe('v16: LivePreview across 5 screens, Editor, Inspect, Share URL & M
         expect(check.cut, `Cut heading in ${mode} ${scr}`).toBeNull();
       }
       await screenSelect.selectOption('landing');
-      await page.screenshot({ path: `${SCRATCH}/v16-studio-${mode}.png` });
+      await page.screenshot({ path: screenshotPath(`v16-studio-${mode}.png`) });
     }
   });
 
@@ -83,6 +82,6 @@ test.describe('v16: LivePreview across 5 screens, Editor, Inspect, Share URL & M
 
     await page.getByRole('button', { name: 'Edit', exact: true }).click();
     await expect(page.getByRole('tab', { name: 'Roles' })).toBeVisible();
-    await page.screenshot({ path: `${SCRATCH}/v16-studio-mobile.png` });
+    await page.screenshot({ path: screenshotPath(`v16-studio-mobile.png`) });
   });
 });

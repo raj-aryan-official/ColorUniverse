@@ -5,7 +5,7 @@ const WIDTHS = [360, 390, 768, 1024, 1440];
 const PRIMARIES = ['2F45D9', 'F2C12E', '17171C'];
 
 test.describe('Home v10 Acceptance Suite', () => {
-  test('No overflow, no cut headings, no text < 12px, and zero serious Axe violations across 5 widths, 2 themes, and 3 primaries', async ({
+  test('No overflow, no cut headings, no text < 12px, and zero serious Axe violations across 5 widths, 2 OS preferences, and 3 primaries', async ({
     page,
   }) => {
     test.setTimeout(120000);
@@ -16,10 +16,7 @@ test.describe('Home v10 Acceptance Suite', () => {
       for (const dark of [false, true]) {
         await page.setViewportSize({ width: 1440, height: 900 });
         await page.goto(`/?p=${pHex}`);
-        if (dark) {
-          const sw = page.getByRole('switch', { name: 'Dark mode' });
-          if ((await sw.getAttribute('aria-checked')) !== 'true') await sw.click();
-        }
+        await page.emulateMedia({colorScheme:dark?'dark':'light'});
         await page.waitForTimeout(450);
 
         const axe = await new AxeBuilder({ page }).analyze();
@@ -66,7 +63,7 @@ test.describe('Home v10 Acceptance Suite', () => {
     expect(errors).toEqual([]);
   });
 
-  test('Picker drag/keyboard, ladder, Undo/Redo, hex edit, URL ?p= reload, Cmd+K, Spectrum, Packs, and Tools work', async ({
+  test('Invalid and valid hex edits, URL ?p= reload, Cmd+K, Spectrum, Packs, and Tools work', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -80,42 +77,23 @@ test.describe('Home v10 Acceptance Suite', () => {
     const reloadedP = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--p').trim().toUpperCase());
     expect(reloadedP).toBe('#3F78D6');
 
-    // Drag 2D picker
-    const field = page.getByRole('slider', { name: 'Hue and chroma picker' });
-    const box = await field.boundingBox();
-    await page.mouse.move(box.x + box.width * 0.2, box.y + box.height * 0.3);
-    await page.mouse.down();
-    await page.mouse.move(box.x + box.width * 0.7, box.y + box.height * 0.2);
-    await page.mouse.up();
-    const afterDragP = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--p').trim().toUpperCase());
-    expect(afterDragP).not.toBe('#3F78D6');
-
-    // Keyboard arrow on picker
-    await field.focus();
-    await page.keyboard.press('ArrowRight');
-
-    // Click ladder step 700, then Undo & Redo
-    await page.getByRole('group', { name: '11-step primary ladder' }).locator('button').nth(7).click();
-    await page.getByRole('button', { name: 'Undo' }).click();
-    await page.getByRole('button', { name: 'Redo' }).click();
-
-    // Inline hex edit invalid then valid
-    await page.locator('button', { hasText: /^#[0-9A-F]{6}$/i }).first().click();
-    const hexInput = page.getByLabel('Edit primary hex');
-    await hexInput.fill('zzz');
-    await hexInput.press('Enter');
-    await expect(page.getByText('Use 3 or 6 hex digits')).toBeVisible();
-    await hexInput.fill('#E63946');
-    await hexInput.press('Enter');
-    await expect(page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--p').trim().toUpperCase())).resolves.toBe('#E63946');
+    await page.getByRole('button',{name:'Your color'}).click();
+    const input=page.getByLabel('Custom scene hex');
+    await input.fill('zzz');
+    await input.press('Enter');
+    await expect(page.locator('.j-error')).toBeVisible();
+    await input.fill('#E63946');
+    await input.press('Enter');
+    await expect(page).toHaveURL(/p=E63946/);
 
     // Cmd+K search for hex -> Use as primary
     await page.getByTestId('cmd-k-trigger').click();
-    const cmdInput = page.getByRole('dialog', { name: 'Command palette' }).locator('input');
+    const cmdInput = page.getByRole('dialog', { name: 'Search' }).locator('input');
     await cmdInput.fill('#2F45D9');
     await expect(page.getByText('Use #2F45D9 as primary')).toBeVisible();
     await page.getByText('Use #2F45D9 as primary').click();
 
+    await page.locator('.j-stop').nth(2).evaluate(el=>el.scrollIntoView({block:'center'}));
     // Click a PacksGrid card -> opens /packs/:slug at scrollY === 0
     await page.getByRole('region', { name: 'UI packs' }).locator('a[href^="/packs/"]').first().click();
     await expect(page).toHaveURL(/\/packs\/.+/);
@@ -125,6 +103,7 @@ test.describe('Home v10 Acceptance Suite', () => {
 
     // Back -> Home, click a Tool tile -> /tools/contrast
     await page.goBack();
+    await page.locator('.j-stop').nth(4).evaluate(el=>el.scrollIntoView({block:'center'}));
     await page.getByRole('region', { name: 'Browser color tools' }).getByRole('link', { name: /Contrast checker/ }).click();
     await expect(page).toHaveURL(/\/tools\/contrast/);
   });

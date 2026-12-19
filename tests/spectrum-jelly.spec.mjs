@@ -15,7 +15,12 @@ test('spectrum covers the catalog, keeps stable bounds and supports keyboard and
   const filters=page.getByRole('group',{name:'Spectrum groups'});
   await filters.getByRole('button',{name:/Neutrals/}).click();
   await expect(bar).toHaveAttribute('aria-valuemax','38');
-  await page.waitForTimeout(1100);
+  await page.evaluate(()=>document.fonts.ready);
+  await bar.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+  await expect.poll(()=>bar.evaluate(el=>{
+    const r=el.getBoundingClientRect();
+    return el.contains(document.elementFromPoint(r.left+r.width*.1,r.top+r.height/2));
+  })).toBe(true);
   const box=await bar.boundingBox();
   for (const pos of [.1,.99,.5,.75]) {
     await page.mouse.move(box.x+box.width*pos,box.y+box.height*.5);

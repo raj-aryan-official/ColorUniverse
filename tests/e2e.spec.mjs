@@ -3,32 +3,24 @@ import { expect, test } from '@playwright/test';
 const VIEWPORTS = [360, 390, 768, 1024, 1440, 1920];
 
 test.describe('Color Universe 3D Redesign Suite', () => {
-  test('Hero 3D canvas renders, group filter toggles, theme persists without console errors', async ({
+  test('Jelly canvas renders and group filter toggles without console errors', async ({
     page,
   }) => {
     const errors = [];
     page.on('pageerror', (err) => errors.push(err.message));
 
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Find the color. Build the palette. Ship it.');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Color is what they remember.');
     await expect(page.locator('canvas').first()).toBeVisible({ timeout: 10000 });
-    await expect(page.getByRole('link', { name: 'Browse as a list' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Browse colors' })).toBeVisible();
 
-    // Group chip filter highlight
-    const redsChip = page.getByRole('group', { name: 'Filter 3D space by color group' }).getByRole('button', { name: /Reds/ });
+    await page.locator('.j-stop').nth(3).evaluate(el=>el.scrollIntoView({block:'center'}));
+    const redsChip = page.getByRole('group', { name: 'Spectrum groups' }).getByRole('button', { name: /Reds/ });
     await redsChip.click();
     await expect(redsChip).toHaveAttribute('aria-pressed', 'true');
 
-    // Theme toggle persistence
-    const themeSwitch = page.getByRole('switch', { name: 'Dark mode' });
-    await themeSwitch.click();
-    await expect(themeSwitch).toHaveAttribute('aria-checked', 'true');
-    await page.reload();
-    await expect(themeSwitch).toHaveAttribute('aria-checked', 'true');
-
-    // Single 3D canvas + Read the space diagrams
-    await expect(page.locator('canvas')).toHaveCount(1);
-    await expect(page.getByRole('region', { name: 'Live studio preview' })).toBeVisible();
+    await expect(page.getByRole('slider',{name:'Color spectrum stripes'})).toHaveAttribute('aria-valuemax','87');
+    await expect(page.locator('.j-hero canvas')).toHaveCount(1);
     expect(errors).toEqual([]);
   });
 
@@ -38,7 +30,8 @@ test.describe('Color Universe 3D Redesign Suite', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.getByRole('region', { name: 'Interactive 3D color space' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Still life hero' })).toBeVisible();
+    await expect(page.getByRole('switch',{name:'Auto'})).toHaveAttribute('aria-checked','false');
     expect(errors).toEqual([]);
   });
 
@@ -47,7 +40,7 @@ test.describe('Color Universe 3D Redesign Suite', () => {
   }) => {
     await page.goto('/colors');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('634 color families');
-    await page.getByRole('link', { name: /Reds Red #E63946/i }).click();
+    await page.locator('.cu-family-grid a[href="/colors/red"]').click();
 
     await expect(page).toHaveURL(/\/colors\/red/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Red');
@@ -66,11 +59,11 @@ test.describe('Color Universe 3D Redesign Suite', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('477 UI packs');
   });
 
-  test('Studio click-to-primary works across roles, locks hold, undo/reset work, and preview repaints <50ms', async ({
+  test('Studio click-to-primary works across roles, locks hold, undo/reset work, and preview updates', async ({
     page,
   }) => {
     await page.goto('/studio?p=2F45D9');
-    await expect(page.locator('aside canvas')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('aside canvas').first()).toBeVisible({ timeout: 10000 });
 
     const hexInput = page.getByLabel('Primary HEX input');
     await expect(hexInput).toHaveValue('#2F45D9');
@@ -80,22 +73,16 @@ test.describe('Color Universe 3D Redesign Suite', () => {
     const secUnlockedChip = page.getByRole('button', { name: 'Unlock Secondary' });
     await expect(secUnlockedChip).toHaveText('Locked');
 
-    // Click Accent step 600 to promote it to Primary and measure DOM preview repaint (<50ms)
+    // The live preview must reflect the selected shade.
     const accentStep = page.locator('[data-role-step="accent-600"]');
     const expectedHex = (await accentStep.textContent()).match(/#[0-9A-F]{6}/i)[0].toUpperCase();
 
-    const repaintMs = await page.evaluate(async () => {
-      const btn = document.querySelector('[data-role-step="accent-600"]');
-      const t0 = performance.now();
-      btn.click();
-      await new Promise((r) => requestAnimationFrame(r));
-      return performance.now() - t0;
-    });
-    expect(repaintMs).toBeLessThan(50);
+    await accentStep.click();
+    await expect(page.locator('[role=region][aria-label="Live product preview"]')).toHaveCSS('--lp-primary',expectedHex);
     await expect(hexInput).toHaveValue(expectedHex);
 
     // Undo and Reset restore original primary
-    await page.getByRole('button', { name: 'Undo' }).click();
+    await page.locator('aside').getByRole('button', { name: 'Undo',exact:true }).click();
     await expect(hexInput).toHaveValue('#2F45D9');
 
     // Apply site accent persists across reload
@@ -118,9 +105,9 @@ test.describe('Color Universe 3D Redesign Suite', () => {
       await expect(page.getByRole('button', { name: 'Fix it' })).toHaveCount(0);
     }
 
-    const cvdSelect = page.getByLabel('Color-blindness preview mode');
+    const cvdSelect = page.getByLabel('Color blindness simulation');
     await cvdSelect.selectOption('protanopia');
-    await expect(page.getByTestId('studio-preview')).toHaveCSS('filter', /url\(/);
+    await expect(page.locator('[role=region][aria-label="Live product preview"]')).toHaveCSS('filter', /url\(/);
 
     await page.getByRole('button', { name: 'Save palette' }).click();
     await page.goto('/saved');

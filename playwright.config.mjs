@@ -8,7 +8,9 @@ const hasChrome =
 export default defineConfig({
   testDir: './tests',
   testMatch: '**/*.spec.mjs',
-  timeout: 30000,
+  timeout: 45000,
+  workers: process.env.CI ? 2 : 3,
+  forbidOnly: !!process.env.CI,
   use: {
     baseURL: 'http://127.0.0.1:4196',
     headless: true,

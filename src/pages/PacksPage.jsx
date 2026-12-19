@@ -244,7 +244,7 @@ export default function PacksPage() {
           <div className="cu-pack-grid grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.slice(0, limit).map((pack) => (
               <article key={pack.slug} className="flex h-full flex-col justify-between overflow-hidden rounded-card border border-line bg-surface transition-shadow hover:shadow-md">
-                <Link to={`/packs/${pack.slug}`} aria-label={pack.name} className="cu-pack-link flex flex-1 flex-col focus-ring">
+                <Link to={`/packs/${pack.slug}`} className="cu-pack-link flex flex-1 flex-col focus-ring">
                   <div className="flex h-16 items-center justify-center gap-3 border-b border-line"
                     style={{ backgroundColor: `color-mix(in srgb, ${pack.primary} 9%, white)` }}>
                     {['primary', 'secondary', 'accent', 'neutral'].map(role => (
@@ -286,7 +286,7 @@ export default function PacksPage() {
                   </label>
                   <Link to={`/studio?pack=${pack.slug}`} aria-label={`Open ${pack.name} in Studio`}
                     className="rounded-chip bg-ink px-4 text-bg focus-ring">
-                    Open ↗
+                    Open <span aria-hidden="true">↗</span>
                   </Link>
                 </div>
               </article>

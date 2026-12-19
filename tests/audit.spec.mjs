@@ -9,6 +9,7 @@ test.describe('Phase F Final Audit: Axe, WebGL Memory, Keyboard & 360px Mobile',
   }) => {
     for (const route of ROUTES) {
       await page.goto(route);
+      await expect(page.locator('main h1')).toBeVisible();
       await page.waitForLoadState('networkidle');
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
@@ -20,12 +21,11 @@ test.describe('Phase F Final Audit: Axe, WebGL Memory, Keyboard & 360px Mobile',
     }
   });
 
-  test('Dark mode Axe accessibility audit passes on Home and Studio', async ({ page }) => {
-    await page.goto('/');
-    await page.getByRole('switch', { name: 'Dark mode' }).click();
-    await page.waitForTimeout(450);
+  test('Axe audit with a dark system preference on Home and Studio', async ({ page }) => {
+    await page.emulateMedia({colorScheme:'dark'});
     for (const route of ['/', '/studio?p=2F45D9']) {
       await page.goto(route);
+      await expect(page.locator('main h1')).toBeVisible();
       await page.waitForLoadState('networkidle');
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa'])
@@ -33,7 +33,7 @@ test.describe('Phase F Final Audit: Axe, WebGL Memory, Keyboard & 360px Mobile',
       const serious = results.violations.filter(
         (v) => v.impact === 'serious' || v.impact === 'critical',
       );
-      expect(serious, `Dark Axe violations on ${route}: ${JSON.stringify(serious, null, 2)}`).toEqual([]);
+      expect(serious, `Dark OS preference Axe violations on ${route}: ${JSON.stringify(serious, null, 2)}`).toEqual([]);
     }
   });
 

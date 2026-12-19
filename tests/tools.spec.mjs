@@ -4,14 +4,12 @@ test.describe('Part 2 Core Tools (Cmd+K, Generate, Contrast, Convert, Compare)',
   test('Command palette opens with Ctrl/Cmd+K, searches families, and navigates', async ({
     page,
   }) => {
-    await page.goto('/');
+    await page.goto('/tools');
     await page.getByTestId('cmd-k-trigger').click();
-    const dialog = page.getByRole('dialog', { name: 'Command palette' });
-    await expect(dialog).toBeVisible();
-
-    await page.getByLabel('Command palette search').fill('Red');
-    await dialog.getByRole('button', { name: /Red/ }).first().click();
-    await expect(page).toHaveURL(/\/colors\/red/);
+    const dialog = page.getByRole('dialog', {name:'Search'});
+    await dialog.getByRole('combobox').fill('sapphir');
+    await dialog.getByRole('option',{name:/Sapphire/i}).first().click();
+    await expect(page).toHaveURL(/colors\/sapphire/);
   });
 
   test('Generator builds harmony palettes in URL, supports Undo and Compare tray', async ({
@@ -68,7 +66,7 @@ test.describe('Part 2 Core Tools (Cmd+K, Generate, Contrast, Convert, Compare)',
     await expect(page.getByText('2 / 634')).toBeVisible();
 
     await page.goto('/studio?p=2F45D9');
-    await expect(page.locator('canvas')).toHaveCount(1);
+    await expect(page.locator('aside canvas')).toHaveCount(2);
     await page.getByRole('button', { name: 'glass' }).click();
     await expect(page.getByRole('button', { name: 'glass' })).toHaveAttribute('aria-pressed', 'true');
     const picker = page.getByRole('slider', { name: '3D OKLCH cylinder picker' });
@@ -103,19 +101,16 @@ test.describe('Part 2 Core Tools (Cmd+K, Generate, Contrast, Convert, Compare)',
     await expect(page.getByRole('dialog', { name: 'Keyboard shortcuts' })).toHaveCount(0);
   });
 
-  test('Home Swatch book interactive tiles work (TRY ladder, Generate, Contrast, Studio)', async ({
-    page,
-  }) => {
+  test('home tool tiles link to all browser tools', async ({page})=>{
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Find the color. Build the palette. Ship it.');
-
-    await page.getByRole('region', { name: 'Interactive scale step demo' }).getByRole('button', { name: '500' }).click();
-    await page.getByRole('button', { name: 'Roll harmony' }).click();
-    await page.getByRole('region', { name: 'Live studio preview' }).getByRole('button', { name: '700' }).first().click();
-    await expect(page.getByText(/Recolored from #/)).toBeVisible();
+    await page.locator('.j-stop').nth(4).evaluate(el=>el.scrollIntoView({block:'center'}));
+    const tiles=page.getByLabel('Browser color tools');
+    for(const id of ['contrast','image','gradient','cvd','generate','shades','convert','compare']){
+      await expect(tiles.locator('a[href="/tools/'+id+'"]')).toHaveCount(1);
+    }
   });
 
-  test('Packs overhaul filters, compares, switches 6 Studio templates, and runs Palette Doctor', async ({
+  test('Pack filtering, Studio screens and legacy Doctor redirect', async ({
     page,
   }) => {
     await page.goto('/packs');
@@ -124,15 +119,13 @@ test.describe('Part 2 Core Tools (Cmd+K, Generate, Contrast, Convert, Compare)',
     await expect(page).toHaveURL(/useCase=Dashboard/);
 
     await page.goto('/studio?p=2F45D9');
-    await page.getByRole('button', { name: 'Blog' }).click();
-    await expect(page.getByText('Perceptual color scales in production interfaces')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Usage guide' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Similar packs' })).toBeVisible();
-
+    const screens=page.getByLabel('Preview screen');
+    await screens.selectOption('pricing');
+    await expect(screens).toHaveValue('pricing');
+    await expect(page.getByRole('heading',{name:'Usage guide'})).toBeVisible();
+    await expect(page.getByRole('heading',{name:'Similar packs'})).toBeVisible();
     await page.goto('/doctor');
-    await expect(page).toHaveURL(/\/tools\/doctor/);
-    await expect(page.getByRole('heading', { name: 'Palette doctor' })).toBeVisible();
-    await page.getByRole('button', { name: /Fix & fill semantic roles/ }).click();
-    await expect(page.getByText('Detected colors (8)')).toBeVisible();
+    await expect(page).toHaveURL(/\/tools\/contrast/);
+    await expect(page.getByRole('heading',{name:'Contrast checker'})).toBeVisible();
   });
 });

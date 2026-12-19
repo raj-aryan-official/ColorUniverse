@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 const WIDTHS = [360, 390, 768, 1440];
 
 test.describe('Home v7 Scrolltide Suite', () => {
-  test('No overflow, no cut headings, no text < 12px, and no blue outline at 360/390/768/1440 in Light & Dark', async ({
+  test('No overflow, no cut headings, no text < 12px, and no blue outline at 360/390/768/1440 with both system preferences', async ({
     page,
   }) => {
     test.setTimeout(60000);
@@ -14,10 +14,7 @@ test.describe('Home v7 Scrolltide Suite', () => {
       await page.setViewportSize({ width, height: 900 });
       for (const dark of [false, true]) {
         await page.goto('/');
-        if (dark) {
-          const sw = page.getByRole('switch', { name: 'Dark mode' });
-          if ((await sw.getAttribute('aria-checked')) !== 'true') await sw.click();
-        }
+        await page.emulateMedia({colorScheme:dark?'dark':'light'});
         await page.waitForTimeout(200);
 
         const report = await page.evaluate((vw) => {
@@ -54,26 +51,18 @@ test.describe('Home v7 Scrolltide Suite', () => {
     expect(errors).toEqual([]);
   });
 
-  test('Hero shader, Packs filter, Split-Flap board, Bento recolor, and Closing CTA work', async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/');
-
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Find the color. Build the palette. Ship it.');
-    await expect(page.locator('section[aria-label="Hero"] canvas')).toHaveCount(1);
-
-    // Filter packs by Blues
-    await page.getByRole('group', { name: 'Filter packs by hue group' }).getByRole('button', { name: 'Blues' }).click();
-    await expect(page.getByRole('group', { name: 'Filter packs by hue group' }).getByRole('button', { name: 'Blues' })).toHaveAttribute('aria-pressed', 'true');
-
-    // Split-Flap board step recolors active primary
-    await page.getByRole('region', { name: 'Colors split-flap board' }).getByRole('button', { name: '600' }).click();
-    // Bento recolor step
-    await page.getByRole('region', { name: 'How it works bento' }).getByRole('button', { name: '700' }).click();
-
-    // Closing CTA hex input & copy
-    const hexInput = page.getByLabel('Primary hex color');
-    await hexInput.fill('#E63946');
-    await page.getByRole('region', { name: 'Start with one color' }).getByRole('button', { name: 'Copy' }).click();
-    await expect(page.locator('[role="status"]').filter({ hasText: 'Copied' })).toBeVisible();
+  test('filter featured packs and launch Studio from the closing band',async({page})=>{
+    await page.goto('/?p=112233');
+    await page.locator('.j-stop').nth(2).evaluate(el=>el.scrollIntoView({block:'center'}));
+    const blues=page.getByLabel('Filter packs by group').getByText('Blues');
+    await blues.click();
+    await expect(blues).toHaveAttribute('aria-pressed','true');
+    await page.getByLabel('Sort packs').selectOption('hue');
+    await expect(page.getByLabel('UI packs').locator('a[href^="/packs/"]').first()).toBeVisible();
+    await page.locator('.j-stop').nth(5).evaluate(el=>el.scrollIntoView({block:'center'}));
+    const input=page.getByLabel('Hex color code');
+    await input.fill('#0F52BA');
+    await input.press('Enter');
+    await expect(page).toHaveURL(/studio.*p=0F52BA/);
   });
 });
