@@ -1,5 +1,6 @@
 import { normalizeHex } from '../lib/color';
 
+export const AUTO_PREF_KEY = 'cu-auto-color';
 export const FORMAT_KEY = 'cu3d-format';
 export const SITE_PRIMARY_KEY = 'cu3d-site-primary';
 export const APPLY_SITE_KEY = 'cu3d-apply-site';

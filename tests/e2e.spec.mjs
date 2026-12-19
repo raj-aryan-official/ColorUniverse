@@ -31,7 +31,14 @@ test.describe('Color Universe 3D Redesign Suite', () => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.getByRole('region', { name: 'Still life hero' })).toBeVisible();
-    await expect(page.getByRole('switch',{name:'Auto'})).toHaveAttribute('aria-checked','false');
+    const auto = page.getByRole('switch', {name:'Auto'});
+    await expect(auto).toHaveAttribute('aria-checked','false');
+    await auto.click();
+    await expect(auto).toHaveAttribute('aria-checked','true');
+    await auto.click();
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.reload();
+    await expect(auto).toHaveAttribute('aria-checked','false');
     expect(errors).toEqual([]);
   });
 

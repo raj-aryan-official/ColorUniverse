@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { drawAutoFamily } from '../lib/shuffleBag';
+import { AUTO_PREF_KEY } from '../store/themePersistence';
 import { useAppStore } from '../store/useAppStore';
 
 export const AUTO_MS = 45000;
-const AUTO_PREF_KEY = 'cu-auto-color';
 
 function getAutoIntervalMs() {
   if (typeof window === 'undefined') return AUTO_MS;
